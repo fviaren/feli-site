@@ -7,3 +7,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project conventions
+- Stack: Next.js (App Router), React, TypeScript strict, CSS Modules with CSS custom properties for design tokens
+- Do not use Tailwind or CSS-in-JS
+- Server Components by default; add "use client" only when needed
+- Small, typed components, each with its own CSS Module; no `any`
+- Semantic HTML, keyboard accessible, responsive, supports dark mode
+- Work one small step at a time: propose a short plan first and wait for confirmation
+- Don't add dependencies without asking
