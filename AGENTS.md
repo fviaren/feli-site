@@ -16,3 +16,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Semantic HTML, keyboard accessible, responsive, supports dark mode
 - Work one small step at a time: propose a short plan first and wait for confirmation
 - Don't add dependencies without asking
+- Commit messages: a short subject in the imperative mood, starting with a capitalized verb, with no period at the end and about 50 characters or fewer (for example, "Add header component")
+- Add a commit body only when it's needed: leave a blank line after the subject, wrap lines at about 72 characters, and explain what changed and why, not how
