@@ -1,0 +1,22 @@
+.list {
+  display: flex;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+/* Style from the ARIA state, so the visual and accessible states can't drift apart */
+.link[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+}

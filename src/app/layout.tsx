@@ -17,7 +17,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Felicitas Viarenghi",
+  title: {
+    default: "Felicitas Viarenghi",
+    template: "%s | Felicitas Viarenghi",
+  },
   description: "Portfolio of Felicitas Viarenghi, frontend and full stack developer.",
 };
 
