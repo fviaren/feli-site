@@ -5,36 +5,6 @@
   padding-block: var(--space-8);
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.title {
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.lead {
-  max-width: 60ch;
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  max-width: 60ch;
-}
-
-.heading {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
-
 .skills {
   display: flex;
   flex-wrap: wrap;

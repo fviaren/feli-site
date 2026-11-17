@@ -1,0 +1,11 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 60ch;
+}
+
+.heading {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
