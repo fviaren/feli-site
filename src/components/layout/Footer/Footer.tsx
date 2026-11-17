@@ -1,3 +1,4 @@
+import { Container } from "@/components/layout/Container/Container";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -5,11 +6,9 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <p>
-          © {year} Felicitas Viarenghi
-        </p>
-      </div>
+      <Container>
+        <p>© {year} Felicitas Viarenghi</p>
+      </Container>
     </footer>
   );
 }

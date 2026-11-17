@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Container } from "@/components/layout/Container/Container";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
 import "./globals.css";
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Header />
         <main id="main" className={styles.main}>
-          {children}
+          <Container>{children}</Container>
         </main>
         <Footer />
       </body>
