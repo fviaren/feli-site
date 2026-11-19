@@ -27,19 +27,17 @@ export const metadata: Metadata = {
   description: "Portfolio of Felicitas Viarenghi, frontend and full stack developer.",
 };
 
-const RootLayout = ({ children }: LayoutProps<"/">) => {
-  return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>
-        <SkipLink targetId={MAIN_ID} />
-        <Header />
-        <main id={MAIN_ID} className={styles.main}>
-          <Container>{children}</Container>
-        </main>
-        <Footer />
-      </body>
-    </html>
-  );
-};
+const RootLayout = ({ children }: LayoutProps<"/">) => (
+  <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <body>
+      <SkipLink targetId={MAIN_ID} />
+      <Header />
+      <main id={MAIN_ID} className={styles.main}>
+        <Container>{children}</Container>
+      </main>
+      <Footer />
+    </body>
+  </html>
+);
 
 export default RootLayout;
