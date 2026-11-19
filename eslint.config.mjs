@@ -9,6 +9,18 @@ const eslintConfig = defineConfig([
     rules: {
       // Project convention: declare functions with const, not `function`
       "func-style": ["error", "expression"],
+      // Project convention: named exports only
+      "import/no-default-export": "error",
+    },
+  },
+  {
+    // Files that Next.js and tooling load through their default export
+    files: [
+      "src/app/**/{page,layout,template,default,not-found,error,global-error,loading}.tsx",
+      "*.config.{ts,mjs}",
+    ],
+    rules: {
+      "import/no-default-export": "off",
     },
   },
   // Override default ignores of eslint-config-next.
