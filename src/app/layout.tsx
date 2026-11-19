@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Container } from "@/components/layout/Container/Container";
 import { Header } from "@/components/layout/Header/Header";
+import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
 import { Footer } from "@/components/layout/Footer/Footer";
 import "./globals.css";
 import styles from "./layout.module.css";
@@ -16,6 +17,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const MAIN_ID = "main";
+
 export const metadata: Metadata = {
   title: {
     default: "Felicitas Viarenghi",
@@ -28,11 +31,9 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
+        <SkipLink targetId={MAIN_ID} />
         <Header />
-        <main id="main" className={styles.main}>
+        <main id={MAIN_ID} className={styles.main}>
           <Container>{children}</Container>
         </main>
         <Footer />
