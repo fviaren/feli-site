@@ -8,7 +8,7 @@ export const Header = () => (
     <Container>
       <div className={styles.bar}>
         <Link href="/" className={styles.name}>
-          Felicitas Viarenghi
+          Felicitas
         </Link>
         <Nav />
       </div>

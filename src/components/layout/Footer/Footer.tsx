@@ -9,7 +9,7 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <Container>
         <div className={styles.bar}>
-          <p>© {year} Felicitas Viarenghi</p>
+          <p>© {year} Felicitas</p>
           <ContactLinks />
         </div>
       </Container>
