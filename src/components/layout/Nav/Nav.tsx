@@ -12,6 +12,7 @@ type NavItem = {
 const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/resume", label: "Resume" },
 ];
 
 export const Nav = () => {
