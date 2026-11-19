@@ -30,54 +30,54 @@ const LANGUAGES: readonly Language[] = [
   { name: "Language two", level: "C1" },
 ];
 
-export default function AboutPage() {
-  return (
-    <article className={styles.about}>
-      <PageHeader
-        title="About me"
-        lead="Placeholder: one or two sentences on who I am and what kind of developer I am."
-      />
+const AboutPage = () => (
+  <article className={styles.about}>
+    <PageHeader
+      title="About me"
+      lead="Placeholder: one or two sentences on who I am and what kind of developer I am."
+    />
 
-      <Section id="background" title="Background">
-        <p>
-          Placeholder: where I come from, how I got into development, and what I
-          have worked on so far.
-        </p>
-      </Section>
+    <Section id="background" title="Background">
+      <p>
+        Placeholder: where I come from, how I got into development, and what I
+        have worked on so far.
+      </p>
+    </Section>
 
-      <Section id="skills" title="Skills">
-        <ul className={styles.skills}>
-          {SKILLS.map((skill) => (
-            <li key={skill} className={styles.skill}>
-              {skill}
-            </li>
-          ))}
-        </ul>
-      </Section>
+    <Section id="skills" title="Skills">
+      <ul className={styles.skills}>
+        {SKILLS.map((skill) => (
+          <li key={skill} className={styles.skill}>
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </Section>
 
-      <Section id="looking-for" title="What I'm looking for">
-        <p>
-          Placeholder: frontend or full stack roles, remote, on international
-          teams, and what matters to me in a team.
-        </p>
-      </Section>
+    <Section id="looking-for" title="What I'm looking for">
+      <p>
+        Placeholder: frontend or full stack roles, remote, on international
+        teams, and what matters to me in a team.
+      </p>
+    </Section>
 
-      <Section id="languages" title="Languages">
-        <ul>
-          {LANGUAGES.map(({ name, level }) => (
-            <li key={name}>
-              {name} ({level})
-            </li>
-          ))}
-        </ul>
-      </Section>
+    <Section id="languages" title="Languages">
+      <ul>
+        {LANGUAGES.map(({ name, level }) => (
+          <li key={name}>
+            {name} ({level})
+          </li>
+        ))}
+      </ul>
+    </Section>
 
-      <Section id="outside-work" title="Outside of work">
-        <p>
-          Placeholder: two to four specific sentences about hobbies or
-          interests. Specific beats generic.
-        </p>
-      </Section>
-    </article>
-  );
-}
+    <Section id="outside-work" title="Outside of work">
+      <p>
+        Placeholder: two to four specific sentences about hobbies or
+        interests. Specific beats generic.
+      </p>
+    </Section>
+  </article>
+);
+
+export default AboutPage;

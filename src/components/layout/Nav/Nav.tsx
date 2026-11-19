@@ -14,7 +14,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: "/about", label: "About" },
 ];
 
-export function Nav() {
+export const Nav = () => {
   const pathname = usePathname();
 
   return (
@@ -38,4 +38,4 @@ export function Nav() {
       </ul>
     </nav>
   );
-}
+};

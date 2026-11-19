@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/Container/Container";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
@@ -11,4 +11,4 @@ export function Footer() {
       </Container>
     </footer>
   );
-}
+};

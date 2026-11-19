@@ -5,6 +5,6 @@ type ContainerProps = {
   children: ReactNode;
 };
 
-export function Container({ children }: ContainerProps) {
-  return <div className={styles.container}>{children}</div>;
-}
+export const Container = ({ children }: ContainerProps) => (
+  <div className={styles.container}>{children}</div>
+);

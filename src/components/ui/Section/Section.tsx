@@ -8,7 +8,7 @@ type SectionProps = {
   children: ReactNode;
 };
 
-export function Section({ id, title, children }: SectionProps) {
+export const Section = ({ id, title, children }: SectionProps) => {
   const headingId = `${id}-title`;
 
   return (
@@ -19,4 +19,4 @@ export function Section({ id, title, children }: SectionProps) {
       {children}
     </section>
   );
-}
+};
