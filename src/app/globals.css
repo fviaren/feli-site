@@ -57,6 +57,18 @@
   }
 }
 
+/* Black on white on paper, even when the OS is in dark mode */
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #000000;
+    --color-text-muted: #333333;
+    --color-border: #bbbbbb;
+  }
+}
+
 /* ==========================================================================
    Reset
    ========================================================================== */

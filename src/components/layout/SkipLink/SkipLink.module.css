@@ -19,3 +19,9 @@
     transition: transform 0.15s ease;
   }
 }
+
+@media print {
+  .skipLink {
+    display: none;
+  }
+}

@@ -18,3 +18,9 @@
   margin-top: var(--space-2);
   padding-left: var(--space-5);
 }
+
+@media print {
+  .entry {
+    break-inside: avoid;
+  }
+}

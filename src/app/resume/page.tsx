@@ -33,6 +33,10 @@ const ResumePage = () => (
           </li>
         ))}
       </ul>
+      <p className={styles.printHint}>
+        To get a PDF, use your browser&apos;s Print and choose &ldquo;Save as
+        PDF&rdquo;.
+      </p>
     </div>
 
     <Section id="experience" title="Experience">
