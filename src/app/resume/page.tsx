@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import { ResumeList } from "@/components/resume/ResumeList/ResumeList";
+import { ContactLinks } from "@/components/ui/ContactLinks/ContactLinks";
 import { LanguageList } from "@/components/ui/LanguageList/LanguageList";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
 import { TagList } from "@/components/ui/TagList/TagList";
-import {
-  CONTACT_LINKS,
-  EDUCATION,
-  EXPERIENCE,
-  LANGUAGES,
-  SKILLS,
-} from "@/content/profile";
+import { EDUCATION, EXPERIENCE, LANGUAGES, SKILLS } from "@/content/profile";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -26,13 +21,7 @@ const ResumePage = () => (
         title="Felicitas Viarenghi"
         lead="Placeholder: Frontend / Full Stack Developer · Remote"
       />
-      <ul className={styles.contact}>
-        {CONTACT_LINKS.map(({ label, href }) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-      </ul>
+      <ContactLinks />
       <p className={styles.printHint}>
         To get a PDF, use your browser&apos;s Print and choose &ldquo;Save as
         PDF&rdquo;.

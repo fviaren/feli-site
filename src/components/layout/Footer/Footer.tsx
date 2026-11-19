@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container/Container";
+import { ContactLinks } from "@/components/ui/ContactLinks/ContactLinks";
 import styles from "./Footer.module.css";
 
 export const Footer = () => {
@@ -7,7 +8,10 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <Container>
-        <p>© {year} Felicitas Viarenghi</p>
+        <div className={styles.bar}>
+          <p>© {year} Felicitas Viarenghi</p>
+          <ContactLinks />
+        </div>
       </Container>
     </footer>
   );

@@ -11,14 +11,6 @@
   gap: var(--space-4);
 }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  padding: 0;
-  list-style: none;
-}
-
 .printHint {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
