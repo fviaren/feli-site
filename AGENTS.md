@@ -13,6 +13,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Do not use Tailwind or CSS-in-JS
 - Server Components by default; add "use client" only when needed
 - Small, typed components, each with its own CSS Module; no `any`
+- Declare components and functions with `const` arrow functions, not `function` declarations
+- Named exports only, except files that Next.js or tooling load through their default export (`page`, `layout`, `not-found`, config files, …)
+- Comments explain why, not what
 - Semantic HTML, keyboard accessible, responsive, supports dark mode
 - Work one small step at a time: propose a short plan first and wait for confirmation
 - Don't add dependencies without asking

@@ -7,9 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     rules: {
-      // Project convention: declare functions with const, not `function`
       "func-style": ["error", "expression"],
-      // Project convention: named exports only
       "import/no-default-export": "error",
     },
   },
