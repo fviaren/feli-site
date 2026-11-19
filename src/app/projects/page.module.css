@@ -1,0 +1,16 @@
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-block: var(--space-8);
+}
+
+/* As many columns of at least 18rem as fit; min() keeps one column
+   from overflowing on screens narrower than 18rem */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,40 @@
+import { TagList } from "@/components/ui/TagList/TagList";
+import type { Project } from "@/content/projects";
+import styles from "./ProjectCard.module.css";
+
+type ProjectCardProps = {
+  project: Project;
+};
+
+export const ProjectCard = ({ project }: ProjectCardProps) => {
+  const { title, summary, tech, links } = project;
+  const hasLinks = Boolean(links.live || links.repo);
+
+  return (
+    <article className={styles.card}>
+      <h2 className={styles.title}>{title}</h2>
+      <p>{summary}</p>
+      <TagList items={tech} />
+      {hasLinks && (
+        <ul className={styles.links}>
+          {/* aria-label keeps the visible text but adds the project name,
+              so screen readers can tell repeated "Live site" links apart */}
+          {links.live && (
+            <li>
+              <a href={links.live} aria-label={`Live site: ${title}`}>
+                Live site
+              </a>
+            </li>
+          )}
+          {links.repo && (
+            <li>
+              <a href={links.repo} aria-label={`Source code: ${title}`}>
+                Source code
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+    </article>
+  );
+};
