@@ -1,5 +1,11 @@
 // Placeholder content — replace with real data
 
+export type Language = {
+  name: string;
+  /** e.g. "native", "C1" */
+  level: string;
+};
+
 export type ResumeItem = {
   title: string;
   organization: string;
@@ -16,6 +22,20 @@ export type ContactLink = {
   label: string;
   href: string;
 };
+
+export const SKILLS: readonly string[] = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "HTML & CSS",
+  "Node.js",
+  "Accessibility",
+];
+
+export const LANGUAGES: readonly Language[] = [
+  { name: "Language one", level: "native" },
+  { name: "Language two", level: "C1" },
+];
 
 export const EXPERIENCE: readonly ResumeItem[] = [
   {

@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import { ResumeList } from "@/components/resume/ResumeList/ResumeList";
+import { LanguageList } from "@/components/ui/LanguageList/LanguageList";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
-import { CONTACT_LINKS, EDUCATION, EXPERIENCE } from "@/content/profile";
+import { TagList } from "@/components/ui/TagList/TagList";
+import {
+  CONTACT_LINKS,
+  EDUCATION,
+  EXPERIENCE,
+  LANGUAGES,
+  SKILLS,
+} from "@/content/profile";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Felicitas Viarenghi: experience and education.",
+    "Resume of Felicitas Viarenghi: experience, education, and skills.",
 };
 
 const ResumePage = () => (
@@ -33,6 +41,14 @@ const ResumePage = () => (
 
     <Section id="education" title="Education">
       <ResumeList items={EDUCATION} />
+    </Section>
+
+    <Section id="skills" title="Skills">
+      <TagList items={SKILLS} />
+    </Section>
+
+    <Section id="languages" title="Languages">
+      <LanguageList languages={LANGUAGES} />
     </Section>
   </article>
 );

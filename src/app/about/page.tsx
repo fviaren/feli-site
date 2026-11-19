@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { LanguageList } from "@/components/ui/LanguageList/LanguageList";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
+import { TagList } from "@/components/ui/TagList/TagList";
+import { LANGUAGES, SKILLS } from "@/content/profile";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -8,27 +11,6 @@ export const metadata: Metadata = {
   description:
     "About Felicitas Viarenghi: background, skills, and the roles I'm looking for.",
 };
-
-// Placeholder list — replace with the real stack
-const SKILLS: readonly string[] = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "HTML & CSS",
-  "Node.js",
-  "Accessibility",
-];
-
-type Language = {
-  name: string;
-  level: string;
-};
-
-// Placeholder list — replace with real languages and levels (e.g. "native", "C1")
-const LANGUAGES: readonly Language[] = [
-  { name: "Language one", level: "native" },
-  { name: "Language two", level: "C1" },
-];
 
 const AboutPage = () => (
   <article className={styles.about}>
@@ -45,13 +27,7 @@ const AboutPage = () => (
     </Section>
 
     <Section id="skills" title="Skills">
-      <ul className={styles.skills}>
-        {SKILLS.map((skill) => (
-          <li key={skill} className={styles.skill}>
-            {skill}
-          </li>
-        ))}
-      </ul>
+      <TagList items={SKILLS} />
     </Section>
 
     <Section id="looking-for" title="What I'm looking for">
@@ -62,13 +38,7 @@ const AboutPage = () => (
     </Section>
 
     <Section id="languages" title="Languages">
-      <ul>
-        {LANGUAGES.map(({ name, level }) => (
-          <li key={name}>
-            {name} ({level})
-          </li>
-        ))}
-      </ul>
+      <LanguageList languages={LANGUAGES} />
     </Section>
 
     <Section id="outside-work" title="Outside of work">
