@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
@@ -33,7 +34,12 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
 
   return (
     <article className={styles.project}>
-      <PageHeader title={project.title} lead={project.summary} />
+      <div className={styles.intro}>
+        <Link href="/projects" className={styles.back}>
+          <span aria-hidden="true">←</span> All projects
+        </Link>
+        <PageHeader title={project.title} lead={project.summary} />
+      </div>
 
       <Section id="tech" title="Tech stack">
         <TagList items={project.tech} />
