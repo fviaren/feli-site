@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -9,9 +10,40 @@
   background: var(--color-surface);
 }
 
+.card:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* The focus ring goes on the whole card, since the whole card is clickable */
+.card:has(.titleLink:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .title {
   font-size: var(--text-xl);
   font-weight: 600;
+}
+
+.titleLink {
+  text-decoration: none;
+}
+
+.titleLink:focus-visible {
+  outline: none;
+}
+
+/* Stretched link: the title link's click area covers the whole card,
+   while assistive tech still sees one link with the title as its name */
+.titleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card:hover .titleLink {
+  text-decoration: underline;
 }
 
 .links {
@@ -21,4 +53,10 @@
   margin-top: auto;
   padding: 0;
   list-style: none;
+}
+
+/* Lifted above the stretched link so they stay clickable */
+.links a {
+  position: relative;
+  z-index: 1;
 }

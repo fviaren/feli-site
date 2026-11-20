@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TagList } from "@/components/ui/TagList/TagList";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
@@ -7,12 +8,16 @@ type ProjectCardProps = {
 };
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
-  const { title, summary, tech, links } = project;
+  const { slug, title, summary, tech, links } = project;
   const hasLinks = Boolean(links.live || links.repo);
 
   return (
     <article className={styles.card}>
-      <h2 className={styles.title}>{title}</h2>
+      <h2 className={styles.title}>
+        <Link href={`/projects/${slug}`} className={styles.titleLink}>
+          {title}
+        </Link>
+      </h2>
       <p>{summary}</p>
       <TagList items={tech} />
       {hasLinks && (
