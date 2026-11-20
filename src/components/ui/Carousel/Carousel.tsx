@@ -71,6 +71,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${images.length}`}
+            data-current={index === current ? "" : undefined}
             className={styles.slide}
           >
             <Image

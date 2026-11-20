@@ -31,6 +31,24 @@
   /* Less than 100%, so the neighbours peek in on both sides */
   flex: 0 0 var(--slide-width);
   scroll-snap-align: center;
+  scale: 0.92;
+  opacity: 0.75;
+}
+
+.slide[data-current] {
+  scale: 1;
+  opacity: 1;
+}
+
+/* A time-based transition rather than a scroll-driven animation, which
+   can only move as fast as the scroll and can't be slowed down. With
+   reduced motion, the current slide still stands out, without the motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    transition:
+      scale 300ms ease-in-out,
+      opacity 300ms ease-in-out;
+  }
 }
 
 .image {
