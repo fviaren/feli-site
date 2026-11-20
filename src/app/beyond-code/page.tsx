@@ -20,6 +20,10 @@ const BeyondCodePage = () => (
     />
 
     <Section id="places" title="Places I've lived">
+      <p>
+        Many harbours, one compass. Each port left a little salt in the
+        blood and a new word in the log.
+      </p>
       <PlaceTimeline places={PLACES} />
     </Section>
 
@@ -45,6 +49,10 @@ const BeyondCodePage = () => (
     </Section>
 
     <Section id="interests" title="Other interests">
+      <p>
+        What keeps a sailor happy between voyages, from the galley to the
+        crow&apos;s nest.
+      </p>
       <InterestList interests={INTERESTS} />
     </Section>
   </article>
