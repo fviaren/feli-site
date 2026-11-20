@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import type { Picture } from "@/content/picture";
 import styles from "./Carousel.module.css";
@@ -25,6 +25,7 @@ const getStep = (track: HTMLElement): number => {
 export const Carousel = ({ label, images }: CarouselProps) => {
   const trackId = useId();
   const trackRef = useRef<HTMLDivElement>(null);
+  const imageRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [current, setCurrent] = useState(0);
   // Kept after closing, so the picture stays visible while the dialog fades out
   const [zoomed, setZoomed] = useState(0);
@@ -58,6 +59,29 @@ export const Carousel = ({ label, images }: CarouselProps) => {
     }
   };
 
+  // Roving tabindex: the images are one tab stop, and the arrow keys move
+  // between them, so Tab can leave the carousel without visiting each image
+  const handleImageKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const targets: Record<string, number> = {
+      ArrowLeft: current - 1,
+      ArrowRight: current + 1,
+      Home: 0,
+      End: last,
+    };
+    const target = targets[event.key];
+
+    if (target === undefined) {
+      return;
+    }
+
+    // Also stops the browser's own arrow-key scrolling from doubling up
+    event.preventDefault();
+    const next = Math.min(last, Math.max(0, target));
+    // preventScroll, so goTo's smooth scroll isn't cut short by a jump
+    imageRefs.current[next]?.focus({ preventScroll: true });
+    goTo(next);
+  };
+
   return (
     <div
       role="region"
@@ -69,8 +93,6 @@ export const Carousel = ({ label, images }: CarouselProps) => {
         id={trackId}
         ref={trackRef}
         className={styles.track}
-        // Focusable so keyboard users can scroll it with the arrow keys
-        tabIndex={0}
         onScroll={(event) => handleScroll(event.currentTarget)}
       >
         {images.map((image, index) => {
@@ -86,14 +108,17 @@ export const Carousel = ({ label, images }: CarouselProps) => {
               className={styles.slide}
             >
               {/* The image's alt text names the button. Only the current
-                  one is a tab stop, so Tab doesn't walk through every
-                  image; the arrows and dots reach the others. */}
+                  one is a tab stop; see handleImageKeyDown. */}
               <button
+                ref={(element) => {
+                  imageRefs.current[index] = element;
+                }}
                 type="button"
                 tabIndex={isCurrent ? 0 : -1}
                 aria-haspopup={isCurrent ? "dialog" : undefined}
                 className={styles.zoom}
                 onClick={() => handleImageClick(index)}
+                onKeyDown={handleImageKeyDown}
               >
                 <Image
                   src={image.src}
@@ -118,11 +143,14 @@ export const Carousel = ({ label, images }: CarouselProps) => {
             disabled={current === 0}
             onClick={() => goTo(current - 1)}
           />
+          {/* Not in the tab order: for keyboard users they only repeat the
+              arrows. Pointer and screen reader users can still use them. */}
           <div className={styles.dots}>
             {images.map((image, index) => (
               <button
                 key={image.src}
                 type="button"
+                tabIndex={-1}
                 aria-label={`Image ${index + 1} of ${images.length}`}
                 aria-controls={trackId}
                 aria-current={index === current ? "true" : undefined}
