@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+import { useId, useRef, useState } from "react";
+import styles from "./Carousel.module.css";
+
+export type CarouselImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+type CarouselProps = {
+  /** Accessible name, e.g. "Drawings and paintings" */
+  label: string;
+  images: readonly CarouselImage[];
+};
+
+// Every slide is one step apart, so scroll position and index map directly
+const getStep = (track: HTMLElement): number => {
+  const slide = track.firstElementChild;
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+
+  return slide instanceof HTMLElement ? slide.offsetWidth + gap : 0;
+};
+
+// Follows the WAI-ARIA APG carousel pattern; scrolling works without
+// JavaScript, and the controls are an enhancement on top
+export const Carousel = ({ label, images }: CarouselProps) => {
+  const trackId = useId();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+  const last = images.length - 1;
+
+  const handleScroll = (track: HTMLDivElement) => {
+    const step = getStep(track);
+
+    if (step > 0) {
+      setCurrent(Math.min(last, Math.max(0, Math.round(track.scrollLeft / step))));
+    }
+  };
+
+  const goTo = (index: number) => {
+    const track = trackRef.current;
+
+    if (track) {
+      // No behavior option, so CSS decides and reduced motion is respected
+      track.scrollTo({ left: index * getStep(track) });
+    }
+  };
+
+  return (
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      className={styles.carousel}
+    >
+      <div
+        id={trackId}
+        ref={trackRef}
+        className={styles.track}
+        // Focusable so keyboard users can scroll it with the arrow keys
+        tabIndex={0}
+        onScroll={(event) => handleScroll(event.currentTarget)}
+      >
+        {images.map((image, index) => (
+          <div
+            key={image.src}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${images.length}`}
+            className={styles.slide}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              sizes="(max-width: 48rem) 70vw, 34rem"
+              className={styles.image}
+            />
+          </div>
+        ))}
+      </div>
+
+      {images.length > 1 && (
+        <div className={styles.controls}>
+          <ArrowButton
+            label="Previous image"
+            symbol="←"
+            controls={trackId}
+            disabled={current === 0}
+            onClick={() => goTo(current - 1)}
+          />
+          <div className={styles.dots}>
+            {images.map((image, index) => (
+              <button
+                key={image.src}
+                type="button"
+                aria-label={`Image ${index + 1} of ${images.length}`}
+                aria-controls={trackId}
+                aria-current={index === current ? "true" : undefined}
+                className={styles.dot}
+                onClick={() => goTo(index)}
+              />
+            ))}
+          </div>
+          <ArrowButton
+            label="Next image"
+            symbol="→"
+            controls={trackId}
+            disabled={current === last}
+            onClick={() => goTo(current + 1)}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+type ArrowButtonProps = {
+  label: string;
+  symbol: string;
+  controls: string;
+  disabled: boolean;
+  onClick: () => void;
+};
+
+// aria-disabled instead of disabled: a disabled button drops focus, so
+// keyboard users would be thrown back to the top of the page at either end
+const ArrowButton = ({
+  label,
+  symbol,
+  controls,
+  disabled,
+  onClick,
+}: ArrowButtonProps) => (
+  <button
+    type="button"
+    aria-label={label}
+    aria-controls={controls}
+    aria-disabled={disabled}
+    className={styles.arrow}
+    onClick={disabled ? undefined : onClick}
+  >
+    <span aria-hidden="true">{symbol}</span>
+  </button>
+);

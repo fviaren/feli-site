@@ -1,3 +1,5 @@
+import type { CarouselImage } from "@/components/ui/Carousel/Carousel";
+
 export type Place = {
   name: string;
   /** Free text, since a stay can span several separate periods */
@@ -78,4 +80,32 @@ export const INTERESTS: readonly Interest[] = [
     title: "Jigs on deck",
     description: "Dancing between chores, whenever the fiddle starts playing.",
   },
+];
+
+// Until the real photos exist; all placeholders share one size
+const placeholder = (number: number, alt: string): CarouselImage => ({
+  src: `/placeholders/placeholder-${number}.svg`,
+  alt,
+  width: 800,
+  height: 600,
+});
+
+export const ART: readonly CarouselImage[] = [
+  placeholder(1, "Ink map of an island shaped like a sleeping whale"),
+  placeholder(2, "Watercolour of a ship at dusk"),
+  placeholder(3, "Charcoal sketch of the harbour at low tide"),
+  placeholder(4, "Painted sea chest with a compass rose on the lid"),
+];
+
+export const GARDEN: readonly CarouselImage[] = [
+  placeholder(3, "Lime saplings in crates on the quarterdeck"),
+  placeholder(1, "Herbs drying from the rigging"),
+  placeholder(4, "A single tomato, guarded by the parrot"),
+  placeholder(2, "Seedlings in old rum barrels"),
+];
+
+export const CAT: readonly CarouselImage[] = [
+  placeholder(2, "The ship's cat asleep on a coil of rope"),
+  placeholder(4, "The ship's cat inspecting the cargo"),
+  placeholder(1, "The ship's cat on watch at the bow"),
 ];

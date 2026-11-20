@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { InterestList } from "@/components/life/InterestList/InterestList";
 import { PlaceTimeline } from "@/components/life/PlaceTimeline/PlaceTimeline";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
+import { Carousel } from "@/components/ui/Carousel/Carousel";
 import { Section } from "@/components/ui/Section/Section";
-import { INTERESTS, PLACES } from "@/content/life";
+import { ART, CAT, GARDEN, INTERESTS, PLACES } from "@/content/life";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ const BeyondCodePage = () => (
         Maps of islands no one has found yet, sketched in ink and finished
         with whatever paint was left in the hold.
       </p>
+      <Carousel label="Drawings and paintings" images={ART} />
     </Section>
 
     <Section id="garden" title="Garden">
@@ -39,6 +41,7 @@ const BeyondCodePage = () => (
         A few crates of soil on the quarterdeck, where limes grow to keep the
         scurvy away.
       </p>
+      <Carousel label="Garden" images={GARDEN} />
     </Section>
 
     <Section id="cat" title="The ship's cat">
@@ -46,6 +49,7 @@ const BeyondCodePage = () => (
         Keeper of the hold, terror of the rats, and the true captain of this
         vessel.
       </p>
+      <Carousel label="The ship's cat" images={CAT} />
     </Section>
 
     <Section id="interests" title="Other interests">

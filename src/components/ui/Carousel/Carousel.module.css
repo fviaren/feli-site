@@ -1,0 +1,116 @@
+.carousel {
+  /* Lets slides size against the whole carousel (cqi units) rather than
+     the track, whose padding would shrink a plain percentage */
+  container-type: inline-size;
+  --slide-width: 70cqi;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.track {
+  display: flex;
+  gap: var(--space-4);
+  /* Half of the space a slide leaves free, so the first and last can center */
+  padding-inline: calc((100cqi - var(--slide-width)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Stops a sideways swipe at the end from turning into browser back */
+  overscroll-behavior-x: contain;
+  /* The dots and arrows show the position instead */
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+.slide {
+  /* Less than 100%, so the neighbours peek in on both sides */
+  flex: 0 0 var(--slide-width);
+  scroll-snap-align: center;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.arrow {
+  /* 44px, a comfortable touch target */
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.arrow:hover {
+  border-color: var(--color-text);
+}
+
+.arrow[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.arrow[aria-disabled="true"]:hover {
+  border-color: var(--color-border);
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* The button is the 24px hit area; the visible dot is drawn inside it */
+.dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-full);
+}
+
+.dot:hover {
+  color: var(--color-text);
+}
+
+/* Filled, not only darker, so the current dot doesn't rely on colour alone */
+.dot[aria-current] {
+  color: var(--color-text);
+}
+
+.dot[aria-current]::before {
+  background: currentColor;
+}
