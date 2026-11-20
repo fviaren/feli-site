@@ -2,19 +2,14 @@
 
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
+import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
+import type { Picture } from "@/content/picture";
 import styles from "./Carousel.module.css";
-
-export type CarouselImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
 
 type CarouselProps = {
   /** Accessible name, e.g. "Drawings and paintings" */
   label: string;
-  images: readonly CarouselImage[];
+  images: readonly Picture[];
 };
 
 // Every slide is one step apart, so scroll position and index map directly
@@ -31,6 +26,9 @@ export const Carousel = ({ label, images }: CarouselProps) => {
   const trackId = useId();
   const trackRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
+  // Kept after closing, so the picture stays visible while the dialog fades out
+  const [zoomed, setZoomed] = useState(0);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
   const last = images.length - 1;
 
   const handleScroll = (track: HTMLDivElement) => {
@@ -50,6 +48,16 @@ export const Carousel = ({ label, images }: CarouselProps) => {
     }
   };
 
+  // The current image zooms; a click on a neighbour brings it to the centre
+  const handleImageClick = (index: number) => {
+    if (index === current) {
+      setZoomed(index);
+      setIsZoomOpen(true);
+    } else {
+      goTo(index);
+    }
+  };
+
   return (
     <div
       role="region"
@@ -65,25 +73,40 @@ export const Carousel = ({ label, images }: CarouselProps) => {
         tabIndex={0}
         onScroll={(event) => handleScroll(event.currentTarget)}
       >
-        {images.map((image, index) => (
-          <div
-            key={image.src}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${index + 1} of ${images.length}`}
-            data-current={index === current ? "" : undefined}
-            className={styles.slide}
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              sizes="(max-width: 48rem) 70vw, 34rem"
-              className={styles.image}
-            />
-          </div>
-        ))}
+        {images.map((image, index) => {
+          const isCurrent = index === current;
+
+          return (
+            <div
+              key={image.src}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${images.length}`}
+              data-current={isCurrent ? "" : undefined}
+              className={styles.slide}
+            >
+              {/* The image's alt text names the button. Only the current
+                  one is a tab stop, so Tab doesn't walk through every
+                  image; the arrows and dots reach the others. */}
+              <button
+                type="button"
+                tabIndex={isCurrent ? 0 : -1}
+                aria-haspopup={isCurrent ? "dialog" : undefined}
+                className={styles.zoom}
+                onClick={() => handleImageClick(index)}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(max-width: 48rem) 70vw, 34rem"
+                  className={styles.image}
+                />
+              </button>
+            </div>
+          );
+        })}
       </div>
 
       {images.length > 1 && (
@@ -116,6 +139,15 @@ export const Carousel = ({ label, images }: CarouselProps) => {
             onClick={() => goTo(current + 1)}
           />
         </div>
+      )}
+
+      {images.length > 0 && (
+        <Lightbox
+          label={label}
+          picture={images[zoomed]}
+          open={isZoomOpen}
+          onClose={() => setIsZoomOpen(false)}
+        />
       )}
     </div>
   );

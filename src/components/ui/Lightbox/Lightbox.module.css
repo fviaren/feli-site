@@ -1,0 +1,96 @@
+/* The backdrop is dark in both themes, so the controls use fixed light
+   colours instead of the theme tokens */
+.lightbox {
+  /* The browser centres a modal dialog with margin: auto, which the reset
+     in globals.css removes */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+/* Without this, the page behind would still scroll */
+:global(html):has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+/* On the image's top-right corner; the dialog is position: fixed, so it is
+   the containing block */
+.bar {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+/* A dark, see-through circle keeps the white X visible on light and dark
+   images alike */
+.close {
+  /* 44px, a comfortable touch target */
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.6);
+  color: inherit;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(0 0 0 / 0.8);
+  border-color: #ffffff;
+}
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  /* dvh follows the visible area as mobile browser bars appear and hide */
+  max-height: 90dvh;
+  border-radius: var(--radius-md);
+}
+
+/* Fade and grow in on open, the reverse on close. @starting-style gives
+   the values to animate from when the dialog appears; allow-discrete lets
+   display and overlay wait until the fade-out has finished. */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox,
+  .lightbox::backdrop {
+    transition:
+      opacity 300ms ease-in-out,
+      scale 300ms ease-in-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .lightbox:not([open]),
+  .lightbox:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  .lightbox:not([open]) {
+    scale: 0.95;
+  }
+
+  @starting-style {
+    .lightbox[open],
+    .lightbox[open]::backdrop {
+      opacity: 0;
+    }
+
+    .lightbox[open] {
+      scale: 0.95;
+    }
+  }
+}
