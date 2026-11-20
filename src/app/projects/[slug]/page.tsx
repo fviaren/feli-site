@@ -44,6 +44,14 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
       <Section id="tech" title="Tech stack">
         <TagList items={project.tech} />
       </Section>
+
+      {project.caseStudy.map(({ id, title, paragraphs }) => (
+        <Section key={id} id={id} title={title}>
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </Section>
+      ))}
     </article>
   );
 };
