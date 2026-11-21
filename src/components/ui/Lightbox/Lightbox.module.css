@@ -17,9 +17,12 @@
   background: rgb(0 0 0 / 0.85);
 }
 
-/* Without this, the page behind would still scroll */
+/* Without this, the page behind would still scroll. Hiding the overflow
+   also hides the scrollbar, so the gutter keeps its space and the page
+   doesn't shift sideways. */
 :global(html):has(.lightbox[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 /* On the image's top-right corner; the dialog is position: fixed, so it is
