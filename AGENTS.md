@@ -15,6 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Small, typed components, each with its own CSS Module; no `any`
 - Declare components and functions with `const` arrow functions, not `function` declarations
 - Named exports only, except files that Next.js or tooling load through their default export (`page`, `layout`, `not-found`, config files, …)
+- Prefer event handlers over `useEffect`; use effects only to sync with something outside React (for example a browser API) when no user event is involved
 - Colocate hooks and helpers with their only consumer; move them to `src/hooks/` (or `src/lib/`) once a second area uses them
 - Comments explain why, not what
 - Semantic HTML, keyboard accessible, responsive, supports dark mode
