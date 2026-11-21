@@ -20,6 +20,8 @@ export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
       width={picture.width}
       height={picture.height}
       sizes="90vw"
+      // Otherwise the browser drags a ghost copy of the image
+      draggable={false}
       className={styles.image}
     />
   </Dialog>
