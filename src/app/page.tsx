@@ -8,7 +8,7 @@ const HomePage = () => (
       title="Hi, I'm Felicitas."
       lead="Ahoy! Plunder the code, hoist the mainsail, and splice the mainbrace."
     />
-    <p className={styles.intro}>
+    <p>
       Shiver me timbers, the crew be sailin&apos; past the reef with a chest of
       doubloons and a parrot that knows too much. Weigh anchor, ye scallywags,
       for the horizon be wide and the grog be plenty.

@@ -5,10 +5,6 @@
   padding-block: var(--space-8);
 }
 
-.intro {
-  max-width: 60ch;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

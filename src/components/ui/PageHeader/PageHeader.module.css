@@ -11,7 +11,6 @@
 }
 
 .lead {
-  max-width: 60ch;
   font-size: var(--text-lg);
   color: var(--color-text-muted);
 }

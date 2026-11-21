@@ -43,7 +43,9 @@
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  --content-width: 48rem;
+  /* One width for header, content and footer; about 70-75 characters of
+     body text per line, within the usual 45-75 for readability */
+  --content-width: 40rem;
 }
 
 @media (prefers-color-scheme: dark) {
