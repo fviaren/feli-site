@@ -27,6 +27,19 @@
   }
 }
 
+/* While a mouse drags (see useDragScroll), the track follows the mouse
+   directly: snapping and smooth scrolling would fight it */
+.track[data-dragging] {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.track[data-dragging],
+.track[data-dragging] * {
+  cursor: grabbing;
+}
+
 .slide {
   /* Less than 100%, so the neighbours peek in on both sides */
   flex: 0 0 var(--slide-width);
@@ -58,7 +71,8 @@
   border: 0;
   border-radius: var(--radius-md);
   background: none;
-  cursor: pointer;
+  /* Side images are for dragging (or a click to bring them to the centre) */
+  cursor: grab;
 }
 
 .slide[data-current] .zoom {

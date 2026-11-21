@@ -5,6 +5,7 @@ import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import type { Picture } from "@/content/picture";
 import styles from "./Carousel.module.css";
+import { useDragScroll } from "./useDragScroll";
 
 type CarouselProps = {
   /** Accessible name, e.g. "Drawings and paintings" */
@@ -48,6 +49,11 @@ export const Carousel = ({ label, images }: CarouselProps) => {
       track.scrollTo({ left: index * getStep(track) });
     }
   };
+
+  // After a mouse drag, settle on whichever image is now closest
+  const dragHandlers = useDragScroll((track) => {
+    goTo(Math.round(track.scrollLeft / getStep(track)));
+  });
 
   // The current image zooms; a click on a neighbour brings it to the centre
   const handleImageClick = (index: number) => {
@@ -94,6 +100,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
         ref={trackRef}
         className={styles.track}
         onScroll={(event) => handleScroll(event.currentTarget)}
+        {...dragHandlers}
       >
         {images.map((image, index) => {
           const isCurrent = index === current;
@@ -126,6 +133,8 @@ export const Carousel = ({ label, images }: CarouselProps) => {
                   width={image.width}
                   height={image.height}
                   sizes="(max-width: 48rem) 70vw, 34rem"
+                  // Otherwise the browser drags a ghost copy of the image
+                  draggable={false}
                   className={styles.image}
                 />
               </button>
