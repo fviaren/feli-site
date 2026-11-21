@@ -6,4 +6,6 @@
   /* dvh follows the visible area as mobile browser bars appear and hide */
   max-height: 90dvh;
   border-radius: var(--radius-md);
+  /* A click closes it (see Lightbox), the reverse of the zoom-in */
+  cursor: zoom-out;
 }

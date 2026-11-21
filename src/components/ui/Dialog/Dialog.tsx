@@ -13,10 +13,17 @@ type DialogProps = {
   ref: Ref<HTMLDialogElement>;
   /** Accessible name of the dialog */
   label: string;
+  /** Also close on a click on the content, not only on the backdrop */
+  closeOnContentClick?: boolean;
   children: ReactNode;
 };
 
-export const Dialog = ({ ref, label, children }: DialogProps) => {
+export const Dialog = ({
+  ref,
+  label,
+  closeOnContentClick = false,
+  children,
+}: DialogProps) => {
   // A click that starts on the content and ends on the backdrop also
   // targets the dialog, so the press has to start on the backdrop too
   const pressedOnBackdrop = useRef(false);
@@ -32,7 +39,10 @@ export const Dialog = ({ ref, label, children }: DialogProps) => {
       // A click on the backdrop targets the dialog itself; Esc and the
       // Close button cover keyboard users
       onClick={(event) => {
-        if (pressedOnBackdrop.current && event.target === event.currentTarget) {
+        const onBackdrop =
+          pressedOnBackdrop.current && event.target === event.currentTarget;
+
+        if (closeOnContentClick || onBackdrop) {
           event.currentTarget.close();
         }
       }}

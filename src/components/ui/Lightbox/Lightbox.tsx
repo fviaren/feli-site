@@ -13,7 +13,8 @@ type LightboxProps = {
 };
 
 export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
-  <Dialog ref={ref} label={label}>
+  // A click on the image zooms back out, mirroring the click that opened it
+  <Dialog ref={ref} label={label} closeOnContentClick>
     <Image
       src={picture.src}
       alt={picture.alt}
