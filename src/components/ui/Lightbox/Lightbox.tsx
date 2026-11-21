@@ -1,18 +1,19 @@
 import Image from "next/image";
+import type { Ref } from "react";
 import { Dialog } from "@/components/ui/Dialog/Dialog";
 import type { Picture } from "@/content/picture";
 import styles from "./Lightbox.module.css";
 
 type LightboxProps = {
+  /** Open it with ref.current.showModal(); see Dialog */
+  ref: Ref<HTMLDialogElement>;
   /** Accessible name of the dialog, e.g. "Drawings and paintings" */
   label: string;
   picture: Picture;
-  open: boolean;
-  onClose: () => void;
 };
 
-export const Lightbox = ({ label, picture, open, onClose }: LightboxProps) => (
-  <Dialog label={label} open={open} onClose={onClose}>
+export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
+  <Dialog ref={ref} label={label}>
     <Image
       src={picture.src}
       alt={picture.alt}

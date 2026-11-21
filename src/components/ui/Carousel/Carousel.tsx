@@ -28,9 +28,9 @@ export const Carousel = ({ label, images }: CarouselProps) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [current, setCurrent] = useState(0);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
   // Kept after closing, so the picture stays visible while the dialog fades out
   const [zoomed, setZoomed] = useState(0);
-  const [isZoomOpen, setIsZoomOpen] = useState(false);
   const last = images.length - 1;
 
   const handleScroll = (track: HTMLDivElement) => {
@@ -59,7 +59,9 @@ export const Carousel = ({ label, images }: CarouselProps) => {
   const handleImageClick = (index: number) => {
     if (index === current) {
       setZoomed(index);
-      setIsZoomOpen(true);
+      // Opened here in the handler rather than synced from state in a
+      // useEffect: one render less, and it opens where the click happens
+      lightboxRef.current?.showModal();
     } else {
       goTo(index);
     }
@@ -179,12 +181,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
       )}
 
       {images.length > 0 && (
-        <Lightbox
-          label={label}
-          picture={images[zoomed]}
-          open={isZoomOpen}
-          onClose={() => setIsZoomOpen(false)}
-        />
+        <Lightbox ref={lightboxRef} label={label} picture={images[zoomed]} />
       )}
     </div>
   );
