@@ -1,0 +1,88 @@
+/* Only what every dialog shares; the content inside sets its own look */
+.dialog {
+  /* The browser centres a modal dialog with margin: auto, which the reset
+     in globals.css removes */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+/* Without this, the page behind would still scroll. Hiding the overflow
+   also hides the scrollbar, so the gutter keeps its space and the page
+   doesn't shift sideways. */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Top-right corner of the box; the dialog is position: fixed, so it is the
+   containing block */
+.bar {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+/* A dark, see-through circle with a white X stays visible on any content
+   behind it, in both themes, so it uses fixed colours instead of tokens */
+.close {
+  /* 44px, a comfortable touch target */
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(0 0 0 / 0.8);
+  border-color: #ffffff;
+}
+
+/* Fade and grow in on open, the reverse on close. @starting-style gives
+   the values to animate from when the dialog appears; allow-discrete lets
+   display and overlay wait until the fade-out has finished. */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog,
+  .dialog::backdrop {
+    transition:
+      opacity 300ms ease-in-out,
+      scale 300ms ease-in-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .dialog:not([open]),
+  .dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  .dialog:not([open]) {
+    scale: 0.95;
+  }
+
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .dialog[open] {
+      scale: 0.95;
+    }
+  }
+}
