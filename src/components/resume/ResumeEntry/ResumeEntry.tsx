@@ -1,4 +1,4 @@
-import type { ResumeItem } from "@/content/profile";
+import type { PartialDate, ResumeItem } from "@/content/profile";
 import styles from "./ResumeEntry.module.css";
 
 type ResumeEntryProps = {
@@ -12,11 +12,20 @@ const monthYear = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-const formatMonth = (value: string): string =>
-  monthYear.format(new Date(`${value}-01T00:00:00Z`));
+// "Mar 2021", or just "2012" when there's no month
+const formatDate = ({ year, month }: PartialDate): string =>
+  month
+    ? // Date counts months from 0, people from 1
+      monthYear.format(new Date(Date.UTC(year, month - 1)))
+    : String(year);
+
+// The machine-readable form for <time dateTime>: "2021-03" or "2012"
+const toDateTime = ({ year, month }: PartialDate): string =>
+  month ? `${year}-${String(month).padStart(2, "0")}` : String(year);
 
 export const ResumeEntry = ({ item }: ResumeEntryProps) => {
-  const { title, organization, location, start, end, highlights } = item;
+  const { title, organization, location, start, end, note, highlights } =
+    item;
 
   return (
     <article className={styles.entry}>
@@ -26,9 +35,14 @@ export const ResumeEntry = ({ item }: ResumeEntryProps) => {
         {location && ` · ${location}`}
       </p>
       <p className={styles.meta}>
-        <time dateTime={start}>{formatMonth(start)}</time>
+        <time dateTime={toDateTime(start)}>{formatDate(start)}</time>
         {" – "}
-        {end ? <time dateTime={end}>{formatMonth(end)}</time> : "Present"}
+        {end ? (
+          <time dateTime={toDateTime(end)}>{formatDate(end)}</time>
+        ) : (
+          "Present"
+        )}
+        {note && ` · ${note}`}
       </p>
       {highlights.length > 0 && (
         <ul className={styles.highlights}>

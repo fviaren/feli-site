@@ -6,14 +6,25 @@ export type Language = {
   level: string;
 };
 
+/** 1 to 12, as people count them (JavaScript's Date counts from 0) */
+export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
+/** A date known to the year, and to the month when that's known */
+export type PartialDate = {
+  year: number;
+  /** Leave out when only the year is known */
+  month?: Month;
+};
+
 export type ResumeItem = {
   title: string;
   organization: string;
   location?: string;
-  /** "YYYY-MM" */
-  start: string;
-  /** "YYYY-MM"; omit for a current role */
-  end?: string;
+  start: PartialDate;
+  /** Leave out for a current role */
+  end?: PartialDate;
+  /** Short context shown after the dates, e.g. "joined as an intern" */
+  note?: string;
   highlights: readonly string[];
 };
 
@@ -42,7 +53,7 @@ export const EXPERIENCE: readonly ResumeItem[] = [
     title: "Job title",
     organization: "Company name",
     location: "Remote",
-    start: "2024-01",
+    start: { year: 2024, month: 1 },
     highlights: [
       "Placeholder: outcome achieved, with a number if possible.",
       "Placeholder: something built or improved, and the impact.",
@@ -52,8 +63,8 @@ export const EXPERIENCE: readonly ResumeItem[] = [
     title: "Previous job title",
     organization: "Previous company",
     location: "City, Country",
-    start: "2021-06",
-    end: "2023-12",
+    start: { year: 2021, month: 6 },
+    end: { year: 2023, month: 12 },
     highlights: ["Placeholder: a key responsibility or achievement."],
   },
 ];
@@ -62,8 +73,8 @@ export const EDUCATION: readonly ResumeItem[] = [
   {
     title: "Degree or course",
     organization: "School or platform",
-    start: "2017-03",
-    end: "2021-03",
+    start: { year: 2017, month: 3 },
+    end: { year: 2021, month: 3 },
     highlights: [],
   },
 ];
