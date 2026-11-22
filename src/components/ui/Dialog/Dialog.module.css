@@ -53,6 +53,15 @@
   border-color: #ffffff;
 }
 
+/* The global focus ring is dark in light mode and would vanish against
+   the image and the dark backdrop; white with a dark edge shows on any
+   background */
+.close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #000000;
+}
+
 /* Fade and grow in on open, the reverse on close. @starting-style gives
    the values to animate from when the dialog appears; allow-discrete lets
    display and overlay wait until the fade-out has finished. */
