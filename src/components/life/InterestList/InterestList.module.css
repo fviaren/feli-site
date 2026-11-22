@@ -1,18 +1,9 @@
-.list {
-  display: flex;
-  flex-direction: column;
+/* As many columns of at least 14rem as fit, like the projects grid. Items
+   stretch to the tallest card in their row (see InterestCard). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: var(--space-4);
   padding: 0;
   list-style: none;
-}
-
-.interest {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.title {
-  font-size: var(--text-lg);
-  font-weight: 600;
 }

@@ -1,0 +1,117 @@
+/* Two lines, then "…". The prefixed form is the one all browsers support
+   today; the standard line-clamp takes over as browsers adopt it. */
+.text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Pinned to the bottom, so it sits in the same place on every card */
+.more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--color-text);
+}
+
+/* Read by screen readers, invisible on screen */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The dialog box: theme colours, unlike the lightbox's dark backdrop. It
+   clips to its rounded corners and doesn't scroll itself; only the text
+   below the image does, so the scrollbar can't square off the corners. */
+.box {
+  display: flex;
+  flex-direction: column;
+  width: min(32rem, calc(100vw - 2 * var(--space-4)));
+  max-height: 90dvh;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* 16:9 rather than 4:3, leaving more room for the text; the illustrations
+   can be made to this ratio */
+.image {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.scroll {
+  /* min-height: 0 lets it shrink below its content, so it scrolls
+     instead of pushing the box past max-height */
+  min-height: 0;
+  /* Inset, so the scrollbar floats inside the box instead of running
+     along its rounded edge. The bottom gets the full 24px here rather than
+     as padding inside: padding inside only shows once scrolled to the end,
+     while this is where the text is cut off mid-scroll. */
+  margin: var(--space-2) var(--space-2) var(--space-5);
+  overflow-y: auto;
+}
+
+/* Standard properties for Firefox; they would switch off the -webkit-
+   styling below in Chrome, so only browsers without it get them */
+@supports not selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-text-muted) transparent;
+  }
+}
+
+/* Chrome, Edge and Safari: a slim rounded thumb without arrow buttons */
+.scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.scroll::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Browsers let keyboard users focus a scrolling area to scroll it. Inset,
+   because the box clips anything drawn outside its edges. */
+.scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Plus the scroll area's 8px inset: 24px from the box's sides and top */
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}

@@ -1,3 +1,4 @@
+import { InterestCard } from "@/components/life/InterestCard/InterestCard";
 import type { Interest } from "@/content/life";
 import styles from "./InterestList.module.css";
 
@@ -6,11 +7,10 @@ type InterestListProps = {
 };
 
 export const InterestList = ({ interests }: InterestListProps) => (
-  <ul className={styles.list}>
-    {interests.map(({ title, description }) => (
-      <li key={title} className={styles.interest}>
-        <h3 className={styles.title}>{title}</h3>
-        <p>{description}</p>
+  <ul className={styles.grid}>
+    {interests.map((interest) => (
+      <li key={interest.title}>
+        <InterestCard interest={interest} />
       </li>
     ))}
   </ul>

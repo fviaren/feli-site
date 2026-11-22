@@ -10,8 +10,18 @@ export type Place = {
 
 export type Interest = {
   title: string;
+  /** Clamped to two lines on the card; the full text opens in a dialog */
   description: string;
+  picture: Picture;
 };
+
+// Until the real photos exist; all placeholders share one size
+const placeholder = (number: number, alt: string): Picture => ({
+  src: `/placeholders/placeholder-${number}.svg`,
+  alt,
+  width: 800,
+  height: 600,
+});
 
 /** In the order they were lived in */
 export const PLACES: readonly Place[] = [
@@ -50,45 +60,50 @@ export const PLACES: readonly Place[] = [
 export const INTERESTS: readonly Interest[] = [
   {
     title: "Crew and kin",
-    description: "Long dinners on deck with the people who matter most.",
+    description:
+      "Long dinners on deck with the people who matter most. No voyage is worth much without someone to tell the tale to when the anchor drops.",
+    picture: placeholder(1, "A long table on deck, set for the whole crew"),
   },
   {
     title: "The galley",
-    description: "Baking ship's bread and finding out what keeps a sailor strong.",
+    description:
+      "Baking ship's bread and finding out what keeps a sailor strong. The bread starter has sailed with this ship longer than most of the crew, and the cook has opinions about limes, oats, and fish. Most of them are right. Every morning before the first bell, the dough is folded, turned, and left to rise beside the warm stones of the galley stove. On stormy days it rises slower, as if it too were waiting for calmer water. The crew has learned to read the bread like a barometer: a flat loaf means rough seas, a tall one means a fair wind by noon. Nobody has proven this wrong yet. The cook keeps a log of every bake, with notes on flour, salt, weather, and which sailor tried to steal a slice before it cooled. That last column is the longest. Between bakes there are experiments: seaweed crackers, a lime and honey tonic, a stew that the parrot refuses to discuss. Some recipes make it into the log for good. Others are thrown overboard with ceremony, and the fish seem grateful for neither.",
+    picture: placeholder(2, "A loaf of ship's bread cooling on a barrel"),
   },
   {
     title: "Games at anchor",
     description: "Dice, cards, and the occasional mutiny over the rules.",
+    picture: placeholder(3, "Dice and cards spread across a sea chest"),
   },
   {
     title: "Books in the hold",
     description: "Tales of other voyages, read by lantern light.",
+    picture: placeholder(4, "A stack of salt-stained books by a lantern"),
   },
   {
     title: "Calm seas",
-    description: "Quiet mornings and steady breathing before the wind picks up.",
+    description:
+      "Quiet mornings and steady breathing before the wind picks up. Fewer town criers, more sunrises. The crew sleeps better for it.",
+    picture: placeholder(1, "Flat water at dawn, with no sail in sight"),
   },
   {
     title: "Taking the helm",
-    description: "A captain's papers in the sea chest, and a longing for open water.",
+    description:
+      "A captain's papers in the sea chest, and a longing for open water. The papers say captain. The calendar says not this season. The sea can wait a little longer.",
+    picture: placeholder(2, "A ship's wheel, polished and waiting"),
   },
   {
     title: "Shanties",
-    description: "Lessons in the hold, and a song or two for the crew on shore leave.",
+    description:
+      "Lessons in the hold, and a song or two for the crew on shore leave. Twice now, the whole harbour has gathered to listen. Both times the parrot sang along.",
+    picture: placeholder(3, "A sheet of shanty lyrics pinned to the mast"),
   },
   {
     title: "Jigs on deck",
     description: "Dancing between chores, whenever the fiddle starts playing.",
+    picture: placeholder(4, "Footprints in spilled flour on the galley floor"),
   },
 ];
-
-// Until the real photos exist; all placeholders share one size
-const placeholder = (number: number, alt: string): Picture => ({
-  src: `/placeholders/placeholder-${number}.svg`,
-  alt,
-  width: 800,
-  height: 600,
-});
 
 export const ART: readonly Picture[] = [
   placeholder(1, "Ink map of an island shaped like a sleeping whale"),
