@@ -34,13 +34,64 @@ export type ContactLink = {
   href: string;
 };
 
-export const SKILLS: readonly string[] = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "HTML & CSS",
-  "Node.js",
-  "Accessibility",
+export type SkillGroup = {
+  name: string;
+  skills: readonly [string, ...string[]];
+};
+
+export const SKILL_GROUPS: readonly SkillGroup[] = [
+  {
+    name: "Programming languages",
+    skills: ["TypeScript", "JavaScript", "Kotlin", "Python", "SQL"],
+  },
+  {
+    name: "Frontend",
+    skills: [
+      "React",
+      "React Query",
+      "Svelte",
+      "HTML",
+      "CSS",
+      "Responsive layouts",
+      "Accessibility",
+    ],
+  },
+  {
+    name: "Testing, APIs and data",
+    skills: [
+      "Playwright",
+      "Cypress",
+      "Unit tests",
+      "Integration tests",
+      "OpenAPI contracts",
+      "Event tracking (Avo)",
+      "PostgreSQL",
+      "MongoDB",
+    ],
+  },
+  {
+    name: "Practices",
+    skills: [
+      "RFCs",
+      "Technical documentation",
+      "Code review",
+      "Cross-team delivery",
+      "Mentoring",
+      "Interviewing",
+      "Public speaking",
+    ],
+  },
+  {
+    name: "Tools",
+    skills: [
+      "Git",
+      "GitHub",
+      "Jira",
+      "Claude Code",
+      "Cursor",
+      "GitHub Copilot",
+    ],
+  },
 ];
 
 export const LANGUAGES: readonly Language[] = [

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LanguageList } from "@/components/ui/LanguageList/LanguageList";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
-import { TagList } from "@/components/ui/TagList/TagList";
-import { LANGUAGES, SKILLS } from "@/content/profile";
+import { SkillGroupList } from "@/components/profile/SkillGroupList/SkillGroupList";
+import { LANGUAGES, SKILL_GROUPS } from "@/content/profile";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ const AboutPage = () => (
     </Section>
 
     <Section id="skills" title="Skills">
-      <TagList items={SKILLS} />
+      <SkillGroupList groups={SKILL_GROUPS} />
     </Section>
 
     <Section id="looking-for" title="What I'm looking for">

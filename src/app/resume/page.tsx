@@ -4,8 +4,13 @@ import { ContactLinks } from "@/components/ui/ContactLinks/ContactLinks";
 import { LanguageList } from "@/components/ui/LanguageList/LanguageList";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
-import { TagList } from "@/components/ui/TagList/TagList";
-import { EDUCATION, EXPERIENCE, LANGUAGES, SKILLS } from "@/content/profile";
+import { SkillGroupList } from "@/components/profile/SkillGroupList/SkillGroupList";
+import {
+  EDUCATION,
+  EXPERIENCE,
+  LANGUAGES,
+  SKILL_GROUPS,
+} from "@/content/profile";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -37,7 +42,7 @@ const ResumePage = () => (
     </Section>
 
     <Section id="skills" title="Skills">
-      <TagList items={SKILLS} />
+      <SkillGroupList groups={SKILL_GROUPS} />
     </Section>
 
     <Section id="languages" title="Languages">

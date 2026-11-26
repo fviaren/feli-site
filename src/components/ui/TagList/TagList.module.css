@@ -12,4 +12,7 @@
   border-radius: var(--radius-full);
   background: var(--color-surface);
   font-size: var(--text-sm);
+  /* If a long tag still wraps on a narrow screen, even lines leave less
+     empty space on the right of the pill */
+  text-wrap: balance;
 }
