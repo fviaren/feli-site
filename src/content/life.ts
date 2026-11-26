@@ -15,6 +15,24 @@ export type Interest = {
   picture: Picture;
 };
 
+export const LIFE_INTRO =
+  "When the ship is at anchor, the crew has a life of its own, arr.";
+
+/** One short intro per section of the page */
+export const LIFE_SECTION_INTROS: Record<
+  "places" | "art" | "garden" | "cat" | "interests",
+  string
+> = {
+  places:
+    "Many harbours, one compass. Each port left a little salt in the blood and a new word in the log.",
+  art: "Maps of islands no one has found yet, sketched in ink and finished with whatever paint was left in the hold.",
+  garden:
+    "A few crates of soil on the quarterdeck, where limes grow to keep the scurvy away.",
+  cat: "Keeper of the hold, terror of the rats, and the true captain of this vessel.",
+  interests:
+    "What keeps a sailor happy between voyages, from the galley to the crow's nest.",
+};
+
 // Until the real photos exist; all placeholders share one size
 const placeholder = (number: number, alt: string): Picture => ({
   src: `/placeholders/placeholder-${number}.svg`,

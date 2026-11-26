@@ -19,6 +19,9 @@ export type Project = {
   caseStudy: readonly CaseStudySection[];
 };
 
+export const PROJECTS_INTRO =
+  "Ahoy, a chest of treasures hauled up from the deep, each one polished till it shines.";
+
 export const PROJECTS: readonly Project[] = [
   {
     slug: "this-website",

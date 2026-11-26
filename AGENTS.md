@@ -19,6 +19,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Model data so invalid values can't be written: unions, optional fields and non-empty tuples instead of free-form strings checked at runtime
 - Prefer event handlers over `useEffect`; use effects only to sync with something outside React (for example a browser API) when no user event is involved
 - Colocate hooks and helpers with their only consumer; move them to `src/hooks/` (or `src/lib/`) once a second area uses them
+- Keep site copy and data in `src/content/`; pages and components arrange it and own only UI labels (headings, link and button text)
 - Comments explain why, not what
 - Semantic HTML, keyboard accessible, responsive, supports dark mode
 - Work one small step at a time: propose a short plan first and wait for confirmation

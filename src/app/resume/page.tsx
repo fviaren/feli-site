@@ -9,6 +9,7 @@ import {
   EARLIER_EXPERIENCE,
   EDUCATION,
   EXPERIENCE,
+  HEADLINE,
   LANGUAGES,
   SKILL_GROUPS,
   SUMMARY,
@@ -24,10 +25,7 @@ export const metadata: Metadata = {
 const ResumePage = () => (
   <article className={styles.resume}>
     <div className={styles.intro}>
-      <PageHeader
-        title="Felicitas Viarenghi"
-        lead="Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)"
-      />
+      <PageHeader title="Felicitas Viarenghi" lead={HEADLINE} />
       <ContactLinks />
       <a
         className={styles.download}

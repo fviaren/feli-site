@@ -29,6 +29,16 @@ export type ResumeItem = {
   highlights: readonly string[];
 };
 
+/** One line: role and location, as at the top of the resume */
+export const HEADLINE =
+  "Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)";
+
+export const TAGLINE =
+  "Ahoy! Plunder the code, hoist the mainsail, and splice the mainbrace.";
+
+export const PITCH =
+  "Shiver me timbers, the crew be sailin' past the reef with a chest of doubloons and a parrot that knows too much. Weigh anchor, ye scallywags, for the horizon be wide and the grog be plenty.";
+
 export const INTRO =
   "I'm Felicitas, a frontend-leaning product engineer in Buenos Aires. I build web products in TypeScript and React, bringing a solid business background and real care for the people who use them.";
 
