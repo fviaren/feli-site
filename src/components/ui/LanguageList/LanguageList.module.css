@@ -1,0 +1,15 @@
+/* On paper, one comma-separated line saves space: "English (bilingual), …" */
+@media print {
+  .list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: inline;
+  }
+
+  .item:not(:last-child)::after {
+    content: ", ";
+  }
+}

@@ -3,3 +3,13 @@
   flex-direction: column;
   gap: var(--space-5);
 }
+
+@media print {
+  .list {
+    display: block;
+  }
+
+  .list > * + * {
+    margin-top: var(--space-5);
+  }
+}

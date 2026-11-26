@@ -19,8 +19,27 @@
   padding-left: var(--space-5);
 }
 
+/* Keeping a whole entry together pushed long roles to the next page and
+   left big gaps. Keep the title with the dates, and each bullet whole */
 @media print {
   .entry {
+    display: block;
+  }
+
+  .entry > * + * {
+    margin-top: var(--space-1);
+  }
+
+  .entry > .highlights {
+    margin-top: var(--space-2);
+  }
+
+  .title,
+  .meta {
+    break-after: avoid;
+  }
+
+  .highlights li {
     break-inside: avoid;
   }
 }

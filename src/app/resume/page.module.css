@@ -17,9 +17,19 @@
 }
 
 @media print {
-  .resume {
-    gap: var(--space-5);
+  /* Block flow with margins instead of flex gaps: see body in globals.css */
+  .resume,
+  .intro {
+    display: block;
     padding-block: 0;
+  }
+
+  .resume > * + * {
+    margin-top: var(--space-6);
+  }
+
+  .intro > * + * {
+    margin-top: var(--space-3);
   }
 
   .printHint {

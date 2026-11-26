@@ -16,3 +16,22 @@
      empty space on the right of the pill */
   text-wrap: balance;
 }
+
+/* On paper, pills take space and ink: show the tags as plain, comma-separated text */
+@media print {
+  .list {
+    display: block;
+  }
+
+  .tag {
+    display: inline;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: inherit;
+  }
+
+  .tag:not(:last-child)::after {
+    content: ", ";
+  }
+}

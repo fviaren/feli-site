@@ -14,8 +14,20 @@
   font-weight: 600;
 }
 
+/* One row per group on paper, names in a column: "Frontend   React, …" */
 @media print {
+  .list {
+    display: block;
+  }
+
+  .list > * + * {
+    margin-top: var(--space-1);
+  }
+
   .group {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: var(--space-3);
     break-inside: avoid;
   }
 }

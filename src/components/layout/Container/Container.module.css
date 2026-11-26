@@ -4,3 +4,11 @@
   margin-inline: auto;
   padding-inline: var(--space-4);
 }
+
+/* The page margins (@page) already frame the content on paper */
+@media print {
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+}

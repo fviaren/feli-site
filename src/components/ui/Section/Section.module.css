@@ -4,6 +4,20 @@
   gap: var(--space-3);
 }
 
+@media print {
+  .section {
+    display: block;
+  }
+
+  .section > * + * {
+    margin-top: var(--space-3);
+  }
+
+  .heading {
+    break-after: avoid;
+  }
+}
+
 .heading {
   font-size: var(--text-xl);
   font-weight: 600;
