@@ -29,6 +29,55 @@ export type ResumeItem = {
   highlights: readonly string[];
 };
 
+export const INTRO =
+  "I'm Felicitas, a frontend-leaning product engineer in Buenos Aires. I build web products in TypeScript and React, bringing a solid business background and real care for the people who use them.";
+
+/** How I moved into engineering, one string per paragraph */
+export const CAREER_STORY: readonly [string, ...string[]] = [
+  "I studied business in Buenos Aires and Paris. After a few years in analyst and administrative roles, I spent six years in digital marketing in Berlin, launching and managing channels at companies like Vinted and Auto1.",
+  "Programming caught my interest early. In my first jobs I took VBA courses, then learned Python and built automation tools for different teams. In marketing, the parts I enjoyed most were the technical ones: setting up tracking, working closely with data teams, and automating our reporting.",
+  "In 2020 I decided to become a software engineer. With support from two former colleagues who were engineers, I immersed myself fully: online courses, one-to-one mentoring, a bootcamp, and my own projects to put it all into practice.",
+  "In 2021 I joined Wolt as an engineering intern, and I've been building there since: first invoicing tools, then the consumer web app, and now advertising products for brands and venues. My business background helps me see why a feature or a tool matters, not only how to build it, and more than a decade across different companies and teams has given me a strong professional foundation.",
+  "After twelve years in Berlin, I moved back to Buenos Aires, ready for a new chapter.",
+];
+
+export type WorkPrinciple = {
+  /** Shown in bold, as the point's short summary */
+  lead: string;
+  detail: string;
+};
+
+export const WORK_PRINCIPLES: readonly WorkPrinciple[] = [
+  {
+    lead: "I own things beyond the code,",
+    detail:
+      "from the RFC and the API contract to the rollout and the bug reports after release.",
+  },
+  {
+    lead: "I talk to people early and often.",
+    detail:
+      "I work with designers and product leads to understand a brief and suggest improvements, and I keep other teams in sync so we decide things together.",
+  },
+  {
+    lead: "I think as the person using it.",
+    detail:
+      "Accessibility, edge cases and clear wording are part of the work, not a final pass.",
+  },
+  {
+    lead: "I want to understand the why,",
+    detail:
+      "and I write it down in RFCs, guides and decision notes, so the team doesn't depend on memory.",
+  },
+  {
+    lead: "I care about the people I work with.",
+    detail:
+      "Beyond onboarding and mentoring, I give feedback and encouragement, make time to listen, and suggest team events so we get to know each other. A team lead once told me the team became more open and joyful after I joined, with people more comfortable asking questions and sharing their opinions.",
+  },
+];
+
+export const INTERESTS_SUMMARY =
+  "Outside of work, I like to do as much as I can with my hands and body: painting, crafts, gardening, yoga and singing. I'm always curious about something new, so I sometimes put one aside for a while to make room for another, or return to an old favorite. This past year, my main focus has been my family and it has been a time full of learning and joy.";
+
 export type ContactLink = {
   /** Shown as text, so it also reads well on a printed resume */
   label: string;
@@ -49,6 +98,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     name: "Frontend",
     skills: [
       "React",
+      "Next.js",
       "React Query",
       "Svelte",
       "HTML",
@@ -93,6 +143,20 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       "GitHub Copilot",
     ],
   },
+];
+
+/** A short selection for the About page; the Resume shows every group */
+export const CORE_SKILLS: readonly [string, ...string[]] = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "React Query",
+  "HTML and CSS",
+  "Accessibility",
+  "Playwright",
+  "OpenAPI",
+  "Kotlin",
+  "Python",
 ];
 
 export const LANGUAGES: readonly Language[] = [

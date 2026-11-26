@@ -129,6 +129,13 @@ h3 {
   text-wrap: balance;
 }
 
+/* Browsers default to 700, which looks heavy and soft next to the 600 used
+   for headings and titles */
+strong,
+b {
+  font-weight: 600;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.2em;
