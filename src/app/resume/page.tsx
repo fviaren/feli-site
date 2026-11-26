@@ -29,10 +29,28 @@ const ResumePage = () => (
         lead="Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)"
       />
       <ContactLinks />
-      <p className={styles.printHint}>
-        To get a PDF, use your browser&apos;s Print and choose &ldquo;Save as
-        PDF&rdquo;.
-      </p>
+      <a
+        className={styles.download}
+        href="/Felicitas-Viarenghi-Resume.pdf"
+        download
+      >
+        {/* Decorative: the text already says what the link does */}
+        <svg
+          className={styles.icon}
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 4v11" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
+        Download resume (PDF)
+      </a>
     </div>
 
     <Section id="summary" title="Summary">
