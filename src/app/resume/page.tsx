@@ -6,10 +6,12 @@ import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
 import { SkillGroupList } from "@/components/profile/SkillGroupList/SkillGroupList";
 import {
+  EARLIER_EXPERIENCE,
   EDUCATION,
   EXPERIENCE,
   LANGUAGES,
   SKILL_GROUPS,
+  SUMMARY,
 } from "@/content/profile";
 import styles from "./page.module.css";
 
@@ -24,7 +26,7 @@ const ResumePage = () => (
     <div className={styles.intro}>
       <PageHeader
         title="Felicitas Viarenghi"
-        lead="Placeholder: Frontend / Full Stack Developer · Remote"
+        lead="Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)"
       />
       <ContactLinks />
       <p className={styles.printHint}>
@@ -33,8 +35,16 @@ const ResumePage = () => (
       </p>
     </div>
 
+    <Section id="summary" title="Summary">
+      <p>{SUMMARY}</p>
+    </Section>
+
     <Section id="experience" title="Experience">
       <ResumeList items={EXPERIENCE} />
+    </Section>
+
+    <Section id="earlier-experience" title="Earlier experience">
+      <ResumeList items={EARLIER_EXPERIENCE} />
     </Section>
 
     <Section id="education" title="Education">
