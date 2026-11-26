@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Projects by Felicitas.",
+  description: "Things I've built, and the decisions behind them.",
 };
 
 const ProjectsPage = () => (
