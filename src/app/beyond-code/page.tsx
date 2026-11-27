@@ -18,7 +18,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Life beyond code",
   description:
-    "Life beyond code: the places I've lived, my art, my garden, and what else I love.",
+    "The places I've lived, my art, my garden, my cat, and what else I enjoy.",
 };
 
 const BeyondCodePage = () => (
@@ -40,9 +40,9 @@ const BeyondCodePage = () => (
       <Carousel label="Garden" images={GARDEN} />
     </Section>
 
-    <Section id="cat" title="The ship's cat">
+    <Section id="cat" title="Meet Fluffy">
       <p>{LIFE_SECTION_INTROS.cat}</p>
-      <Carousel label="The ship's cat" images={CAT} />
+      <Carousel label="Fluffy" images={CAT} />
     </Section>
 
     <Section id="interests" title="Other interests">

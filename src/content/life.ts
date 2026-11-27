@@ -2,10 +2,11 @@ import type { Picture } from "@/content/picture";
 
 export type Place = {
   name: string;
-  /** Free text, since a stay can span several separate periods */
+  /** A length or a moment rather than dates, which tell the story better */
   period: string;
-  work: string;
-  life: string;
+  /** One string per paragraph, in reading order. Life or work comes first,
+   * whichever tells that place's story better */
+  story: readonly [string, ...string[]];
 };
 
 export type Interest = {
@@ -16,7 +17,7 @@ export type Interest = {
 };
 
 export const LIFE_INTRO =
-  "When the ship is at anchor, the crew has a life of its own, arr.";
+  "I'm curious by nature, always making room to start something new or pick up something old. I feel most balanced when I do something with my body, something with my hands and something with people. Sometimes that means taking action, sometimes being creative, and sometimes just surrendering to the experience.";
 
 /** One short intro per section of the page */
 export const LIFE_SECTION_INTROS: Record<
@@ -24,13 +25,12 @@ export const LIFE_SECTION_INTROS: Record<
   string
 > = {
   places:
-    "Many harbours, one compass. Each port left a little salt in the blood and a new word in the log.",
-  art: "Maps of islands no one has found yet, sketched in ink and finished with whatever paint was left in the hold.",
+    "I grew up in Buenos Aires, Argentina. Since my university years, I've moved to different places in search of new experiences.",
+  art: "I've been painting since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing portraits and painting with watercolors. I take classes or watch videos to improve my technique and try new things.",
   garden:
-    "A few crates of soil on the quarterdeck, where limes grow to keep the scurvy away.",
-  cat: "Keeper of the hold, terror of the rats, and the true captain of this vessel.",
-  interests:
-    "What keeps a sailor happy between voyages, from the galley to the crow's nest.",
+    "I'm no expert, just learning and trying to grow as much as I can, for the planet and for my home. I've germinated avocados, planted herbs, struggled with a few indoor plants, and now have lots of succulents. I'm also growing some citrus and making the most of my garden.",
+  cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes for company and sometimes waiting for food. He's the king of the family.",
+  interests: "A few more things that keep me curious, moving and connected.",
 };
 
 // Until the real photos exist; all placeholders share one size
@@ -44,34 +44,51 @@ const placeholder = (number: number, alt: string): Picture => ({
 /** In the order they were lived in */
 export const PLACES: readonly Place[] = [
   {
-    name: "Tortuga",
-    period: "Three summers",
-    work: "Swabbed the decks by day and learned to read the stars by night.",
-    life: "Found a crew worth sailing with, and a parrot that never stopped talking.",
+    name: "Buenos Aires, Argentina",
+    period: "Where it all started",
+    story: [
+      "Grew up here, and it's where most of my interests and hobbies began.",
+      "Studied business at university and started my professional life.",
+    ],
   },
   {
-    name: "Port Royal",
-    period: "Eight moons",
-    work: "Studied the old charts and the art of the fair trade.",
-    life: "Ate well, sang loudly, and learned the local tongue one shanty at a time.",
+    name: "Colorado, USA",
+    period: "Three seasons, during university",
+    story: [
+      "Went on a work and travel program, and each season was a new and great experience.",
+      "Worked at a ski rental shop in Beaver Creek and became a ski instructor.",
+    ],
   },
   {
-    name: "Nassau",
+    name: "Lyon, France",
+    period: "About eight months",
+    story: [
+      "Studied a semester on a university exchange, after learning French for six months before I left.",
+      "Stayed a couple of months longer to travel and spend more time with the people I met.",
+    ],
+  },
+  {
+    name: "Paris, France",
     period: "A year and a half",
-    work: "Kept the ship's books, every doubloon counted twice.",
-    life: "Walked the harbour at dawn and filled a sketchbook with sails.",
+    story: [
+      "Did a Master in Management, a double degree with my university, and worked at an Argentinian restaurant and a cinema.",
+      "Stayed six more months to enjoy the city and decide what came next.",
+    ],
   },
   {
-    name: "Havana",
-    period: "A long voyage",
-    work: "Joined a bigger ship and helped her crew build new decks.",
-    life: "Made friends from every port, and a few rivals too.",
+    name: "Berlin, Germany",
+    period: "Around twelve years",
+    story: [
+      "Moved for one year, to work in a city full of startups and learn a new language, and stayed around twelve. It's my second home.",
+    ],
   },
   {
-    name: "Home port",
+    name: "Buenos Aires, Argentina",
     period: "Now",
-    work: "Charting the next course from familiar shores.",
-    life: "Back where the story began, with family close and the sea in sight.",
+    story: [
+      "Back in my home city, ready for a new chapter.",
+      "Building advertising products at Wolt, remotely.",
+    ],
   },
 ];
 

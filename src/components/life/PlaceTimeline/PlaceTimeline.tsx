@@ -7,12 +7,14 @@ type PlaceTimelineProps = {
 
 export const PlaceTimeline = ({ places }: PlaceTimelineProps) => (
   <ol className={styles.timeline}>
-    {places.map(({ name, period, work, life }) => (
-      <li key={name} className={styles.place}>
+    {places.map(({ name, period, story }) => (
+      // A place can appear twice (moving back), so the name alone isn't unique
+      <li key={`${name}-${period}`} className={styles.place}>
         <h3 className={styles.name}>{name}</h3>
         <p className={styles.period}>{period}</p>
-        <p>{work}</p>
-        <p>{life}</p>
+        {story.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </li>
     ))}
   </ol>
