@@ -24,7 +24,8 @@ export const metadata: Metadata = {
     default: "Felicitas Viarenghi",
     template: "%s | Felicitas Viarenghi",
   },
-  description: "Portfolio of Felicitas Viarenghi, frontend and full stack developer.",
+  description:
+    "Frontend-leaning product engineer in Buenos Aires. I build web products in TypeScript and React.",
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => (
