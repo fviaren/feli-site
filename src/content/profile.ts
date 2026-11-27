@@ -34,10 +34,10 @@ export const HEADLINE =
   "Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)";
 
 export const TAGLINE =
-  "Ahoy! Plunder the code, hoist the mainsail, and splice the mainbrace.";
+  "Frontend engineer by trade, former marketer, weekend painter, full-time curious.";
 
 export const PITCH =
-  "Shiver me timbers, the crew be sailin' past the reef with a chest of doubloons and a parrot that knows too much. Weigh anchor, ye scallywags, for the horizon be wide and the grog be plenty.";
+  "Since 2021 I've been building web products with TypeScript and React at Wolt, most recently advertising tools for brands and venues. Before engineering I worked in business and marketing, so I care as much about why a feature matters as about how it's built. Here you'll find how I got here, how I work, and a bit of life beyond code.";
 
 export const INTRO =
   "I'm Felicitas, a frontend-leaning product engineer in Buenos Aires. I build web products in TypeScript and React, bringing a solid business background and real care for the people who use them.";
