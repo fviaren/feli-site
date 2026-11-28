@@ -94,49 +94,52 @@ export const PLACES: readonly Place[] = [
 
 export const INTERESTS: readonly Interest[] = [
   {
-    title: "Crew and kin",
+    title: "Family and friends",
     description:
-      "Long dinners on deck with the people who matter most. No voyage is worth much without someone to tell the tale to when the anchor drops.",
+      "Grilling, cooking a meal, playing board games, going for a coffee, a video call or just hanging out. Spending time with loved ones and staying open to meeting new people keeps me connected.",
     picture: placeholder(1, "A long table on deck, set for the whole crew"),
   },
   {
-    title: "The galley",
+    title: "Well-being",
     description:
-      "Baking ship's bread and finding out what keeps a sailor strong. The bread starter has sailed with this ship longer than most of the crew, and the cook has opinions about limes, oats, and fish. Most of them are right. Every morning before the first bell, the dough is folded, turned, and left to rise beside the warm stones of the galley stove. On stormy days it rises slower, as if it too were waiting for calmer water. The crew has learned to read the bread like a barometer: a flat loaf means rough seas, a tall one means a fair wind by noon. Nobody has proven this wrong yet. The cook keeps a log of every bake, with notes on flour, salt, weather, and which sailor tried to steal a slice before it cooled. That last column is the longest. Between bakes there are experiments: seaweed crackers, a lime and honey tonic, a stew that the parrot refuses to discuss. Some recipes make it into the log for good. Others are thrown overboard with ceremony, and the fish seem grateful for neither.",
-    picture: placeholder(2, "A loaf of ship's bread cooling on a barrel"),
+      "I'm always learning and practicing for my well-being. I do yoga, learn how to eat healthier, and try to be more conscious of the products I use in my kitchen and on my body. I've been replacing plastics with glass, wood and metal, and polyester clothes with natural fibers. Sometimes I meditate, journal, do breathing exercises, or find music that fits what I need at the moment. Lately I've started baking sourdough bread and making my own toothpaste, and fermenting vegetables is coming next, with garlic, red cabbage and cucumbers as my first experiments. I improve my lifestyle in small steps, everything in balance.",
+    picture: placeholder(2, "Flat water at dawn, with no sail in sight"),
   },
   {
-    title: "Games at anchor",
-    description: "Dice, cards, and the occasional mutiny over the rules.",
-    picture: placeholder(3, "Dice and cards spread across a sea chest"),
+    title: "Crafts",
+    description:
+      "I love making things with my hands, and I often get inspired by something I see at a market, on Pinterest or on YouTube. Home decor, jewelry, knitting, sewing, scrapbooking, and more. I enjoy the planning, the process and the result, and I keep trying different things to stay interested.",
+    picture: placeholder(3, "A sail being patched with needle and thread"),
   },
   {
-    title: "Books in the hold",
-    description: "Tales of other voyages, read by lantern light.",
+    title: "Reading and watching",
+    description:
+      "I read fantasy and science fiction and watch series of all genres, mostly for entertainment. I turn to YouTube to learn new things, or just for fun, and sometimes pick up a book on self-development.",
     picture: placeholder(4, "A stack of salt-stained books by a lantern"),
   },
   {
-    title: "Calm seas",
+    title: "Singing",
     description:
-      "Quiet mornings and steady breathing before the wind picks up. Fewer town criers, more sunrises. The crew sleeps better for it.",
-    picture: placeholder(1, "Flat water at dawn, with no sail in sight"),
+      "I started singing lessons in 2024, after years of singing in the shower. It's a new way to work with my body, feeling the vibration, and another way to express myself. I always leave my lessons feeling energized.",
+    picture: placeholder(1, "A sheet of shanty lyrics pinned to the mast"),
   },
   {
-    title: "Taking the helm",
+    title: "Dancing",
     description:
-      "A captain's papers in the sea chest, and a longing for open water. The papers say captain. The calendar says not this season. The sea can wait a little longer.",
-    picture: placeholder(2, "A ship's wheel, polished and waiting"),
+      "I've taken dance lessons on and off since I was a kid, in different styles. I love moving my body, as a way to express myself, release stress and exercise. These days I mostly dance during house chores or just for fun.",
+    picture: placeholder(2, "Footprints in spilled flour on the galley floor"),
   },
   {
-    title: "Shanties",
+    title: "Skiing",
     description:
-      "Lessons in the hold, and a song or two for the crew on shore leave. Twice now, the whole harbour has gathered to listen. Both times the parrot sang along.",
-    picture: placeholder(3, "A sheet of shanty lyrics pinned to the mast"),
+      "I've been skiing since I was a child, and whenever I get the chance I go for a week or so. I tried snowboarding, but skiing feels more like me, facing forward. I'm a lot more careful than I was 15 years ago. My knees aren't what they used to be.",
+    picture: placeholder(3, "Snow on the rigging after a cold night"),
   },
   {
-    title: "Jigs on deck",
-    description: "Dancing between chores, whenever the fiddle starts playing.",
-    picture: placeholder(4, "Footprints in spilled flour on the galley floor"),
+    title: "Sailing",
+    description:
+      "I took a sailing course and got my skipper license just before moving to Paris. I didn't get to sail much in Europe, but I enjoyed it a lot, and I look forward to getting back to it when the time is right.",
+    picture: placeholder(4, "A ship's wheel, polished and waiting"),
   },
 ];
 
