@@ -35,22 +35,19 @@ export const PROJECTS: readonly Project[] = [
         id: "context",
         title: "Context",
         paragraphs: [
-          "Ahoy! Every captain needs a ship, and this one was drawn up on a napkin in the galley, between the hardtack and the grog.",
+          "I built this site to support my applications for frontend and full stack roles. A resume lists what I've done, and a site can also show how I work, from how I structure code to how I make decisions and care for the people using it.",
+          "It needed to be fast, accessible and easy to keep up to date, and to show who I am beyond work. I kept the scope small, worked in small steps, and wrote down the reasoning behind each choice.",
         ],
       },
       {
-        id: "decisions",
-        title: "Decisions",
+        id: "key-decisions",
+        title: "Key decisions",
         paragraphs: [
-          "The crew chose sturdy oak for the hull and stitched every sail by hand, so no storm could tear her apart.",
-          "Each cannon was named, numbered, and tested twice, for a pirate who trusts an untested cannon soon trusts nothing at all.",
-        ],
-      },
-      {
-        id: "trade-offs",
-        title: "Trade-offs",
-        paragraphs: [
-          "A faster ship would carry less treasure, and a bigger ship would never slip past the harbour guards. The captain chose the middle course.",
+          "Next.js with Server Components by default. React is my main skill, and Next.js is the React framework most job listings ask for. Pages are rendered ahead of time as static HTML, and only four small parts run in the browser, the navigation, the carousel, the dialog and the read-more button. The cost is more framework than a small site needs, and one that changes fast, so I pin its version and upgrade on purpose.",
+          "Content as typed data. All the copy lives in TypeScript files, typed so invalid values can't be written. A language level must be one of a fixed set, and a section can't be empty. The cost is that long text with links or formatting is harder to write than in MDX, so I'll revisit this if I add a blog-like section.",
+          "CSS Modules and design tokens. Colors, spacing and type sizes are CSS custom properties, and each component has its own scoped stylesheet, with no library and no runtime cost. Dark mode follows the system setting. The cost is no utility classes, one more file per component, and no toggle for visitors who want the other theme.",
+          "Accessibility from the first commit. Semantic HTML, a skip link, visible focus, keyboard support in the carousel and dialog, and reduced motion when the system asks for it. I built the carousel and dialog myself, on top of the native dialog element, instead of adding a library. It took longer, but I know exactly how they behave.",
+          "Conventions the tools enforce. TypeScript runs in strict mode, ESLint checks rules like arrow functions and named exports, and every change is a small commit with a clear message. It took more setup at the start, and it leaves less to discuss in each change.",
         ],
       },
       {
