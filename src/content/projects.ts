@@ -20,15 +20,15 @@ export type Project = {
 };
 
 export const PROJECTS_INTRO =
-  "Ahoy, a chest of treasures hauled up from the deep, each one polished till it shines.";
+  "A closer look at things I've built, and why I built them the way I did.";
 
 export const PROJECTS: readonly Project[] = [
   {
     slug: "this-website",
     title: "This website",
     summary:
-      "Arr, a fine vessel built plank by plank, with charts drawn true and every cannon tested before she sets sail.",
-    tech: ["Next.js", "React", "TypeScript", "CSS Modules"],
+      "The site you're reading. I built it with Next.js and TypeScript, with accessibility, typed content and small, reviewed commits from the start.",
+    tech: ["Next.js", "React", "TypeScript", "CSS Modules", "Vercel"],
     links: {},
     caseStudy: [
       {
