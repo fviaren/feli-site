@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
+import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
 import { TagList } from "@/components/ui/TagList/TagList";
 import {
@@ -29,13 +30,7 @@ const AboutPage = () => (
     </Section>
 
     <Section id="how-i-work" title="How I work">
-      <ul className={styles.principles}>
-        {WORK_PRINCIPLES.map(({ lead, detail }) => (
-          <li key={lead}>
-            <strong>{lead}</strong> {detail}
-          </li>
-        ))}
-      </ul>
+      <PointList points={WORK_PRINCIPLES} />
     </Section>
 
     <Section id="skills" title="What I work with">

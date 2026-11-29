@@ -1,3 +1,5 @@
+import type { Point } from "@/content/point";
+
 /** CEFR levels, plus the two that describe a first language */
 export type LanguageLevel =
   "native" | "bilingual" | "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
@@ -51,13 +53,7 @@ export const CAREER_STORY: readonly [string, ...string[]] = [
   "After twelve years in Berlin, I moved back to Buenos Aires, ready for a new chapter.",
 ];
 
-export type WorkPrinciple = {
-  /** Shown in bold, as the point's short summary */
-  lead: string;
-  detail: string;
-};
-
-export const WORK_PRINCIPLES: readonly WorkPrinciple[] = [
+export const WORK_PRINCIPLES: readonly Point[] = [
   {
     lead: "I own things beyond the code,",
     detail:
