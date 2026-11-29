@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
+import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
 import { TagList } from "@/components/ui/TagList/TagList";
 import { findProject, PROJECTS } from "@/content/projects";
@@ -45,11 +46,15 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         <TagList items={project.tech} />
       </Section>
 
-      {project.caseStudy.map(({ id, title, paragraphs }) => (
-        <Section key={id} id={id} title={title}>
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+      {project.caseStudy.map((section) => (
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.kind === "points" ? (
+            <PointList points={section.points} />
+          ) : (
+            section.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))
+          )}
         </Section>
       ))}
     </article>
