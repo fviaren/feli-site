@@ -1,9 +1,11 @@
-/* As many columns of at least 14rem as fit, like the projects grid. Items
-   stretch to the tallest card in their row (see InterestCard). */
+/* As many columns of at least 14rem as fit: two at the content width,
+   one on phones. Items stretch to the tallest card in their row (see
+   InterestCard). Without boxes, more space between rows than columns
+   keeps each image from crowding the text above it */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-4);
+  gap: var(--space-6) var(--space-5);
   padding: 0;
   list-style: none;
 }

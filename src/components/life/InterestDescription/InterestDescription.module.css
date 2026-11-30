@@ -8,23 +8,28 @@
   overflow: hidden;
 }
 
-/* Pinned to the bottom, so it sits in the same place on every card */
+/* Pinned to the bottom, so it sits in the same place on every card.
+   It opens a dialog rather than going to a page, so it stays a button,
+   styled like the site's links */
 .more {
   align-self: flex-start;
   margin-top: auto;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-text-muted);
+  color: var(--color-link);
   font: inherit;
   font-size: var(--text-sm);
-  text-decoration: underline;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
 .more:hover {
-  color: var(--color-text);
+  text-decoration-thickness: 2px;
 }
 
 /* Read by screen readers, invisible on screen */
