@@ -1,0 +1,18 @@
+/* Sized in em, so it scales with the text around it */
+.mark {
+  width: 2.75em;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.deep {
+  fill: var(--color-highlight-deep);
+}
+
+.light {
+  fill: var(--color-highlight);
+}
+
+.gold {
+  fill: var(--color-accent);
+}

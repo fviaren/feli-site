@@ -18,6 +18,7 @@
      too light for text on the light background */
   --color-accent: #b8862f;
   --color-highlight: #3fc1b5;
+  --color-highlight-deep: #134b63;
   /* Gold dark enough for small text, when gold has to carry words */
   --color-accent-text: #8a6418;
 
@@ -68,6 +69,7 @@
     --color-link: #6fd6ca;
     --color-accent: #d8ae55;
     --color-highlight: #6fd6ca;
+    --color-highlight-deep: #2c7e99;
     --color-accent-text: #d8ae55;
   }
 }
@@ -84,6 +86,7 @@
     --color-link: #000000;
     --color-accent: #777777;
     --color-highlight: #777777;
+    --color-highlight-deep: #555555;
     --color-accent-text: #333333;
     /* A little tighter than on screen, so printed pages hold more */
     --leading-normal: 1.45;

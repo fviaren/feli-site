@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container/Container";
 import { ContactLinks } from "@/components/ui/ContactLinks/ContactLinks";
+import { Mark } from "@/components/ui/Mark/Mark";
 import styles from "./Footer.module.css";
 
 export const Footer = () => {
@@ -9,7 +10,10 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <Container>
         <div className={styles.bar}>
-          <p>© {year} Felicitas</p>
+          <div className={styles.signature}>
+            <Mark />
+            <p>© {year} Felicitas</p>
+          </div>
           <ContactLinks />
         </div>
       </Container>
