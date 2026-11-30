@@ -20,10 +20,8 @@ export const InterestCard = ({ interest }: InterestCardProps) => {
         sizes="(max-width: 30rem) 100vw, 15rem"
         className={styles.image}
       />
-      <div className={styles.body}>
-        <h3 className={styles.title}>{title}</h3>
-        <InterestDescription interest={interest} />
-      </div>
+      <h3 className={styles.title}>{title}</h3>
+      <InterestDescription interest={interest} />
     </article>
   );
 };

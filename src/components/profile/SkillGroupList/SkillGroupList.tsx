@@ -1,4 +1,4 @@
-import { TagList } from "@/components/ui/TagList/TagList";
+import { InlineList } from "@/components/ui/InlineList/InlineList";
 import type { SkillGroup } from "@/content/profile";
 import styles from "./SkillGroupList.module.css";
 
@@ -13,7 +13,7 @@ export const SkillGroupList = ({ groups }: SkillGroupListProps) => (
       <div key={name} className={styles.group}>
         <dt className={styles.name}>{name}</dt>
         <dd>
-          <TagList items={skills} />
+          <InlineList items={skills} />
         </dd>
       </div>
     ))}

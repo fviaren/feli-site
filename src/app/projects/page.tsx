@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const ProjectsPage = () => (
   <div className={styles.projects}>
     <PageHeader title="Projects" lead={PROJECTS_INTRO} />
-    <ul className={styles.grid}>
+    <ul className={styles.list}>
       {PROJECTS.map((project) => (
         <li key={project.slug}>
           <ProjectCard project={project} />

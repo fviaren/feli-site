@@ -5,6 +5,13 @@
   padding-block: var(--space-8);
 }
 
+/* The mark sits closer to the heading than the page's own spacing */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

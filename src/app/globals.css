@@ -10,14 +10,18 @@
   --color-bg: #f9faf8;
   --color-surface: #eef2f1;
   --color-text: #0f2233;
-  --color-text-muted: #4d5d69;
+  /* Lighter than the text by enough to read as secondary (3:1 against it),
+     and still 5.3:1 on the background for small text */
+  --color-text-muted: #5c6b76;
   --color-border: #d5dbda;
-  /* Links, focus rings and hover fills: the strongest color after the text */
-  --color-link: #134b63;
+  /* Links, focus rings and hover fills. A mid teal rather than the deep
+     one: the deep teal was too close to the ink text to stand out */
+  --color-link: #1b6f87;
   /* Gold and turquoise are decoration (underlines, separators, the mark):
      too light for text on the light background */
   --color-accent: #b8862f;
   --color-highlight: #3fc1b5;
+  --color-highlight-deep: #134b63;
   /* Gold dark enough for small text, when gold has to carry words */
   --color-accent-text: #8a6418;
 
@@ -68,6 +72,7 @@
     --color-link: #6fd6ca;
     --color-accent: #d8ae55;
     --color-highlight: #6fd6ca;
+    --color-highlight-deep: #2c7e99;
     --color-accent-text: #d8ae55;
   }
 }
@@ -84,6 +89,7 @@
     --color-link: #000000;
     --color-accent: #777777;
     --color-highlight: #777777;
+    --color-highlight-deep: #555555;
     --color-accent-text: #333333;
     /* A little tighter than on screen, so printed pages hold more */
     --leading-normal: 1.45;
