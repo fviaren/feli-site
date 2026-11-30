@@ -12,6 +12,8 @@
 .meta {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+  /* Digits of equal width, so years line up from one entry to the next */
+  font-variant-numeric: tabular-nums;
 }
 
 .highlights {
