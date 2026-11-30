@@ -154,9 +154,19 @@ b {
   font-weight: 600;
 }
 
+/* Teal text with a gold underline: the underline marks a link without
+   relying on color alone, and the gold ties links to the accent. Components
+   change links with text-decoration-line, not the text-decoration shorthand,
+   which would reset the underline color to the text color. */
 a {
-  color: inherit;
+  color: var(--color-link);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {

@@ -27,7 +27,8 @@
 }
 
 .secondary {
-  color: var(--color-text);
+  border-color: var(--color-link);
+  color: var(--color-link);
 }
 
 .primary:hover {
