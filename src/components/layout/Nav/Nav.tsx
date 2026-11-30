@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getAriaCurrent } from "./getAriaCurrent";
 import styles from "./Nav.module.css";
 
 type NavItem = {
@@ -16,21 +17,6 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: "/beyond-code", label: "Beyond code" },
   { href: "/resume", label: "Resume" },
 ];
-
-// "page" for the exact page; "true" for a parent section, e.g. Projects on a
-// case study page. "/" is excluded, since every path starts with it.
-const getAriaCurrent = (
-  pathname: string,
-  href: string,
-): "page" | "true" | undefined => {
-  if (pathname === href) {
-    return "page";
-  }
-  if (href !== "/" && pathname.startsWith(`${href}/`)) {
-    return "true";
-  }
-  return undefined;
-};
 
 export const Nav = () => {
   const pathname = usePathname();

@@ -21,6 +21,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Colocate hooks and helpers with their only consumer; move them to `src/hooks/` (or `src/lib/`) once a second area uses them
 - Keep site copy and data in `src/content/`; pages and components arrange it and own only UI labels (headings, link and button text)
 - Comments explain why, not what
+- Add unit tests for logic with edge cases (formatting, parsing, calculations), colocated as `name.test.ts`
 - Semantic HTML, keyboard accessible, responsive, supports dark mode
 - Work one small step at a time: propose a short plan first and wait for confirmation
 - Don't add dependencies without asking
