@@ -9,7 +9,9 @@ type ResumeListProps = {
 export const ResumeList = ({ items }: ResumeListProps) => (
   <div className={styles.list}>
     {items.map((item) => (
-      <ResumeEntry key={`${item.organization}-${item.start}`} item={item} />
+      // Not the start date: it's an object, so every key at one organization
+      // would read "Wolt-[object Object]"
+      <ResumeEntry key={`${item.organization}-${item.title}`} item={item} />
     ))}
   </div>
 );
