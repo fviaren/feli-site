@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { ART, CAT, GARDEN, INTERESTS, PLACES } from "@/content/life";
+import { EARLIER_EXPERIENCE, EDUCATION, EXPERIENCE } from "@/content/profile";
+import { PROJECTS } from "@/content/projects";
+
+// Types can't say "unique", so these catch duplicate URLs, heading ids and
+// React keys. Returning the duplicates makes a failure name the culprit.
+const findDuplicates = (values: readonly string[]): string[] =>
+  values.filter((value, index) => values.indexOf(value) !== index);
+
+describe("projects", () => {
+  it("have unique slugs, since each one is a URL", () => {
+    expect(findDuplicates(PROJECTS.map(({ slug }) => slug))).toEqual([]);
+  });
+
+  it.each(PROJECTS)("$slug has unique case study section ids", (project) => {
+    // "tech" is the page's own Tech stack section
+    const ids = ["tech", ...project.caseStudy.map(({ id }) => id)];
+
+    expect(findDuplicates(ids)).toEqual([]);
+  });
+});
+
+describe("resume", () => {
+  it.each([
+    ["experience", EXPERIENCE],
+    ["earlier experience", EARLIER_EXPERIENCE],
+    ["education", EDUCATION],
+  ] as const)("%s entries are unique", (_, items) => {
+    // Same key as ResumeList
+    const keys = items.map(
+      ({ organization, title }) => `${organization}-${title}`,
+    );
+
+    expect(findDuplicates(keys)).toEqual([]);
+  });
+});
+
+describe("life beyond code", () => {
+  it("places are unique, even when one appears twice", () => {
+    // Same key as PlaceTimeline
+    const keys = PLACES.map(({ name, period }) => `${name}-${period}`);
+
+    expect(findDuplicates(keys)).toEqual([]);
+  });
+
+  it("interests have unique titles", () => {
+    expect(findDuplicates(INTERESTS.map(({ title }) => title))).toEqual([]);
+  });
+
+  it.each([
+    ["art", ART],
+    ["garden", GARDEN],
+    ["cat", CAT],
+  ] as const)("%s carousel has no repeated image", (_, images) => {
+    expect(findDuplicates(images.map(({ src }) => src))).toEqual([]);
+  });
+});
