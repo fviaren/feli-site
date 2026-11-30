@@ -1,0 +1,41 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.item:not(:last-child)::after {
+  margin-inline-start: var(--space-2);
+  color: var(--color-accent);
+  font-weight: 800;
+  /* The first line is the fallback for browsers without alternative text
+     for generated content. In the second, the empty text after the slash
+     keeps screen readers from reading "dot" between items; the list
+     already tells them where each item starts and ends */
+  content: "·";
+  content: "·" / "";
+}
+
+/* On paper, show the items as plain, comma-separated text */
+@media print {
+  .list {
+    display: block;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .item {
+    display: inline;
+  }
+
+  .item:not(:last-child)::after {
+    margin: 0;
+    color: inherit;
+    content: ", ";
+  }
+}

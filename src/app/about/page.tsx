@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
-import { TagList } from "@/components/ui/TagList/TagList";
+import { InlineList } from "@/components/ui/InlineList/InlineList";
 import {
   CAREER_STORY,
   CORE_SKILLS,
@@ -34,7 +34,7 @@ const AboutPage = () => (
     </Section>
 
     <Section id="skills" title="What I work with">
-      <TagList items={CORE_SKILLS} />
+      <InlineList items={CORE_SKILLS} />
       <p>
         <Link href="/resume#skills">
           {/* The arrow is decoration; screen readers would read it as

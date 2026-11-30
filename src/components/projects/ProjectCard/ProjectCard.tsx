@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TagList } from "@/components/ui/TagList/TagList";
+import { InlineList } from "@/components/ui/InlineList/InlineList";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
 
@@ -19,7 +19,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         </Link>
       </h2>
       <p>{summary}</p>
-      <TagList items={tech} />
+      <InlineList items={tech} />
       {hasLinks && (
         <ul className={styles.links}>
           {/* aria-label keeps the visible text but adds the project name,

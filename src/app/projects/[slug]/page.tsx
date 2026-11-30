@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
-import { TagList } from "@/components/ui/TagList/TagList";
+import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { findProject, PROJECTS } from "@/content/projects";
 import styles from "./page.module.css";
 
@@ -43,7 +43,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
       </div>
 
       <Section id="tech" title="Tech stack">
-        <TagList items={project.tech} />
+        <InlineList items={project.tech} />
       </Section>
 
       {project.caseStudy.map((section) => (
