@@ -3,15 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  height: 100%;
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.card:hover {
-  border-color: var(--color-text-muted);
+  padding-block: var(--space-5);
 }
 
 /* The focus ring goes on the whole card, since the whole card is clickable */
@@ -26,7 +18,8 @@
 }
 
 .titleLink {
-  text-decoration-line: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 .titleLink:focus-visible {
@@ -39,11 +32,28 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
 }
 
-.card:hover .titleLink {
-  text-decoration-line: underline;
+/* The thicker underline is the cue that works without motion too */
+.card:hover .titleLink,
+.card:has(.titleLink:focus-visible) .titleLink {
+  text-decoration-thickness: 3px;
+}
+
+/* A small nudge to the right on hover and keyboard focus. It moves the
+   card, not the title: a transform makes an element the box that the
+   stretched link measures from, and the card already is. The lines belong
+   to the list, so they stay put. Left out for people who ask their system
+   for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 200ms ease-out;
+  }
+
+  .card:hover,
+  .card:has(.titleLink:focus-visible) {
+    transform: translateX(var(--space-1));
+  }
 }
 
 .links {

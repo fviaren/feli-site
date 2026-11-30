@@ -5,12 +5,14 @@
   padding-block: var(--space-8);
 }
 
-/* As many columns of at least 18rem as fit; min() keeps one column
-   from overflowing on screens narrower than 18rem */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: var(--space-5);
+/* One project per row, between lines. The lines belong to the list, so
+   neighbouring projects share one line instead of drawing two */
+.list {
   padding: 0;
+  border-top: 1px solid var(--color-border);
   list-style: none;
+}
+
+.list > li {
+  border-bottom: 1px solid var(--color-border);
 }
