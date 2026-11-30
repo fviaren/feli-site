@@ -37,7 +37,9 @@ export const Carousel = ({ label, images }: CarouselProps) => {
     const step = getStep(track);
 
     if (step > 0) {
-      setCurrent(Math.min(last, Math.max(0, Math.round(track.scrollLeft / step))));
+      setCurrent(
+        Math.min(last, Math.max(0, Math.round(track.scrollLeft / step))),
+      );
     }
   };
 
@@ -68,11 +70,17 @@ export const Carousel = ({ label, images }: CarouselProps) => {
   };
 
   // Roving tabindex: the images are one tab stop, and the arrow keys move
-  // between them, so Tab can leave the carousel without visiting each image
-  const handleImageKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+  // between them, so Tab can leave the carousel without visiting each image.
+  // Keys count from the focused image rather than `current`, which only
+  // updates once the scroll event arrives; a quick End then ArrowRight would
+  // otherwise count from a stale index and jump back to the second image.
+  const handleImageKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
     const targets: Record<string, number> = {
-      ArrowLeft: current - 1,
-      ArrowRight: current + 1,
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
       Home: 0,
       End: last,
     };
@@ -127,7 +135,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
                 aria-haspopup={isCurrent ? "dialog" : undefined}
                 className={styles.zoom}
                 onClick={() => handleImageClick(index)}
-                onKeyDown={handleImageKeyDown}
+                onKeyDown={(event) => handleImageKeyDown(event, index)}
               >
                 <Image
                   src={image.src}
