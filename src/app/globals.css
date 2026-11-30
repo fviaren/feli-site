@@ -1,17 +1,25 @@
 /* ==========================================================================
    Design tokens
-   Neutral placeholder palette — replace with the real palette later.
+   The palette comes from one of my acrylic pour paintings: ink, teal,
+   turquoise and gold on a white canvas.
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  --color-bg: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-text: #1a1a1a;
-  --color-text-muted: #5c5c5c;
-  --color-border: #e0e0e0;
-  --color-accent: #3a3a3a;
+  --color-bg: #f9faf8;
+  --color-surface: #eef2f1;
+  --color-text: #0f2233;
+  --color-text-muted: #4d5d69;
+  --color-border: #d5dbda;
+  /* Links, focus rings and hover fills: the strongest color after the text */
+  --color-link: #134b63;
+  /* Gold and turquoise are decoration (underlines, separators, the mark):
+     too light for text on the light background */
+  --color-accent: #b8862f;
+  --color-highlight: #3fc1b5;
+  /* Gold dark enough for small text, when gold has to carry words */
+  --color-accent-text: #8a6418;
 
   /* Spacing — 4px base, expressed in rem so it scales with user font size */
   --space-1: 0.25rem; /* 4px */
@@ -50,12 +58,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #121212;
-    --color-surface: #1e1e1e;
-    --color-text: #ededed;
-    --color-text-muted: #a3a3a3;
-    --color-border: #2e2e2e;
-    --color-accent: #d4d4d4;
+    --color-bg: #0e141b;
+    --color-surface: #18212a;
+    --color-text: #e8ecef;
+    --color-text-muted: #a8b4bd;
+    --color-border: #26323c;
+    --color-link: #6fd6ca;
+    --color-accent: #d8ae55;
+    --color-highlight: #6fd6ca;
+    --color-accent-text: #d8ae55;
   }
 }
 
@@ -68,6 +79,10 @@
     --color-text: #000000;
     --color-text-muted: #333333;
     --color-border: #bbbbbb;
+    --color-link: #000000;
+    --color-accent: #777777;
+    --color-highlight: #777777;
+    --color-accent-text: #333333;
     /* A little tighter than on screen, so printed pages hold more */
     --leading-normal: 1.45;
   }
@@ -142,6 +157,6 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
