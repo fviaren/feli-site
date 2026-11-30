@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Nunito, Quicksand } from "next/font/google";
 import { Container } from "@/components/layout/Container/Container";
 import { Header } from "@/components/layout/Header/Header";
 import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
@@ -7,13 +7,15 @@ import { Footer } from "@/components/layout/Footer/Footer";
 import "./globals.css";
 import styles from "./layout.module.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Self-hosted at build time, so visitors' browsers make no requests to Google
+// and the fallback is size-matched, which avoids layout shift as fonts load
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const quicksand = Quicksand({
+  variable: "--font-quicksand",
   subsets: ["latin"],
 });
 
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => (
-  <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+  <html lang="en" className={`${nunito.variable} ${quicksand.variable}`}>
     <body>
       <SkipLink targetId={MAIN_ID} />
       <Header />

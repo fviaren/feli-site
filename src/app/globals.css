@@ -42,9 +42,11 @@
   --leading-tight: 1.2;
   --leading-normal: 1.6;
 
-  /* Fonts — the --font-geist-* variables come from next/font in layout.tsx */
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Fonts; the --font-nunito and --font-quicksand variables come from
+     next/font in layout.tsx. Quicksand's thin strokes fade at small sizes,
+     so it's for headings only, and body text stays in Nunito. */
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-quicksand), var(--font-sans);
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -140,6 +142,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   line-height: var(--leading-tight);
   text-wrap: balance;
 }
