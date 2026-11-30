@@ -12,12 +12,13 @@
 }
 
 .name {
+  color: var(--color-text);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .name:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 @media print {

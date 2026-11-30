@@ -8,16 +8,21 @@
 
 .link {
   color: var(--color-text-muted);
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .link:hover {
   color: var(--color-text);
-  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
 }
 
-/* Style from the ARIA state, so the visual and accessible states can't drift apart */
+/* Style from the ARIA state, so the visual and accessible states can't drift
+   apart. The gold underline is the cue that doesn't rely on color or weight */
 .link[aria-current] {
   color: var(--color-text);
   font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }

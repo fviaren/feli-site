@@ -27,12 +27,13 @@
 }
 
 .secondary {
-  color: var(--color-text);
+  border-color: var(--color-link);
+  color: var(--color-link);
 }
 
 .primary:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-link);
+  border-color: var(--color-link);
 }
 
 .secondary:hover {

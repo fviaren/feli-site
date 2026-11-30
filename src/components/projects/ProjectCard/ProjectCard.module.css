@@ -16,7 +16,7 @@
 
 /* The focus ring goes on the whole card, since the whole card is clickable */
 .card:has(.titleLink:focus-visible) {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .titleLink {
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .titleLink:focus-visible {
@@ -43,7 +43,7 @@
 }
 
 .card:hover .titleLink {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .links {
