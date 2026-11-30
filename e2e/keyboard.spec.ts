@@ -1,0 +1,125 @@
+import { expect, type Page, test } from "@playwright/test";
+
+// The section around each carousel is a region with the same name, so
+// narrow it down to the carousel itself
+const getCarousel = (page: Page, name: string) =>
+  page
+    .getByRole("region", { name })
+    .and(page.locator('[aria-roledescription="carousel"]'));
+
+test.describe("skip link", () => {
+  test("is the first tab stop and skips past the navigation", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("link", { name: "Skip to content" }),
+    ).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    // The next tab stop is inside the page content, not back in the header
+    await expect(page.locator("main").locator(":focus")).toHaveCount(1);
+  });
+});
+
+test.describe("carousel", () => {
+  // Instant scrolling, so the current slide doesn't depend on animation timing
+  test.use({ reducedMotion: "reduce" });
+
+  test("moves between images with the arrow, Home and End keys", async ({
+    page,
+  }) => {
+    await page.goto("/beyond-code");
+    const carousel = getCarousel(page, "Drawings and paintings");
+    const imageIn = (slide: string) =>
+      carousel.getByRole("group", { name: slide }).getByRole("button");
+
+    await imageIn("1 of 4").focus();
+
+    await page.keyboard.press("ArrowRight");
+    await expect(imageIn("2 of 4")).toBeFocused();
+
+    await page.keyboard.press("End");
+    await expect(imageIn("4 of 4")).toBeFocused();
+
+    // Pressed before the scroll has settled, and already at the end, so it
+    // stays put instead of wrapping around or counting from a stale index
+    await page.keyboard.press("ArrowRight");
+    await expect(imageIn("4 of 4")).toBeFocused();
+
+    await page.keyboard.press("Home");
+    await expect(imageIn("1 of 4")).toBeFocused();
+  });
+
+  test("is a single tab stop, so Tab can leave it", async ({ page }) => {
+    await page.goto("/beyond-code");
+    const carousel = getCarousel(page, "Drawings and paintings");
+
+    // Roving tabindex: only the current image is reachable with Tab
+    await expect(
+      carousel
+        .getByRole("group")
+        .getByRole("button")
+        .and(page.locator('[tabindex="0"]')),
+    ).toHaveCount(1);
+  });
+
+  test("opens the zoomed image and returns focus when it closes", async ({
+    page,
+  }) => {
+    await page.goto("/beyond-code");
+    const carousel = getCarousel(page, "Drawings and paintings");
+    const image = carousel
+      .getByRole("group", { name: "1 of 4" })
+      .getByRole("button");
+    const lightbox = page.getByRole("dialog", {
+      name: "Drawings and paintings",
+    });
+
+    await image.focus();
+    await page.keyboard.press("Enter");
+    await expect(lightbox).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(lightbox).toBeHidden();
+    await expect(image).toBeFocused();
+  });
+});
+
+test.describe("read more dialog", () => {
+  test("opens, closes with Escape and with Close, and returns focus", async ({
+    page,
+  }) => {
+    await page.goto("/beyond-code");
+    // Long enough to be clamped on any screen width
+    const button = page.getByRole("button", {
+      name: "Read more about Well-being",
+    });
+    const dialog = page.getByRole("dialog", { name: "Well-being" });
+
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await dialog.getByRole("button", { name: "Close" }).press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+});
+
+test("an unknown project shows the not found page", async ({ page }) => {
+  const response = await page.goto("/projects/not-a-project");
+
+  expect(response?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Page not found" }),
+  ).toBeVisible();
+});
