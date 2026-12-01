@@ -11,21 +11,25 @@ export const ResumeEntry = ({ item }: ResumeEntryProps) => {
 
   return (
     <article className={styles.entry}>
-      <h3 className={styles.title}>{title}</h3>
+      {/* Role and dates share a row while there's room; the dates wrap
+          below the role on narrow screens, without a breakpoint */}
+      <div className={styles.header}>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.dates}>
+          <time dateTime={toDateTime(start)}>{formatDate(start)}</time>
+          {" – "}
+          {end ? (
+            <time dateTime={toDateTime(end)}>{formatDate(end)}</time>
+          ) : (
+            "Present"
+          )}
+        </p>
+      </div>
       <p className={styles.meta}>
-        {organization}
+        <span className={styles.organization}>{organization}</span>
         {location && ` · ${location}`}
       </p>
-      <p className={styles.meta}>
-        <time dateTime={toDateTime(start)}>{formatDate(start)}</time>
-        {" – "}
-        {end ? (
-          <time dateTime={toDateTime(end)}>{formatDate(end)}</time>
-        ) : (
-          "Present"
-        )}
-        {note && ` · ${note}`}
-      </p>
+      {note && <p className={styles.meta}>{note}</p>}
       {highlights.length > 0 && (
         <ul className={styles.highlights}>
           {highlights.map((highlight) => (

@@ -26,7 +26,7 @@ export type ResumeItem = {
   start: PartialDate;
   /** Leave out for a current role */
   end?: PartialDate;
-  /** Short context shown after the dates, e.g. "joined as an intern" */
+  /** Short context on its own line under the organization, e.g. "Joined as an intern" */
   note?: string;
   highlights: readonly string[];
 };
@@ -209,7 +209,7 @@ export const EXPERIENCE: readonly ResumeItem[] = [
     location: "Berlin",
     start: { year: 2021, month: 3 },
     end: { year: 2021, month: 11 },
-    note: "joined as an intern, then full-time engineer",
+    note: "Joined as an intern, then full-time engineer",
     highlights: [
       "Wrote and ran a script that corrected more than 10,000 faulty invoices for a country while still an intern, coordinating with a local Finance colleague for compliance and safety.",
       "Implemented the invoicing logic and frontend for a country's invoices and receipts, became the team's point of contact for them, and maintained the integration with another country's tax authority.",
