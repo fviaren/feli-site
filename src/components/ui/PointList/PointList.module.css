@@ -1,6 +1,22 @@
+/* No bullets: each lead on its own line does the job of marking where a
+   point starts. More space between points than within one, so each lead
+   reads with its own detail */
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding-left: var(--space-5);
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+/* Gold, like the organizations on the Resume: color where the text is
+   heaviest, without the teal that marks links */
+.lead {
+  display: block;
+  color: var(--color-accent-text);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-tight);
 }

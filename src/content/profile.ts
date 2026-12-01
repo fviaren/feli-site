@@ -55,27 +55,27 @@ export const CAREER_STORY: readonly [string, ...string[]] = [
 
 export const WORK_PRINCIPLES: readonly Point[] = [
   {
-    lead: "I own things beyond the code,",
+    lead: "I own things beyond the code",
     detail:
-      "from the RFC and the API contract to the rollout and the bug reports after release.",
+      "I follow the work from the RFC and the API contract to the rollout and the bug reports after release.",
   },
   {
-    lead: "I talk to people early and often.",
+    lead: "I talk to people early and often",
     detail:
       "I work with designers and product leads to understand a brief and suggest improvements, and I keep other teams in sync so we decide things together.",
   },
   {
-    lead: "I think as the person using it.",
+    lead: "I think as the person using it",
     detail:
       "Accessibility, edge cases and clear wording are part of the work, not a final pass.",
   },
   {
-    lead: "I want to understand the why,",
+    lead: "I want to understand the why",
     detail:
-      "and I write it down in RFCs, guides and decision notes, so the team doesn't depend on memory.",
+      "I write it down in RFCs, guides and decision notes, so the team doesn't depend on memory.",
   },
   {
-    lead: "I care about the people I work with.",
+    lead: "I care about the people I work with",
     detail:
       "Beyond onboarding and mentoring, I give feedback and encouragement, make time to listen, and suggest team events so we get to know each other. A team lead once told me the team became more open and joyful after I joined, with people more comfortable asking questions and sharing their opinions.",
   },

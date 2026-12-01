@@ -9,7 +9,9 @@ export const PointList = ({ points }: PointListProps) => (
   <ul className={styles.list}>
     {points.map(({ lead, detail }) => (
       <li key={lead}>
-        <strong>{lead}</strong> {detail}
+        {/* The space keeps lead and detail apart when the text is copied
+            or the styles don't load */}
+        <strong className={styles.lead}>{lead}</strong> {detail}
       </li>
     ))}
   </ul>
