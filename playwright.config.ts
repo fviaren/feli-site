@@ -7,11 +7,13 @@ const isCI = Boolean(process.env.CI);
 export default defineConfig({
   testDir: "e2e",
   forbidOnly: isCI,
-  retries: isCI ? 1 : 0,
+  // No retries: a retry turns a flaky test green, and flaky tests should
+  // fail loudly so they get fixed
+  retries: 0,
   reporter: isCI ? "github" : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
   // One browser keeps the suite fast; the checks are about markup and
   // behaviour, not engine differences
@@ -20,7 +22,11 @@ export default defineConfig({
     // The production build, as visitors get it
     command: `npm run build && npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !isCI,
+    // Always build and start fresh. Reusing a server left on the port (an
+    // interrupted run on Windows can leave one behind) tested an old build,
+    // or one whose files a later build had replaced. A busy port now fails
+    // the run with a clear error instead
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });
