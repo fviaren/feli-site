@@ -160,6 +160,12 @@ b {
   font-weight: 600;
 }
 
+/* Gold bullets: a small repeated accent that marks where each point
+   starts, and lets the text stay in the text color */
+li::marker {
+  color: var(--color-accent);
+}
+
 /* Teal text with a gold underline: the underline marks a link without
    relying on color alone, and the gold ties links to the accent. Components
    change links with text-decoration-line, not the text-decoration shorthand,

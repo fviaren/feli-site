@@ -45,6 +45,12 @@
   padding-left: var(--space-5);
 }
 
+/* A little air between points, so each one reads as its own; margins
+   rather than a flex gap, so the print layout below needs no override */
+.highlights li + li {
+  margin-top: var(--space-1);
+}
+
 /* Keeping a whole entry together pushed long roles to the next page and
    left big gaps. Keep the title with the dates, and each bullet whole */
 @media print {
