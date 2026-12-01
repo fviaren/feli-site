@@ -21,14 +21,12 @@ export const LIFE_INTRO =
 
 /** One short intro per section of the page */
 export const LIFE_SECTION_INTROS: Record<
-  "places" | "art" | "garden" | "cat" | "interests",
+  "places" | "art" | "cat" | "interests",
   string
 > = {
   places:
     "I grew up in Buenos Aires, Argentina. Since my university years, I've moved to different places in search of new experiences.",
   art: "I've been painting since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing portraits and painting with watercolors. I take classes or watch videos to improve my technique and try new things.",
-  garden:
-    "I'm no expert, just learning and trying to grow as much as I can, for the planet and for my home. I've germinated avocados, planted herbs, struggled with a few indoor plants, and now have lots of succulents. I'm also growing some citrus and making the most of my garden.",
   cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes for company and sometimes waiting for food. He's the king of the family.",
   interests: "A few more things that keep me curious, moving and connected.",
 };
@@ -112,10 +110,10 @@ export const INTERESTS: readonly Interest[] = [
     picture: placeholder(3, "A sail being patched with needle and thread"),
   },
   {
-    title: "Reading and watching",
+    title: "Gardening",
     description:
-      "I read fantasy and science fiction and watch series of all genres, mostly for entertainment. I turn to YouTube to learn new things, or just for fun, and sometimes pick up a book on self-development.",
-    picture: placeholder(4, "A stack of salt-stained books by a lantern"),
+      "I'm no expert, just learning and trying to grow as much as I can, for the planet and for my home. I've germinated avocados, planted herbs, struggled with a few indoor plants, and now have lots of succulents. I'm also growing some citrus and making the most of my garden.",
+    picture: placeholder(4, "Lime saplings in crates on the quarterdeck"),
   },
   {
     title: "Singing",
@@ -148,13 +146,6 @@ export const ART: readonly Picture[] = [
   placeholder(2, "Watercolour of a ship at dusk"),
   placeholder(3, "Charcoal sketch of the harbour at low tide"),
   placeholder(4, "Painted sea chest with a compass rose on the lid"),
-];
-
-export const GARDEN: readonly Picture[] = [
-  placeholder(3, "Lime saplings in crates on the quarterdeck"),
-  placeholder(1, "Herbs drying from the rigging"),
-  placeholder(4, "A single tomato, guarded by the parrot"),
-  placeholder(2, "Seedlings in old rum barrels"),
 ];
 
 export const CAT: readonly Picture[] = [

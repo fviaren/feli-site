@@ -7,7 +7,6 @@ import { Section } from "@/components/ui/Section/Section";
 import {
   ART,
   CAT,
-  GARDEN,
   INTERESTS,
   LIFE_INTRO,
   LIFE_SECTION_INTROS,
@@ -17,8 +16,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Life beyond code",
-  description:
-    "The places I've lived, my art, my garden, my cat, and what else I enjoy.",
+  description: "The places I've lived, my art, my cat, and what else I enjoy.",
 };
 
 const BeyondCodePage = () => (
@@ -33,11 +31,6 @@ const BeyondCodePage = () => (
     <Section id="art" title="Drawings and paintings">
       <p>{LIFE_SECTION_INTROS.art}</p>
       <Carousel label="Drawings and paintings" images={ART} />
-    </Section>
-
-    <Section id="garden" title="Garden">
-      <p>{LIFE_SECTION_INTROS.garden}</p>
-      <Carousel label="Garden" images={GARDEN} />
     </Section>
 
     <Section id="cat" title="Meet Fluffy">

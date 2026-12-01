@@ -1,17 +1,74 @@
+/* Moved in by half the largest dot plus half the line, so the dots stay
+   inside the text column instead of hanging past its edge */
 .timeline {
+  --gap: var(--space-6);
+  /* Where a dot's centre sits: the middle of the name's first line */
+  --dot-center: calc(var(--text-lg) * var(--leading-tight) / 2);
+
+  margin-left: 8px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--gap);
   padding: 0;
   list-style: none;
-  border-left: 2px solid var(--color-border);
 }
 
 .place {
+  --dot-size: 10px;
+
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   padding-left: var(--space-5);
+}
+
+/* A dot where each place starts, centred on the line and on the first
+   line of the name. Decoration only: the list already tells screen readers
+   where each place begins. The ring in the background color cuts the line
+   around the dot, so it reads as a stop on the line */
+.place::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--dot-center) - var(--dot-size) / 2);
+  left: calc(-1px - var(--dot-size) / 2);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-bg);
+}
+
+/* The line, drawn per place so it can start at the first dot and stop at
+   the last: each place's piece runs down through the gap to the next */
+.place::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: calc(-1 * var(--gap));
+  left: -2px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.place:first-child::after {
+  top: var(--dot-center);
+}
+
+/* The places are in order, so the last one is where I live now: a larger
+   turquoise dot, like the drops in the mark, and the line ends there */
+.place:last-child {
+  --dot-size: 14px;
+}
+
+.place:last-child::before {
+  background: var(--color-highlight);
+}
+
+.place:last-child::after {
+  bottom: auto;
+  height: var(--dot-center);
 }
 
 .name {
@@ -19,7 +76,10 @@
   font-weight: 600;
 }
 
+/* More space after the period than between name and period, so each place
+   reads as a heading (name and period) followed by its story */
 .period {
+  margin-bottom: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   /* Digits of equal width, so years line up from one entry to the next */

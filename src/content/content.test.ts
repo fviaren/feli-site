@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ART, CAT, GARDEN, INTERESTS, PLACES } from "@/content/life";
+import { ART, CAT, INTERESTS, PLACES } from "@/content/life";
 import { EARLIER_EXPERIENCE, EDUCATION, EXPERIENCE } from "@/content/profile";
 import { PROJECTS } from "@/content/projects";
 
@@ -50,7 +50,6 @@ describe("life beyond code", () => {
 
   it.each([
     ["art", ART],
-    ["garden", GARDEN],
     ["cat", CAT],
   ] as const)("%s carousel has no repeated image", (_, images) => {
     expect(findDuplicates(images.map(({ src }) => src))).toEqual([]);
