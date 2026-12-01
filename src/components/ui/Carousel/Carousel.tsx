@@ -4,6 +4,7 @@ import Image from "next/image";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import type { Picture } from "@/content/picture";
+import { Icon, type IconName } from "@/components/ui/Icon/Icon";
 import styles from "./Carousel.module.css";
 import { useDragScroll } from "./useDragScroll";
 
@@ -157,7 +158,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
         <div className={styles.controls}>
           <ArrowButton
             label="Previous image"
-            symbol="←"
+            icon="arrow-left"
             controls={trackId}
             disabled={current === 0}
             onClick={() => goTo(current - 1)}
@@ -180,7 +181,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
           </div>
           <ArrowButton
             label="Next image"
-            symbol="→"
+            icon="arrow-right"
             controls={trackId}
             disabled={current === last}
             onClick={() => goTo(current + 1)}
@@ -197,7 +198,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
 
 type ArrowButtonProps = {
   label: string;
-  symbol: string;
+  icon: IconName;
   controls: string;
   disabled: boolean;
   onClick: () => void;
@@ -207,7 +208,7 @@ type ArrowButtonProps = {
 // keyboard users would be thrown back to the top of the page at either end
 const ArrowButton = ({
   label,
-  symbol,
+  icon,
   controls,
   disabled,
   onClick,
@@ -220,6 +221,6 @@ const ArrowButton = ({
     className={styles.arrow}
     onClick={disabled ? undefined : onClick}
   >
-    <span aria-hidden="true">{symbol}</span>
+    <Icon name={icon} className={styles.arrowIcon} />
   </button>
 );

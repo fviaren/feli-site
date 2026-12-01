@@ -14,6 +14,7 @@ import {
   SKILL_GROUPS,
   SUMMARY,
 } from "@/content/profile";
+import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -32,21 +33,7 @@ const ResumePage = () => (
         href="/Felicitas-Viarenghi-Resume.pdf"
         download
       >
-        {/* Decorative: the text already says what the link does */}
-        <svg
-          className={styles.icon}
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 4v11" />
-          <path d="m7 10 5 5 5-5" />
-          <path d="M5 20h14" />
-        </svg>
+        <Icon name="download" className={styles.icon} />
         Download resume (PDF)
       </a>
     </div>

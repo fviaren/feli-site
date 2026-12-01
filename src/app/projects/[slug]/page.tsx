@@ -6,6 +6,7 @@ import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
 import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { findProject, PROJECTS } from "@/content/projects";
+import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
 type ProjectPageProps = PageProps<"/projects/[slug]">;
@@ -37,7 +38,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     <article className={styles.project}>
       <div className={styles.intro}>
         <Link href="/projects" className={styles.back}>
-          <span aria-hidden="true">←</span> All projects
+          <Icon name="arrow-left" /> All projects
         </Link>
         <PageHeader title={project.title} lead={project.summary} />
       </div>

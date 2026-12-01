@@ -1,0 +1,15 @@
+/* Inline, on the same line as the text around it. A plain class, so it
+   beats the base rule that makes every svg a block */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+/* The size of the text around it, in the text's color, so it keeps the
+   text's contrast in every theme and in forced-colors mode. :where() keeps
+   the size at zero specificity, so a className passed in always wins */
+:where(.icon) {
+  width: 1em;
+  height: 1em;
+}
