@@ -1,4 +1,7 @@
+/* Moved in by half the largest dot, so the dots stay inside the text
+   column instead of hanging past its edge */
 .timeline {
+  margin-left: 7px;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
@@ -8,10 +11,39 @@
 }
 
 .place {
+  --dot-size: 10px;
+
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   padding-left: var(--space-5);
+}
+
+/* A dot on the line where each place starts, centred on the 2px line and
+   on the first line of the name. Decoration only: the list already tells
+   screen readers where each place begins. The ring in the background
+   color cuts the line around the dot, so it reads as a stop on the line */
+.place::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--text-lg) * var(--leading-tight) / 2 - var(--dot-size) / 2);
+  left: calc(-1px - var(--dot-size) / 2);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-bg);
+}
+
+/* The places are in order, so the last one is where I live now: a larger
+   turquoise dot, like the drops in the mark */
+.place:last-child {
+  --dot-size: 14px;
+}
+
+.place:last-child::before {
+  background: var(--color-highlight);
 }
 
 .name {
