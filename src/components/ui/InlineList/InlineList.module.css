@@ -12,7 +12,13 @@
 .item:not(:last-child)::after {
   margin-inline-start: var(--space-2);
   color: var(--color-accent);
+  /* Larger and bold, so the gold reads at the small size. Line height 0
+     keeps the bigger glyph from making the line taller, and the slight
+     drop puts it back on the middle of the lowercase letters */
+  font-size: 1.3em;
   font-weight: 800;
+  line-height: 0;
+  vertical-align: -0.08em;
   /* The first line is the fallback for browsers without alternative text
      for generated content. In the second, the empty text after the slash
      keeps screen readers from reading "dot" between items; the list
@@ -36,6 +42,10 @@
   .item:not(:last-child)::after {
     margin: 0;
     color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    vertical-align: baseline;
     content: ", ";
   }
 }
