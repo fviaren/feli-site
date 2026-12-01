@@ -70,10 +70,13 @@
     --color-text-muted: #a8b4bd;
     --color-border: #26323c;
     --color-link: #6fd6ca;
-    --color-accent: #d8ae55;
+    /* Softer than the light-mode gold looks: on a dark background a bright,
+       saturated gold pulls the eye ahead of the white headings. Decoration
+       sits a step below gold text, since it carries no words */
+    --color-accent: #a8895a;
     --color-highlight: #6fd6ca;
     --color-highlight-deep: #2c7e99;
-    --color-accent-text: #d8ae55;
+    --color-accent-text: #b8975e;
   }
 }
 
@@ -158,6 +161,12 @@ h3 {
 strong,
 b {
   font-weight: 600;
+}
+
+/* Gold bullets: a small repeated accent that marks where each point
+   starts, and lets the text stay in the text color */
+li::marker {
+  color: var(--color-accent);
 }
 
 /* Teal text with a gold underline: the underline marks a link without

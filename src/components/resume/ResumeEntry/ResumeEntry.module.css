@@ -4,21 +4,51 @@
   gap: var(--space-1);
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+}
+
+/* A long role wraps within its own space, so the dates stay on the
+   right; only when the row is narrower than this do the dates move
+   below the role */
 .title {
+  flex: 1 1 18rem;
   font-size: var(--text-lg);
   font-weight: 600;
 }
 
-.meta {
+.meta,
+.dates {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.dates {
   /* Digits of equal width, so years line up from one entry to the next */
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Gold rather than teal: teal is the link color, and the organization
+   isn't a link */
+.organization {
+  color: var(--color-accent-text);
+  font-weight: 600;
 }
 
 .highlights {
   margin-top: var(--space-2);
   padding-left: var(--space-5);
+}
+
+/* A little air between points, so each one reads as its own; margins
+   rather than a flex gap, so the print layout below needs no override */
+.highlights li + li {
+  margin-top: var(--space-1);
 }
 
 /* Keeping a whole entry together pushed long roles to the next page and
@@ -36,7 +66,7 @@
     margin-top: var(--space-2);
   }
 
-  .title,
+  .header,
   .meta {
     break-after: avoid;
   }
