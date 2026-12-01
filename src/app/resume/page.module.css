@@ -5,6 +5,14 @@
   padding-block: var(--space-8);
 }
 
+/* A line above each section, as between projects, so Summary, Experience,
+   Education and Skills read as separate blocks. Only on the Resume: the
+   other pages have shorter sections that don't need the extra structure */
+.resume > section {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
 .intro {
   display: flex;
   flex-direction: column;
@@ -55,6 +63,12 @@
 
   .resume > * + * {
     margin-top: var(--space-6);
+  }
+
+  /* Paper keeps the plainer layout, and every line costs space */
+  .resume > section {
+    padding-top: 0;
+    border-top: none;
   }
 
   .intro > * + * {
