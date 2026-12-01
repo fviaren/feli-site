@@ -12,7 +12,7 @@ export const SkillGroupList = ({ groups }: SkillGroupListProps) => (
     {groups.map(({ name, skills }) => (
       <div key={name} className={styles.group}>
         <dt className={styles.name}>{name}</dt>
-        <dd>
+        <dd className={styles.skills}>
           <InlineList items={skills} />
         </dd>
       </div>
