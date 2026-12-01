@@ -38,7 +38,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
 
-      # Traces from retried tests, to see why an end-to-end test failed
+      # Traces from failed tests, to see why an end-to-end test failed
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
