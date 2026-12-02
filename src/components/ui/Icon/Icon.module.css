@@ -13,3 +13,41 @@
   width: 1em;
   height: 1em;
 }
+
+/* Inside a link, an arrow nudges the way it points on hover and keyboard
+   focus: forward links move on, back links move back. Only links, not
+   buttons like the carousel's, where it would look like the button moved.
+   Left out for people who ask their system for less motion; the link's
+   thicker underline is the cue that works either way.
+   The arrow hops along an arc, like its curved shaft, and grows a little.
+   The sideways move, the hop and the grow are separate properties, so each
+   gets its own timing: the hop's curve overshoots and settles back while
+   the sideways move eases out, and together they trace an arc. Being
+   transitions, not an animation, they arc back the same way on leave */
+@media (prefers-reduced-motion: no-preference) {
+  .forward,
+  .back {
+    transition:
+      translate 200ms ease-out,
+      transform 200ms cubic-bezier(0.3, 2.2, 0.6, 1),
+      scale 200ms ease-out;
+  }
+
+  a:hover > .forward,
+  a:focus-visible > .forward,
+  a:hover > .back,
+  a:focus-visible > .back {
+    transform: translateY(-0.05em);
+    scale: 1.1;
+  }
+
+  a:hover > .forward,
+  a:focus-visible > .forward {
+    translate: 0.2em;
+  }
+
+  a:hover > .back,
+  a:focus-visible > .back {
+    translate: -0.2em;
+  }
+}

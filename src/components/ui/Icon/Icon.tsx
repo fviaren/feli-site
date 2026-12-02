@@ -43,9 +43,18 @@ type IconProps = {
 // Decoration only: always next to text or inside a labelled button, which
 // already says what it does. focusable="false" keeps old Edge and IE from
 // adding the SVG to the tab order
+// Arrows get a class for their direction, so a link around them can nudge
+// them that way on hover (see the CSS)
+const DIRECTION: Partial<Record<IconName, string>> = {
+  "arrow-right": styles.forward,
+  "arrow-left": styles.back,
+};
+
 export const Icon = ({ name, className }: IconProps) => (
   <svg
-    className={className ? `${styles.icon} ${className}` : styles.icon}
+    className={[styles.icon, DIRECTION[name], className]
+      .filter(Boolean)
+      .join(" ")}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
