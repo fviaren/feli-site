@@ -1,12 +1,19 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  /* No gap between rows: the links' own padding spaces them when they wrap */
+  gap: 0 var(--space-5);
   padding: 0;
   list-style: none;
 }
 
+/* Padding above and below makes each link 42px tall to tap, close to the
+   44px that's comfortable for a finger, without the text looking any
+   bigger. As a block, the padding takes up room, so wrapped rows can't
+   overlap each other's tap areas */
 .link {
+  display: block;
+  padding-block: var(--space-2);
   color: var(--color-text-muted);
   text-decoration-line: none;
 }

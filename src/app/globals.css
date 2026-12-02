@@ -34,6 +34,10 @@
   --space-6: 2rem; /* 32px */
   --space-7: 3rem; /* 48px */
   --space-8: 4rem; /* 64px */
+  /* Space between the header and a page's heading: 32px on a 320px phone,
+     growing to 48px by about 1024px. On a phone the header already takes
+     room, so a full 64px pushed the heading too far down */
+  --space-page-top: clamp(var(--space-6), 1.55rem + 2.27vw, var(--space-7));
 
   /* Type scale — larger steps are fluid between small and large screens */
   --text-sm: 0.875rem;

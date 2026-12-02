@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, type Ref, useRef } from "react";
+import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./Dialog.module.css";
 
 type DialogProps = {
@@ -50,18 +51,7 @@ export const Dialog = ({
       {/* method="dialog" closes the dialog natively, without a handler */}
       <form method="dialog" className={styles.bar}>
         <button className={styles.close} aria-label="Close">
-          <svg
-            aria-hidden="true"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            <path d="M5 5l10 10M15 5L5 15" />
-          </svg>
+          <Icon name="close" className={styles.closeIcon} />
         </button>
       </form>
       {children}

@@ -11,6 +11,7 @@ import {
   INTRO,
   WORK_PRINCIPLES,
 } from "@/content/profile";
+import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -37,9 +38,7 @@ const AboutPage = () => (
       <InlineList items={CORE_SKILLS} />
       <p>
         <Link href="/resume#skills">
-          {/* The arrow is decoration; screen readers would read it as
-              "right arrow" */}
-          Full list on my resume<span aria-hidden="true"> →</span>
+          Full list on my resume <Icon name="arrow-right" />
         </Link>
       </p>
     </Section>
@@ -48,7 +47,7 @@ const AboutPage = () => (
       <p>{INTERESTS_SUMMARY}</p>
       <p>
         <Link href="/beyond-code">
-          More on my Beyond code page<span aria-hidden="true"> →</span>
+          More on my Beyond code page <Icon name="arrow-right" />
         </Link>
       </p>
     </Section>
