@@ -41,6 +41,25 @@ export const AutoHideHeader = ({ children }: AutoHideHeaderProps) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Shares the header's height with CSS, which keeps focused items from
+  // ending up behind it (scroll-padding-top in globals.css). The height
+  // changes when the nav wraps onto a second row, or with the text size
+  useEffect(() => {
+    const header = ref.current;
+    if (!header) {
+      return;
+    }
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    });
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--header-height");
+    };
+  }, []);
+
   return (
     <header
       ref={ref}
