@@ -1,8 +1,18 @@
+/* Wider than the text column, up to the edges of the window, so the
+   neighbours can show past the text. The cqw units here measure <main>,
+   the nearest container above it; negative margins centre it on the column */
 .carousel {
+  --carousel-width: min(56rem, 100cqw);
+
+  width: var(--carousel-width);
+  margin-inline: calc((100% - var(--carousel-width)) / 2);
   /* Lets slides size against the whole carousel (cqi units) rather than
      the track, whose padding would shrink a plain percentage */
   container-type: inline-size;
-  --slide-width: 70cqi;
+  /* Narrower than the text column: as wide as the column, a 4:3 image
+     takes over most of a laptop screen. On phones 70%, so the neighbours
+     still peek in */
+  --slide-width: min(30rem, 70cqi);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -24,6 +34,27 @@
 @media (prefers-reduced-motion: no-preference) {
   .track {
     scroll-behavior: smooth;
+  }
+}
+
+/* Once the carousel stops growing, it ends inside the page instead of at the
+   screen edge, so the side images would be cut at a line nobody can see.
+   They fade out towards the edges instead. A mask rather than a gradient on top, so it works on any background, in
+   light and dark mode. It stays put while the images scroll under it.
+   56rem is the largest --carousel-width: queries can't read variables */
+@container (width >= 56rem) {
+  .track {
+    /* How far in from each edge the fade reaches: 70% of the space beside
+       the current image, so the side images show fully next to it */
+    --fade: calc((100% - var(--slide-width)) / 2 * 0.7);
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade),
+      #000 calc(100% - var(--fade)),
+      transparent
+    );
   }
 }
 

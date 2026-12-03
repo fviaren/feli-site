@@ -1,3 +1,7 @@
 .main {
   flex: 1;
+  /* A size container, so content can measure itself against the page's
+     width (cqw units). Unlike 100vw, that width leaves out the scrollbar,
+     so a full-width carousel doesn't make the page scroll sideways */
+  container-type: inline-size;
 }
