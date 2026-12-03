@@ -1,0 +1,74 @@
+import { expect, type Page, test } from "@playwright/test";
+
+// A phone, where the header takes the most room. No slide, so each check
+// doesn't depend on how far an animation got
+test.use({ viewport: { width: 375, height: 700 }, reducedMotion: "reduce" });
+
+const getHeader = (page: Page) => page.getByRole("banner");
+
+// The header publishes its height once its component runs in the browser,
+// and that's also when it starts listening for scrolls. Scrolling earlier
+// would go unnoticed, and make the tests depend on timing
+const openPage = async (page: Page, path: string) => {
+  await page.goto(path);
+  await page.waitForFunction(() =>
+    document.documentElement.style.getPropertyValue("--header-height"),
+  );
+};
+
+// Instant, unlike a mouse wheel, whose scrolling Chromium animates: a
+// wheel scroll could still be moving the page when the next step starts
+const scrollBy = (page: Page, y: number) =>
+  page.evaluate((distance) => window.scrollBy(0, distance), y);
+
+test.describe("header", () => {
+  test("hides on a scroll down and comes back on a scroll up", async ({
+    page,
+  }) => {
+    await openPage(page, "/beyond-code");
+    const header = getHeader(page);
+    await expect(header).toBeInViewport();
+
+    await scrollBy(page, 800);
+    await expect(header).not.toBeInViewport();
+
+    await scrollBy(page, -100);
+    await expect(header).toBeInViewport();
+  });
+
+  test("stays visible while one of its links has focus", async ({ page }) => {
+    await openPage(page, "/beyond-code");
+    const header = getHeader(page);
+    await scrollBy(page, 800);
+    await expect(header).not.toBeInViewport();
+
+    // Without scrolling, so only the focus can bring the header back
+    await header
+      .getByRole("link", { name: "Resume" })
+      .evaluate((link: HTMLElement) => link.focus({ preventScroll: true }));
+    await expect(header).toBeInViewport();
+  });
+
+  // A #link scrolls its target to the top edge, where the header sits.
+  // (Chrome scrolls a focused item to the middle of the screen, so focus
+  // alone wouldn't show the problem there, but Firefox and Safari don't)
+  test("doesn't cover the target of a #link higher up the page", async ({
+    page,
+  }) => {
+    await openPage(page, "/beyond-code");
+    await scrollBy(page, 5000);
+
+    // Going up the page brings the header back
+    await page.evaluate(() => {
+      location.hash = "art-title";
+    });
+    const header = getHeader(page);
+    await expect(header).toBeInViewport();
+
+    const headerBox = await header.boundingBox();
+    const headingBox = await page.locator("#art-title").boundingBox();
+    expect(headingBox?.y).toBeGreaterThanOrEqual(
+      (headerBox?.y ?? 0) + (headerBox?.height ?? 0),
+    );
+  });
+});

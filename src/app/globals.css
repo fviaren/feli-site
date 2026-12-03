@@ -139,6 +139,14 @@ video {
    Base elements
    ========================================================================== */
 
+/* When the browser scrolls to a focused item or a #link, it leaves room for
+   the sticky header, so the item doesn't end up behind it (WCAG 2.4.11,
+   Focus Not Obscured). The height comes from the header component; without
+   JavaScript the header doesn't hide, and the fallback is a rough height */
+html {
+  scroll-padding-top: calc(var(--header-height, 4rem) + var(--space-2));
+}
+
 body {
   min-height: 100dvh;
   display: flex;
