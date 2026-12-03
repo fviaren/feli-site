@@ -1,4 +1,12 @@
 import type { Picture } from "@/content/picture";
+import album from "./images/art/album.jpg";
+import autumnTrees from "./images/art/autumn-trees.jpg";
+import eye from "./images/art/eye.jpg";
+import figures from "./images/art/figures.jpg";
+import octopus from "./images/art/octopus.jpg";
+import pourBlue from "./images/art/pour-blue.jpg";
+import pourPalette from "./images/art/pour-palette.jpg";
+import pourPurple from "./images/art/pour-purple.jpg";
 import bed from "./images/fluffy/bed.jpg";
 import box from "./images/fluffy/box.jpg";
 import closeUp from "./images/fluffy/close-up.jpg";
@@ -40,7 +48,7 @@ export const LIFE_SECTION_INTROS: Record<
 > = {
   places:
     "I grew up in Buenos Aires, Argentina. Since my university years, I've moved to different places in search of new experiences.",
-  art: "I've been painting since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing portraits and painting with watercolors. I take classes or watch videos to improve my technique and try new things.",
+  art: "Painting has been my hobby since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing and painting with watercolors. For me it's about learning new techniques and trying new things, through classes, videos or just experimenting.",
   cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes for company and sometimes waiting for food. He's the king of the family.",
   interests: "A few more things that keep me curious, moving and connected.",
 };
@@ -155,10 +163,38 @@ export const INTERESTS: readonly Interest[] = [
 ];
 
 export const ART: readonly Picture[] = [
-  placeholder(1, "Ink map of an island shaped like a sleeping whale"),
-  placeholder(2, "Watercolour of a ship at dusk"),
-  placeholder(3, "Charcoal sketch of the harbour at low tide"),
-  placeholder(4, "Painted sea chest with a compass rose on the lid"),
+  {
+    image: pourPalette,
+    alt: "Acrylic pour in deep teal, turquoise and gold flowing across a white canvas. The colors of this site come from it",
+  },
+  {
+    image: octopus,
+    alt: "Watercolor of an octopus with a spotted brown head and long blue tentacles curling around it",
+  },
+  {
+    image: figures,
+    alt: "Acrylic painting of two tall figures outlined in blue, side by side on a background of orange, yellow and red brushstrokes",
+  },
+  {
+    image: pourBlue,
+    alt: "Acrylic pour in blue-grey and white, spreading out from a dark center",
+  },
+  {
+    image: autumnTrees,
+    alt: "Watercolor of autumn trees in orange and red, with blue-grey trees behind them",
+  },
+  {
+    image: eye,
+    alt: "Pencil drawing of an eye, with the iris and lashes shaded in fine detail",
+  },
+  {
+    image: album,
+    alt: "An album page with four small watercolors: a blue dragon, a blue and green mandala, a rainbow-colored figure with raised arms, and pink and purple flowers",
+  },
+  {
+    image: pourPurple,
+    alt: "Acrylic pour in purple and plum on white",
+  },
 ];
 
 // Photos are 1600px on the long side, without their camera metadata

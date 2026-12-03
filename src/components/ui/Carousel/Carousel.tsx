@@ -13,6 +13,9 @@ type CarouselProps = {
   /** Accessible name, e.g. "Drawings and paintings" */
   label: string;
   images: readonly Picture[];
+  /** How a picture fills its 4:3 slide: "cover" crops it to fill the slide
+   *  (photos), "contain" shows it whole (art, which shouldn't lose any part) */
+  fit?: "cover" | "contain";
 };
 
 // Every slide is one step apart, so scroll position and index map directly
@@ -25,7 +28,7 @@ const getStep = (track: HTMLElement): number => {
 
 // Follows the WAI-ARIA APG carousel pattern; scrolling works without
 // JavaScript, and the controls are an enhancement on top
-export const Carousel = ({ label, images }: CarouselProps) => {
+export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
   const trackId = useId();
   const trackRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -107,6 +110,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
+      data-fit={fit}
       className={styles.carousel}
     >
       <div

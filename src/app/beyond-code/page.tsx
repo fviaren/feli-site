@@ -35,7 +35,7 @@ const BeyondCodePage = () => (
 
     <Section id="art" title="Drawings and paintings">
       <p>{LIFE_SECTION_INTROS.art}</p>
-      <Carousel label="Drawings and paintings" images={ART} />
+      <Carousel label="Drawings and paintings" images={ART} fit="contain" />
     </Section>
 
     <Section id="interests" title="Other interests">
