@@ -5,7 +5,7 @@ import { PROJECTS } from "@/content/projects";
 
 // Types can't say "unique", so these catch duplicate URLs, heading ids and
 // React keys. Returning the duplicates makes a failure name the culprit.
-const findDuplicates = (values: readonly string[]): string[] =>
+const findDuplicates = <T>(values: readonly T[]): T[] =>
   values.filter((value, index) => values.indexOf(value) !== index);
 
 describe("projects", () => {
@@ -52,6 +52,7 @@ describe("life beyond code", () => {
     ["art", ART],
     ["cat", CAT],
   ] as const)("%s carousel has no repeated image", (_, images) => {
-    expect(findDuplicates(images.map(({ src }) => src))).toEqual([]);
+    // The imports themselves: the same file always imports as the same value
+    expect(findDuplicates(images.map(({ image }) => image))).toEqual([]);
   });
 });

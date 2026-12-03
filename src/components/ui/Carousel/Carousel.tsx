@@ -118,7 +118,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
 
           return (
             <div
-              key={image.src}
+              key={image.image.src}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${images.length}`}
@@ -139,11 +139,17 @@ export const Carousel = ({ label, images }: CarouselProps) => {
                 onKeyDown={(event) => handleImageKeyDown(event, index)}
               >
                 <Image
-                  src={image.src}
+                  src={image.image}
                   alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  sizes="(max-width: 48rem) 70vw, 34rem"
+                  // The slide's width: 70% of the window until that
+                  // reaches 30rem (see --slide-width)
+                  sizes="(max-width: 43rem) 70vw, 30rem"
+                  // Data, not design, so inline: a value per picture
+                  style={
+                    image.focusY === undefined
+                      ? undefined
+                      : { objectPosition: `50% ${image.focusY}%` }
+                  }
                   // Otherwise the browser drags a ghost copy of the image
                   draggable={false}
                   className={styles.image}
@@ -168,7 +174,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
           <div className={styles.dots}>
             {images.map((image, index) => (
               <button
-                key={image.src}
+                key={image.image.src}
                 type="button"
                 tabIndex={-1}
                 aria-label={`Image ${index + 1} of ${images.length}`}

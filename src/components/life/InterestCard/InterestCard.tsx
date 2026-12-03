@@ -13,10 +13,8 @@ export const InterestCard = ({ interest }: InterestCardProps) => {
   return (
     <article className={styles.card}>
       <Image
-        src={picture.src}
+        src={picture.image}
         alt={picture.alt}
-        width={picture.width}
-        height={picture.height}
         sizes="(max-width: 30rem) 100vw, 15rem"
         className={styles.image}
       />

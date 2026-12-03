@@ -1,4 +1,18 @@
 import type { Picture } from "@/content/picture";
+import bed from "./images/fluffy/bed.jpg";
+import box from "./images/fluffy/box.jpg";
+import closeUp from "./images/fluffy/close-up.jpg";
+import cuddle from "./images/fluffy/cuddle.jpg";
+import desk from "./images/fluffy/desk.jpg";
+import drawer from "./images/fluffy/drawer.jpg";
+import paws from "./images/fluffy/paws.jpg";
+import peek from "./images/fluffy/peek.jpg";
+import towel from "./images/fluffy/towel.jpg";
+import wall from "./images/fluffy/wall.jpg";
+import placeholder1 from "./images/placeholders/placeholder-1.png";
+import placeholder2 from "./images/placeholders/placeholder-2.png";
+import placeholder3 from "./images/placeholders/placeholder-3.png";
+import placeholder4 from "./images/placeholders/placeholder-4.png";
 
 export type Place = {
   name: string;
@@ -31,12 +45,11 @@ export const LIFE_SECTION_INTROS: Record<
   interests: "A few more things that keep me curious, moving and connected.",
 };
 
-// Until the real photos exist; all placeholders share one size
-const placeholder = (number: number, alt: string): Picture => ({
-  src: `/placeholders/placeholder-${number}.svg`,
+// Until the real photos exist
+const PLACEHOLDERS = [placeholder1, placeholder2, placeholder3, placeholder4];
+const placeholder = (number: 1 | 2 | 3 | 4, alt: string): Picture => ({
+  image: PLACEHOLDERS[number - 1],
   alt,
-  width: 800,
-  height: 600,
 });
 
 /** In the order they were lived in */
@@ -148,8 +161,48 @@ export const ART: readonly Picture[] = [
   placeholder(4, "Painted sea chest with a compass rose on the lid"),
 ];
 
+// Photos are 1600px on the long side, without their camera metadata
 export const CAT: readonly Picture[] = [
-  placeholder(2, "The ship's cat asleep on a coil of rope"),
-  placeholder(4, "The ship's cat inspecting the cargo"),
-  placeholder(1, "The ship's cat on watch at the bow"),
+  {
+    image: drawer,
+    alt: "Fluffy, a round grey cat with yellow eyes, sitting like a loaf on a wooden chest of drawers and looking straight at the camera",
+    focusY: 25,
+  },
+  {
+    image: box,
+    alt: "Fluffy in a cardboard box with his front paws over the edge, looking up with wide eyes",
+  },
+  {
+    image: desk,
+    alt: "Fluffy lying next to my mouse on the desk, paws on the wrist rest, looking unimpressed",
+    focusY: 0,
+  },
+  {
+    image: paws,
+    alt: "Fluffy curled up on a white floor with his paws crossed, looking at the camera",
+  },
+  {
+    image: bed,
+    alt: "Fluffy asleep on a rumpled duvet, his eyes almost closed",
+  },
+  {
+    image: cuddle,
+    alt: "Me cuddling Fluffy, his head pressed against my cheek",
+  },
+  {
+    image: peek,
+    alt: "Fluffy peeking out from a half-open drawer full of clothes",
+  },
+  {
+    image: wall,
+    alt: "Fluffy stretched out on red tiles in front of a brick wall, looking up at something",
+  },
+  {
+    image: towel,
+    alt: "Fluffy lying on a green towel, seen from above, looking up at the camera",
+  },
+  {
+    image: closeUp,
+    alt: "Close-up of Fluffy lying on his side, one yellow eye on the camera",
+  },
 ];

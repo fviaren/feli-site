@@ -16,10 +16,8 @@ export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
   // A click on the image zooms back out, mirroring the click that opened it
   <Dialog ref={ref} label={label} closeOnContentClick>
     <Image
-      src={picture.src}
+      src={picture.image}
       alt={picture.alt}
-      width={picture.width}
-      height={picture.height}
       sizes="90vw"
       // Otherwise the browser drags a ghost copy of the image
       draggable={false}

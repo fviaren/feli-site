@@ -87,6 +87,7 @@ test.describe("carousel", () => {
     await expect(lightbox).toBeHidden();
     await expect(image).toBeFocused();
   });
+
 });
 
 test.describe("read more dialog", () => {

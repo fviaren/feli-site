@@ -57,10 +57,8 @@ export const InterestDescription = ({ interest }: InterestDescriptionProps) => {
           <Dialog ref={dialogRef} label={title}>
             <div className={styles.box}>
               <Image
-                src={picture.src}
+                src={picture.image}
                 alt={picture.alt}
-                width={picture.width}
-                height={picture.height}
                 sizes="(max-width: 34rem) 100vw, 32rem"
                 className={styles.image}
               />
