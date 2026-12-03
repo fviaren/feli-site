@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import type { Picture } from "@/content/picture";
 import { Icon, type IconName } from "@/components/ui/Icon/Icon";
@@ -12,6 +13,9 @@ type CarouselProps = {
   /** Accessible name, e.g. "Drawings and paintings" */
   label: string;
   images: readonly Picture[];
+  /** How a picture fills its 4:3 slide: "cover" crops it to fill the slide
+   *  (photos), "contain" shows it whole (art, which shouldn't lose any part) */
+  fit?: "cover" | "contain";
 };
 
 // Every slide is one step apart, so scroll position and index map directly
@@ -24,7 +28,7 @@ const getStep = (track: HTMLElement): number => {
 
 // Follows the WAI-ARIA APG carousel pattern; scrolling works without
 // JavaScript, and the controls are an enhancement on top
-export const Carousel = ({ label, images }: CarouselProps) => {
+export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
   const trackId = useId();
   const trackRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -61,7 +65,9 @@ export const Carousel = ({ label, images }: CarouselProps) => {
   // The current image zooms; a click on a neighbour brings it to the centre
   const handleImageClick = (index: number) => {
     if (index === current) {
-      setZoomed(index);
+      // flushSync puts the new picture in the dialog before it opens;
+      // otherwise it would open still showing the last one zoomed
+      flushSync(() => setZoomed(index));
       // Opened here in the handler rather than synced from state in a
       // useEffect: one render less, and it opens where the click happens
       lightboxRef.current?.showModal();
@@ -104,6 +110,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
+      data-fit={fit}
       className={styles.carousel}
     >
       <div
@@ -118,7 +125,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
 
           return (
             <div
-              key={image.src}
+              key={image.image.src}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${images.length}`}
@@ -139,11 +146,17 @@ export const Carousel = ({ label, images }: CarouselProps) => {
                 onKeyDown={(event) => handleImageKeyDown(event, index)}
               >
                 <Image
-                  src={image.src}
+                  src={image.image}
                   alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  sizes="(max-width: 48rem) 70vw, 34rem"
+                  // The slide's width: 70% of the window until that
+                  // reaches 30rem (see --slide-width)
+                  sizes="(max-width: 43rem) 70vw, 30rem"
+                  // Data, not design, so inline: a value per picture
+                  style={
+                    image.focusY === undefined
+                      ? undefined
+                      : { objectPosition: `50% ${image.focusY}%` }
+                  }
                   // Otherwise the browser drags a ghost copy of the image
                   draggable={false}
                   className={styles.image}
@@ -168,7 +181,7 @@ export const Carousel = ({ label, images }: CarouselProps) => {
           <div className={styles.dots}>
             {images.map((image, index) => (
               <button
-                key={image.src}
+                key={image.image.src}
                 type="button"
                 tabIndex={-1}
                 aria-label={`Image ${index + 1} of ${images.length}`}

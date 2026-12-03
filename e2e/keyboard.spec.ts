@@ -35,23 +35,25 @@ test.describe("carousel", () => {
     await page.goto("/beyond-code");
     const carousel = getCarousel(page, "Drawings and paintings");
     const imageIn = (slide: string) =>
-      carousel.getByRole("group", { name: slide }).getByRole("button");
+      carousel
+        .getByRole("group", { name: slide, exact: true })
+        .getByRole("button");
 
-    await imageIn("1 of 4").focus();
+    await imageIn("1 of 8").focus();
 
     await page.keyboard.press("ArrowRight");
-    await expect(imageIn("2 of 4")).toBeFocused();
+    await expect(imageIn("2 of 8")).toBeFocused();
 
     await page.keyboard.press("End");
-    await expect(imageIn("4 of 4")).toBeFocused();
+    await expect(imageIn("8 of 8")).toBeFocused();
 
     // Pressed before the scroll has settled, and already at the end, so it
     // stays put instead of wrapping around or counting from a stale index
     await page.keyboard.press("ArrowRight");
-    await expect(imageIn("4 of 4")).toBeFocused();
+    await expect(imageIn("8 of 8")).toBeFocused();
 
     await page.keyboard.press("Home");
-    await expect(imageIn("1 of 4")).toBeFocused();
+    await expect(imageIn("1 of 8")).toBeFocused();
   });
 
   test("is a single tab stop, so Tab can leave it", async ({ page }) => {
@@ -73,7 +75,7 @@ test.describe("carousel", () => {
     await page.goto("/beyond-code");
     const carousel = getCarousel(page, "Drawings and paintings");
     const image = carousel
-      .getByRole("group", { name: "1 of 4" })
+      .getByRole("group", { name: "1 of 8", exact: true })
       .getByRole("button");
     const lightbox = page.getByRole("dialog", {
       name: "Drawings and paintings",
@@ -86,6 +88,38 @@ test.describe("carousel", () => {
     await page.keyboard.press("Escape");
     await expect(lightbox).toBeHidden();
     await expect(image).toBeFocused();
+  });
+
+  test("shows the opened image from the moment it opens", async ({ page }) => {
+    await page.goto("/beyond-code");
+    const carousel = getCarousel(page, "Fluffy");
+    const imageIn = (slide: string) =>
+      carousel
+        .getByRole("group", { name: slide, exact: true })
+        .getByRole("button");
+
+    // Zoom in on the first image and out again, so the lightbox has
+    // already shown a picture
+    await imageIn("1 of 10").press("Enter");
+    await expect(page.getByRole("dialog", { name: "Fluffy" })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.keyboard.press("ArrowRight");
+    const second = imageIn("2 of 10");
+    await expect(carousel.locator("[data-current]")).toHaveAttribute(
+      "aria-label",
+      "2 of 10",
+    );
+
+    // Reads the lightbox in the same instant the click opens it, before
+    // React would get to render on its own
+    const altWhenOpened = await second.evaluate((button: HTMLElement) => {
+      button.click();
+      return document.querySelector("dialog[open] img")?.getAttribute("alt");
+    });
+    expect(altWhenOpened).toBe(
+      await second.getByRole("img").getAttribute("alt"),
+    );
   });
 });
 

@@ -120,6 +120,11 @@
   background: var(--color-surface);
 }
 
+/* The whole piece, on the slide's background like a picture on a wall */
+.carousel[data-fit="contain"] .image {
+  object-fit: contain;
+}
+
 .controls {
   display: flex;
   justify-content: center;

@@ -1,4 +1,26 @@
 import type { Picture } from "@/content/picture";
+import album from "./images/art/album.jpg";
+import autumnTrees from "./images/art/autumn-trees.jpg";
+import eye from "./images/art/eye.jpg";
+import figures from "./images/art/figures.jpg";
+import octopus from "./images/art/octopus.jpg";
+import pourBlue from "./images/art/pour-blue.jpg";
+import pourPalette from "./images/art/pour-palette.jpg";
+import pourPurple from "./images/art/pour-purple.jpg";
+import bed from "./images/fluffy/bed.jpg";
+import box from "./images/fluffy/box.jpg";
+import closeUp from "./images/fluffy/close-up.jpg";
+import cuddle from "./images/fluffy/cuddle.jpg";
+import desk from "./images/fluffy/desk.jpg";
+import drawer from "./images/fluffy/drawer.jpg";
+import paws from "./images/fluffy/paws.jpg";
+import peek from "./images/fluffy/peek.jpg";
+import towel from "./images/fluffy/towel.jpg";
+import wall from "./images/fluffy/wall.jpg";
+import placeholder1 from "./images/placeholders/placeholder-1.png";
+import placeholder2 from "./images/placeholders/placeholder-2.png";
+import placeholder3 from "./images/placeholders/placeholder-3.png";
+import placeholder4 from "./images/placeholders/placeholder-4.png";
 
 export type Place = {
   name: string;
@@ -26,17 +48,16 @@ export const LIFE_SECTION_INTROS: Record<
 > = {
   places:
     "I grew up in Buenos Aires, Argentina. Since my university years, I've moved to different places in search of new experiences.",
-  art: "I've been painting since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing portraits and painting with watercolors. I take classes or watch videos to improve my technique and try new things.",
+  art: "Painting has been my hobby since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing and painting with watercolors. For me it's about learning new techniques and trying new things, through classes, videos or just experimenting.",
   cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes for company and sometimes waiting for food. He's the king of the family.",
   interests: "A few more things that keep me curious, moving and connected.",
 };
 
-// Until the real photos exist; all placeholders share one size
-const placeholder = (number: number, alt: string): Picture => ({
-  src: `/placeholders/placeholder-${number}.svg`,
+// Until the real photos exist
+const PLACEHOLDERS = [placeholder1, placeholder2, placeholder3, placeholder4];
+const placeholder = (number: 1 | 2 | 3 | 4, alt: string): Picture => ({
+  image: PLACEHOLDERS[number - 1],
   alt,
-  width: 800,
-  height: 600,
 });
 
 /** In the order they were lived in */
@@ -142,14 +163,82 @@ export const INTERESTS: readonly Interest[] = [
 ];
 
 export const ART: readonly Picture[] = [
-  placeholder(1, "Ink map of an island shaped like a sleeping whale"),
-  placeholder(2, "Watercolour of a ship at dusk"),
-  placeholder(3, "Charcoal sketch of the harbour at low tide"),
-  placeholder(4, "Painted sea chest with a compass rose on the lid"),
+  {
+    image: pourPalette,
+    alt: "Acrylic pour in deep teal, turquoise and gold flowing across a white canvas. The colors of this site come from it",
+  },
+  {
+    image: octopus,
+    alt: "Watercolor of an octopus with a spotted brown head and long blue tentacles curling around it",
+  },
+  {
+    image: figures,
+    alt: "Acrylic painting of two tall figures outlined in blue, side by side on a background of orange, yellow and red brushstrokes",
+  },
+  {
+    image: pourBlue,
+    alt: "Acrylic pour in blue-grey and white, spreading out from a dark center",
+  },
+  {
+    image: autumnTrees,
+    alt: "Watercolor of autumn trees in orange and red, with blue-grey trees behind them",
+  },
+  {
+    image: eye,
+    alt: "Pencil drawing of an eye, with the iris and lashes shaded in fine detail",
+  },
+  {
+    image: album,
+    alt: "An album page with four small watercolors: a blue dragon, a blue and green mandala, a rainbow-colored figure with raised arms, and pink and purple flowers",
+  },
+  {
+    image: pourPurple,
+    alt: "Acrylic pour in purple and plum on white",
+  },
 ];
 
+// Photos are 1600px on the long side, without their camera metadata
 export const CAT: readonly Picture[] = [
-  placeholder(2, "The ship's cat asleep on a coil of rope"),
-  placeholder(4, "The ship's cat inspecting the cargo"),
-  placeholder(1, "The ship's cat on watch at the bow"),
+  {
+    image: drawer,
+    alt: "Fluffy, a round grey cat with yellow eyes, sitting like a loaf on a wooden chest of drawers and looking straight at the camera",
+    focusY: 25,
+  },
+  {
+    image: box,
+    alt: "Fluffy in a cardboard box with his front paws over the edge, looking up with wide eyes",
+  },
+  {
+    image: desk,
+    alt: "Fluffy lying next to my mouse on the desk, paws on the wrist rest, looking unimpressed",
+    focusY: 0,
+  },
+  {
+    image: paws,
+    alt: "Fluffy curled up on a white floor with his paws crossed, looking at the camera",
+  },
+  {
+    image: bed,
+    alt: "Fluffy asleep on a rumpled duvet, his eyes almost closed",
+  },
+  {
+    image: cuddle,
+    alt: "Me cuddling Fluffy, his head pressed against my cheek",
+  },
+  {
+    image: peek,
+    alt: "Fluffy peeking out from a half-open drawer full of clothes",
+  },
+  {
+    image: wall,
+    alt: "Fluffy stretched out on red tiles in front of a brick wall, looking up at something",
+  },
+  {
+    image: towel,
+    alt: "Fluffy lying on a green towel, seen from above, looking up at the camera",
+  },
+  {
+    image: closeUp,
+    alt: "Close-up of Fluffy lying on his side, one yellow eye on the camera",
+  },
 ];

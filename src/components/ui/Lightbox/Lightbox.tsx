@@ -16,10 +16,11 @@ export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
   // A click on the image zooms back out, mirroring the click that opened it
   <Dialog ref={ref} label={label} closeOnContentClick>
     <Image
-      src={picture.src}
+      // A new <img> per picture: an <img> whose src changes keeps showing
+      // the old picture until the new one has loaded
+      key={picture.image.src}
+      src={picture.image}
       alt={picture.alt}
-      width={picture.width}
-      height={picture.height}
       sizes="90vw"
       // Otherwise the browser drags a ghost copy of the image
       draggable={false}
