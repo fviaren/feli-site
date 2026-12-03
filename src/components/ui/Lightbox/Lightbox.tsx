@@ -16,6 +16,9 @@ export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
   // A click on the image zooms back out, mirroring the click that opened it
   <Dialog ref={ref} label={label} closeOnContentClick>
     <Image
+      // A new <img> per picture: an <img> whose src changes keeps showing
+      // the old picture until the new one has loaded
+      key={picture.image.src}
       src={picture.image}
       alt={picture.alt}
       sizes="90vw"

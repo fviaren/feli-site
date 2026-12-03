@@ -88,6 +88,35 @@ test.describe("carousel", () => {
     await expect(image).toBeFocused();
   });
 
+  test("shows the opened image from the moment it opens", async ({ page }) => {
+    await page.goto("/beyond-code");
+    const carousel = getCarousel(page, "Fluffy");
+    const imageIn = (slide: string) =>
+      carousel.getByRole("group", { name: slide }).getByRole("button");
+
+    // Zoom in on the first image and out again, so the lightbox has
+    // already shown a picture
+    await imageIn("1 of 10").press("Enter");
+    await expect(page.getByRole("dialog", { name: "Fluffy" })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.keyboard.press("ArrowRight");
+    const second = imageIn("2 of 10");
+    await expect(carousel.locator("[data-current]")).toHaveAttribute(
+      "aria-label",
+      "2 of 10",
+    );
+
+    // Reads the lightbox in the same instant the click opens it, before
+    // React would get to render on its own
+    const altWhenOpened = await second.evaluate((button: HTMLElement) => {
+      button.click();
+      return document.querySelector("dialog[open] img")?.getAttribute("alt");
+    });
+    expect(altWhenOpened).toBe(
+      await second.getByRole("img").getAttribute("alt"),
+    );
+  });
 });
 
 test.describe("read more dialog", () => {

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import type { Picture } from "@/content/picture";
 import { Icon, type IconName } from "@/components/ui/Icon/Icon";
@@ -61,7 +62,9 @@ export const Carousel = ({ label, images }: CarouselProps) => {
   // The current image zooms; a click on a neighbour brings it to the centre
   const handleImageClick = (index: number) => {
     if (index === current) {
-      setZoomed(index);
+      // flushSync puts the new picture in the dialog before it opens;
+      // otherwise it would open still showing the last one zoomed
+      flushSync(() => setZoomed(index));
       // Opened here in the handler rather than synced from state in a
       // useEffect: one render less, and it opens where the click happens
       lightboxRef.current?.showModal();
