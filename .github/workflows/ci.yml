@@ -31,6 +31,7 @@ jobs:
       - run: npm ci
 
       # Cheapest checks first, so a lint error fails in seconds
+      - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
