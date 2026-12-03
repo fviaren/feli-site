@@ -16,7 +16,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Life beyond code",
-  description: "The places I've lived, my art, my cat, and what else I enjoy.",
+  description: "The places I've lived, my cat, my art, and what else I enjoy.",
 };
 
 const BeyondCodePage = () => (
@@ -28,14 +28,14 @@ const BeyondCodePage = () => (
       <PlaceTimeline places={PLACES} />
     </Section>
 
-    <Section id="art" title="Drawings and paintings">
-      <p>{LIFE_SECTION_INTROS.art}</p>
-      <Carousel label="Drawings and paintings" images={ART} />
-    </Section>
-
     <Section id="cat" title="Meet Fluffy">
       <p>{LIFE_SECTION_INTROS.cat}</p>
       <Carousel label="Fluffy" images={CAT} />
+    </Section>
+
+    <Section id="art" title="Drawings and paintings">
+      <p>{LIFE_SECTION_INTROS.art}</p>
+      <Carousel label="Drawings and paintings" images={ART} />
     </Section>
 
     <Section id="interests" title="Other interests">
