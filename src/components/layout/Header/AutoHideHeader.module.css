@@ -13,8 +13,11 @@
 
 /* Moved out of view rather than removed, so its links stay focusable.
    Tabbing into it brings it back: a hidden link with keyboard focus would
-   leave people not knowing where they are */
-.header[data-hidden]:not(:focus-within) {
+   leave people not knowing where they are. Keyboard focus only
+   (:focus-visible): Chrome also focuses a link when it's tapped or clicked,
+   and since the header stays on screen across pages, a nav link used to
+   change page would keep it from ever hiding again */
+.header[data-hidden]:not(:has(:focus-visible)) {
   /* 1px past its height: Safari rounds the position to its pixel grid,
      which could leave a sliver of the bottom border on screen */
   translate: 0 calc(-100% - 1px);
