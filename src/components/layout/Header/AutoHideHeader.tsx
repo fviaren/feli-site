@@ -16,6 +16,7 @@ export const AutoHideHeader = ({ children }: AutoHideHeaderProps) => {
   // React event fires for it
   useEffect(() => {
     let previousY = window.scrollY;
+    let windowHeight = window.innerHeight;
 
     const handleScroll = () => {
       const header = ref.current;
@@ -23,6 +24,14 @@ export const AutoHideHeader = ({ children }: AutoHideHeaderProps) => {
         return;
       }
       const currentY = window.scrollY;
+      // Chrome on Android makes the window taller as its address bar slides
+      // away, and can move the scroll position while doing so. That isn't
+      // the reader scrolling, so start counting again from here
+      if (window.innerHeight !== windowHeight) {
+        windowHeight = window.innerHeight;
+        previousY = currentY;
+        return;
+      }
       const visibility = getHeaderVisibility({
         previousY,
         currentY,
