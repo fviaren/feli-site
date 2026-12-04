@@ -95,6 +95,15 @@
   overflow-y: auto;
 }
 
+/* Side by side, the title starts the box, beside the Close button, rather
+   than under the picture. A little more room above it evens out the
+   space the last line's descenders leave below */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .scroll {
+    margin-top: var(--space-3);
+  }
+}
+
 /* Standard properties for Firefox; they would switch off the -webkit-
    styling below in Chrome, so only browsers without it get them */
 @supports not selector(::-webkit-scrollbar) {
