@@ -37,24 +37,49 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
   // Kept after closing, so the picture stays visible while the dialog fades out
   const [zoomed, setZoomed] = useState(0);
   const last = images.length - 1;
+  // Where a smooth scroll started by goTo is heading. Until it gets there,
+  // `current` stays on the destination instead of following the scroll
+  // through every image in between, which would make the dots count up
+  // one by one and a screen reader announce each image passed
+  const destination = useRef<number | null>(null);
 
   const handleScroll = (track: HTMLDivElement) => {
     const step = getStep(track);
 
-    if (step > 0) {
-      setCurrent(
-        Math.min(last, Math.max(0, Math.round(track.scrollLeft / step))),
-      );
+    if (step <= 0) {
+      return;
     }
+    const index = Math.min(
+      last,
+      Math.max(0, Math.round(track.scrollLeft / step)),
+    );
+    if (destination.current !== null) {
+      if (index !== destination.current) {
+        return;
+      }
+      destination.current = null;
+    }
+    setCurrent(index);
   };
 
   const goTo = (index: number) => {
     const track = trackRef.current;
 
     if (track) {
+      // Already there, there's no scroll to wait for
+      if (index !== current) {
+        destination.current = index;
+        setCurrent(index);
+      }
       // No behavior option, so CSS decides and reduced motion is respected
       track.scrollTo({ left: index * getStep(track) });
     }
+  };
+
+  // A swipe, wheel or drag takes over from a scroll that's still on its
+  // way, so `current` follows the scroll again
+  const releaseDestination = () => {
+    destination.current = null;
   };
 
   // After a mouse drag, settle on whichever image is now closest
@@ -118,7 +143,13 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
         ref={trackRef}
         className={styles.track}
         onScroll={(event) => handleScroll(event.currentTarget)}
+        onTouchStart={releaseDestination}
+        onWheel={releaseDestination}
         {...dragHandlers}
+        onPointerDown={(event) => {
+          releaseDestination();
+          dragHandlers.onPointerDown(event);
+        }}
       >
         {images.map((image, index) => {
           const isCurrent = index === current;

@@ -128,6 +128,58 @@ test.describe("carousel", () => {
   });
 });
 
+// Smooth scrolling on, unlike the tests above: the bug only shows while a
+// scroll is on its way
+test("a dot marks its image right away, not each one passed", async ({
+  page,
+}) => {
+  await page.goto("/beyond-code");
+  const carousel = getCarousel(page, "Fluffy");
+  // Records every dot that becomes the current one from here on
+  await carousel.evaluate((element) => {
+    const marked: string[] = [];
+    (window as unknown as { marked: string[] }).marked = marked;
+    new MutationObserver((records) => {
+      for (const { target } of records) {
+        if (target instanceof Element && target.hasAttribute("aria-current")) {
+          marked.push(target.getAttribute("aria-label") ?? "");
+        }
+      }
+    }).observe(element, {
+      attributeFilter: ["aria-current"],
+      subtree: true,
+    });
+  });
+
+  await carousel.getByRole("button", { name: "Image 5 of 10" }).click();
+  await expect(carousel.locator("[data-current]")).toHaveAttribute(
+    "aria-label",
+    "5 of 10",
+  );
+  // Once the scroll has settled too
+  await expect
+    .poll(() =>
+      carousel
+        .getByRole("group", { name: "5 of 10", exact: true })
+        .evaluate(
+          (slide) =>
+            Math.abs(
+              slide.getBoundingClientRect().left +
+                slide.getBoundingClientRect().width / 2 -
+                (slide.parentElement?.getBoundingClientRect().left ?? 0) -
+                (slide.parentElement?.clientWidth ?? 0) / 2,
+            ) < 2,
+        ),
+    )
+    .toBe(true);
+
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { marked: string[] }).marked,
+    ),
+  ).toEqual(["Image 5 of 10"]);
+});
+
 test.describe("read more dialog", () => {
   test("opens, closes with Escape and with Close, and returns focus", async ({
     page,
