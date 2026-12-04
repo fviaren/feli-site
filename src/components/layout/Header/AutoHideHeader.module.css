@@ -30,7 +30,7 @@
    hiding, it's eased at both ends, so it neither starts nor stops abruptly */
 @media (prefers-reduced-motion: no-preference) {
   .header {
-    transition: translate 450ms cubic-bezier(0, 0, 0.2, 1);
+    transition: translate 600ms cubic-bezier(0, 0, 0.2, 1);
   }
 
   .header[data-hidden] {
