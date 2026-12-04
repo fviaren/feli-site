@@ -15,7 +15,9 @@
    Tabbing into it brings it back: a hidden link with keyboard focus would
    leave people not knowing where they are */
 .header[data-hidden]:not(:focus-within) {
-  translate: 0 -100%;
+  /* 1px past its height: Safari rounds the position to its pixel grid,
+     which could leave a sliver of the bottom border on screen */
+  translate: 0 calc(-100% - 1px);
 }
 
 /* With reduced motion it still hides, but without the slide.

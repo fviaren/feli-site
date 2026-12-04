@@ -15,9 +15,14 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
   },
-  // One browser keeps the suite fast; the checks are about markup and
-  // behaviour, not engine differences
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // All three engines, because behaviour differs between them: Chrome
+  // centres a focused element when it scrolls it into view, while Firefox
+  // and Safari only scroll it to the edge, where the sticky header covers it
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+  ],
   webServer: {
     // The production build, as visitors get it
     command: `npm run build && npm run start -- --port ${PORT}`,
