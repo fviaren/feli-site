@@ -56,13 +56,16 @@ test.describe("header", () => {
     page,
   }) => {
     await openPage(page, "/beyond-code");
+    const header = getHeader(page);
     await scrollBy(page, 5000);
+    // Both jumps within one frame would reach the page as a single scroll,
+    // from the top down to the heading, and keep the header hidden
+    await expect(header).not.toBeInViewport();
 
     // Going up the page brings the header back
     await page.evaluate(() => {
       location.hash = "art-title";
     });
-    const header = getHeader(page);
     await expect(header).toBeInViewport();
 
     const headerBox = await header.boundingBox();

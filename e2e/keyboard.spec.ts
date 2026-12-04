@@ -10,7 +10,12 @@ const getCarousel = (page: Page, name: string) =>
 test.describe("skip link", () => {
   test("is the first tab stop and skips past the navigation", async ({
     page,
+    browserName,
   }) => {
+    // Safari's Tab skips links unless a setting is on, and Option+Tab, which
+    // reaches them on a Mac, does nothing in Playwright's WebKit. Checked by
+    // hand in Safari instead
+    test.skip(browserName === "webkit", "WebKit's Tab key skips links");
     await page.goto("/about");
 
     await page.keyboard.press("Tab");
