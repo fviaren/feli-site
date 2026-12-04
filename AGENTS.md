@@ -9,6 +9,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 ## Project conventions
+
 - Stack: Next.js (App Router), React, TypeScript strict, CSS Modules with CSS custom properties for design tokens
 - Do not use Tailwind or CSS-in-JS
 - Server Components by default; add "use client" only when needed
