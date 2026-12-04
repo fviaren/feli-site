@@ -67,6 +67,22 @@
   object-fit: cover;
 }
 
+/* On a short, wide screen, like a phone held sideways, a 16:9 picture on
+   top would take almost all the height and leave a sliver for the text.
+   Side by side, the text gets the full height instead */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .box {
+    flex-direction: row;
+    width: min(48rem, calc(100vw - 2 * var(--space-4)));
+  }
+
+  /* As tall as the text beside it, cropped to fit */
+  .image {
+    width: 40%;
+    aspect-ratio: auto;
+  }
+}
+
 .scroll {
   /* min-height: 0 lets it shrink below its content, so it scrolls
      instead of pushing the box past max-height */

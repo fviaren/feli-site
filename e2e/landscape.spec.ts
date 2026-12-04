@@ -14,3 +14,25 @@ test("each carousel fits the screen, controls included", async ({ page }) => {
     expect(box?.height).toBeLessThanOrEqual(360);
   }
 });
+
+test("the Read more text gets most of the dialog", async ({ page }) => {
+  await page.goto("/beyond-code");
+  await page
+    .getByRole("button", { name: "Read more about Well-being" })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Well-being" });
+  await expect(dialog).toBeVisible();
+
+  // The height of the area the text scrolls in, which the picture shares
+  // the dialog with
+  const textHeight = await dialog
+    .getByRole("heading", { name: "Well-being" })
+    .evaluate((heading) => {
+      let element = heading.parentElement;
+      while (element && getComputedStyle(element).overflowY !== "auto") {
+        element = element.parentElement;
+      }
+      return element?.clientHeight ?? 0;
+    });
+  expect(textHeight).toBeGreaterThanOrEqual(360 / 2);
+});
