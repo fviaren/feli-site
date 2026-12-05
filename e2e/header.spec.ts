@@ -49,6 +49,20 @@ test.describe("header", () => {
     await expect(header).toBeInViewport();
   });
 
+  // Chrome focuses a link when it's clicked or tapped, and the header stays
+  // on screen across pages, so the focus would stay in it
+  test("still hides after a nav link was used to change page", async ({
+    page,
+  }) => {
+    await openPage(page, "/about");
+    const header = getHeader(page);
+    await header.getByRole("link", { name: "Beyond code" }).click();
+    await expect(page).toHaveURL(/\/beyond-code$/);
+
+    await scrollBy(page, 800);
+    await expect(header).not.toBeInViewport();
+  });
+
   // A #link scrolls its target to the top edge, where the header sits.
   // (Chrome scrolls a focused item to the middle of the screen, so focus
   // alone wouldn't show the problem there, but Firefox and Safari don't)

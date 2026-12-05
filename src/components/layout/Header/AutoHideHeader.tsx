@@ -15,7 +15,12 @@ export const AutoHideHeader = ({ children }: AutoHideHeaderProps) => {
   // An effect, not an event handler: scrolling is the browser's, so no
   // React event fires for it
   useEffect(() => {
+    // The visible part of the page, which on phones changes as the
+    // browser's address bar slides in and out
+    const getVisibleHeight = () =>
+      window.visualViewport?.height ?? window.innerHeight;
     let previousY = window.scrollY;
+    let visibleHeight = getVisibleHeight();
 
     const handleScroll = () => {
       const header = ref.current;
@@ -23,6 +28,18 @@ export const AutoHideHeader = ({ children }: AutoHideHeaderProps) => {
         return;
       }
       const currentY = window.scrollY;
+      // While Chrome on Android slides its address bar away, it grows the
+      // visible area frame by frame and lowers the scroll position by the
+      // same amount, keeping the bottom edge in place: a scroll up, while
+      // the reader is scrolling down. (And the reverse as the bar comes
+      // back.) That isn't the reader, so start counting again from here.
+      // window.innerHeight only changes once the bar is fully gone, too late
+      const currentHeight = getVisibleHeight();
+      if (currentHeight !== visibleHeight) {
+        visibleHeight = currentHeight;
+        previousY = currentY;
+        return;
+      }
       const visibility = getHeaderVisibility({
         previousY,
         currentY,

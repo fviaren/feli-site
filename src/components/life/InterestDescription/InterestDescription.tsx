@@ -62,12 +62,10 @@ export const InterestDescription = ({ interest }: InterestDescriptionProps) => {
                 sizes="(max-width: 34rem) 100vw, 32rem"
                 className={styles.image}
               />
-              {/* Scrolling and padding on separate elements: some browsers
-                  drop the end padding of a scrolling flex container */}
-              <div className={styles.scroll}>
-                <div className={styles.content}>
-                  <h2 className={styles.title}>{title}</h2>
-                  <p>{description}</p>
+              <div className={styles.body}>
+                <h2 className={styles.title}>{title}</h2>
+                <div className={styles.scroll}>
+                  <p className={styles.description}>{description}</p>
                 </div>
               </div>
             </div>

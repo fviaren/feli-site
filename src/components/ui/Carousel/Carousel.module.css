@@ -11,8 +11,11 @@
   container-type: inline-size;
   /* Narrower than the text column: as wide as the column, a 4:3 image
      takes over most of a laptop screen. On phones 70%, so the neighbours
-     still peek in */
-  --slide-width: min(30rem, 70cqi);
+     still peek in. On short screens, like a phone held sideways, as wide
+     as lets the 4:3 image and the controls below it (6rem) fit the
+     height. svh, the height with the browser's bars showing, so it fits
+     either way and doesn't resize while scrolling */
+  --slide-width: min(30rem, 70cqi, (100svh - 6rem) * 4 / 3);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

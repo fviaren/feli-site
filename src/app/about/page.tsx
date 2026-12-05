@@ -37,8 +37,8 @@ const AboutPage = () => (
     <Section id="skills" title="What I work with">
       <InlineList items={CORE_SKILLS} />
       <p>
-        <Link href="/resume#skills">
-          Full list on my resume <Icon name="arrow-right" />
+        <Link href="/resume">
+          More on my resume <Icon name="arrow-right" />
         </Link>
       </p>
     </Section>
