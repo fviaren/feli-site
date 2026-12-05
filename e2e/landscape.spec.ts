@@ -23,16 +23,10 @@ test("the Read more text gets most of the dialog", async ({ page }) => {
   const dialog = page.getByRole("dialog", { name: "Well-being" });
   await expect(dialog).toBeVisible();
 
-  // The height of the area the text scrolls in, which the picture shares
-  // the dialog with
+  // The height of the area the text scrolls in, which the picture and
+  // the title share the dialog with
   const textHeight = await dialog
-    .getByRole("heading", { name: "Well-being" })
-    .evaluate((heading) => {
-      let element = heading.parentElement;
-      while (element && getComputedStyle(element).overflowY !== "auto") {
-        element = element.parentElement;
-      }
-      return element?.clientHeight ?? 0;
-    });
+    .locator("p")
+    .evaluate((text) => text.parentElement?.clientHeight ?? 0);
   expect(textHeight).toBeGreaterThanOrEqual(360 / 2);
 });

@@ -67,6 +67,40 @@
   object-fit: cover;
 }
 
+/* The title and the scrolling text below it. Only the text scrolls, so
+   the title stays in view, and the space above it doesn't scroll away */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Lets it shrink below its content, so the text scrolls instead of
+     pushing the box past max-height */
+  min-width: 0;
+  min-height: 0;
+  padding-top: var(--space-5);
+}
+
+.title {
+  padding-inline: var(--space-5);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.scroll {
+  min-height: 0;
+  /* Inset, so the scrollbar floats inside the box instead of running
+     along its rounded edge. The bottom gets the full 24px here rather than
+     as padding inside: padding inside only shows once scrolled to the end,
+     while this is where the text is cut off mid-scroll. */
+  margin: 0 var(--space-2) var(--space-5);
+  overflow-y: auto;
+}
+
+/* Plus the scroll area's 8px inset: 24px from the box's sides */
+.description {
+  padding-inline: var(--space-4);
+}
+
 /* On a short, wide screen, like a phone held sideways, a 16:9 picture on
    top would take almost all the height and leave a sliver for the text.
    Side by side, the text gets the full height instead */
@@ -81,26 +115,15 @@
     width: 40%;
     aspect-ratio: auto;
   }
-}
 
-.scroll {
-  /* min-height: 0 lets it shrink below its content, so it scrolls
-     instead of pushing the box past max-height */
-  min-height: 0;
-  /* Inset, so the scrollbar floats inside the box instead of running
-     along its rounded edge. The bottom gets the full 24px here rather than
-     as padding inside: padding inside only shows once scrolled to the end,
-     while this is where the text is cut off mid-scroll. */
-  margin: var(--space-2) var(--space-2) var(--space-5);
-  overflow-y: auto;
-}
+  .body {
+    flex: 1;
+  }
 
-/* Side by side, the title starts the box, beside the Close button, rather
-   than under the picture. A little more room above it evens out the
-   space the last line's descenders leave below */
-@media (orientation: landscape) and (max-height: 30rem) {
-  .scroll {
-    margin-top: var(--space-3);
+  /* The Close button sits in the corner beside the title (8px in, 44px
+     wide), and the scrolling text starts below both of them */
+  .title {
+    padding-right: calc(var(--space-2) + 2.75rem + var(--space-3));
   }
 }
 
@@ -131,17 +154,4 @@
    because the box clips anything drawn outside its edges. */
 .scroll:focus-visible {
   outline-offset: -2px;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  /* Plus the scroll area's 8px inset: 24px from the box's sides and top */
-  padding: var(--space-4) var(--space-4) 0;
-}
-
-.title {
-  font-size: var(--text-xl);
-  font-weight: 600;
 }
