@@ -85,3 +85,24 @@
   /* Digits of equal width, so years line up from one entry to the next */
   font-variant-numeric: tabular-nums;
 }
+
+/* Windows high contrast mode paints every background in the page colour,
+   which would erase the line and dots. Drawn again in the system colours
+   the reader has chosen: text colour for the line, the highlight colour
+   for where I live now, and the page colour for the ring that cuts the
+   line around each dot */
+@media (forced-colors: active) {
+  .place::before,
+  .place::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .place::before {
+    box-shadow: 0 0 0 3px Canvas;
+  }
+
+  .place:last-child::before {
+    background: Highlight;
+  }
+}
