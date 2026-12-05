@@ -31,9 +31,6 @@
   font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
 }
 
 .download:hover {
@@ -47,9 +44,11 @@
   flex-shrink: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .download {
-    transition: none;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
   }
 }
 
