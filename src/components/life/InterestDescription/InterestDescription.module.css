@@ -52,6 +52,11 @@
   max-height: 90dvh;
   overflow: hidden;
   border-radius: var(--radius-lg);
+  /* Invisible, until Windows high contrast mode paints the box and the
+     backdrop behind it in the same colour: it then draws outlines in the
+     text colour, giving the box an edge. An outline rather than a border,
+     so it takes no room */
+  outline: 1px solid transparent;
   background: var(--color-bg);
   color: var(--color-text);
 }
