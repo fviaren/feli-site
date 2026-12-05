@@ -1,13 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-const PAGES = [
-  "/",
-  "/about",
-  "/projects",
-  "/projects/this-website",
-  "/beyond-code",
-  "/resume",
-];
+import { PAGES } from "./pages";
 
 // A link to a missing #id still works, it just doesn't go anywhere, so
 // nothing else would notice when a section is renamed

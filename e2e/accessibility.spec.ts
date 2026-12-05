@@ -1,39 +1,49 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+import { NOT_FOUND_PAGE, PAGES } from "./pages";
 
-const PAGES = [
-  "/",
-  "/about",
-  "/projects",
-  "/projects/this-website",
-  "/beyond-code",
-  "/resume",
-  "/not-a-page",
-];
+const ALL_PAGES = [...PAGES, NOT_FOUND_PAGE];
+
+const expectNoViolations = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  // Rule ids and elements read better in a failure than the full report
+  expect(
+    violations.map(({ id, nodes }) => ({
+      id,
+      targets: nodes.map(({ target }) => target.join(" ")),
+    })),
+  ).toEqual([]);
+};
 
 // Dark mode has its own colors, so contrast has to pass in both
 for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`${colorScheme} mode`, () => {
     test.use({ colorScheme });
 
-    for (const path of PAGES) {
+    for (const path of ALL_PAGES) {
       test(`${path} has no detectable accessibility issues`, async ({
         page,
       }) => {
         await page.goto(path);
-
-        const { violations } = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-          .analyze();
-
-        // Rule ids and elements read better in a failure than the full report
-        expect(
-          violations.map(({ id, nodes }) => ({
-            id,
-            targets: nodes.map(({ target }) => target.join(" ")),
-          })),
-        ).toEqual([]);
+        await expectNoViolations(page);
       });
     }
   });
 }
+
+// The phone layout has its own navigation and spacing, so it can break
+// things the desktop one doesn't, like tap target sizes. Light mode only:
+// the colors don't change with the width, and dark mode is checked above
+test.describe("phone width", () => {
+  test.use({ viewport: { width: 375, height: 700 } });
+
+  for (const path of ALL_PAGES) {
+    test(`${path} has no detectable accessibility issues`, async ({ page }) => {
+      await page.goto(path);
+      await expectNoViolations(page);
+    });
+  }
+});
