@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container/Container";
 import { Header } from "@/components/layout/Header/Header";
 import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
 import { Footer } from "@/components/layout/Footer/Footer";
+import { NavigationFocus } from "@/components/layout/NavigationFocus/NavigationFocus";
 import "./globals.css";
 import styles from "./layout.module.css";
 
@@ -39,6 +40,7 @@ const RootLayout = ({ children }: LayoutProps<"/">) => (
         <Container>{children}</Container>
       </main>
       <Footer />
+      <NavigationFocus containerId={MAIN_ID} />
     </body>
   </html>
 );
