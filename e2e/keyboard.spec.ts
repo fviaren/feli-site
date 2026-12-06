@@ -30,6 +30,26 @@ test.describe("skip link", () => {
   });
 });
 
+// A link to another page swaps the content without a full page load
+test.describe("changing page", () => {
+  test("starts the new page at its heading, not in the header", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Beyond code" })
+      .press("Enter");
+    await expect(page).toHaveURL(/\/beyond-code$/);
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Life beyond code" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("main").locator(":focus")).toHaveCount(1);
+  });
+});
+
 test.describe("carousel", () => {
   // Instant scrolling, so the current slide doesn't depend on animation timing
   test.use({ reducedMotion: "reduce" });

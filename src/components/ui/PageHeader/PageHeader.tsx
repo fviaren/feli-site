@@ -7,7 +7,11 @@ type PageHeaderProps = {
 
 export const PageHeader = ({ title, lead }: PageHeaderProps) => (
   <header className={styles.header}>
-    <h1 className={styles.title}>{title}</h1>
+    {/* Focusable from script only, not with Tab: focus moves here when a
+        link leads to another page (NavigationFocus) */}
+    <h1 tabIndex={-1} className={styles.title}>
+      {title}
+    </h1>
     {lead && <p className={styles.lead}>{lead}</p>}
   </header>
 );

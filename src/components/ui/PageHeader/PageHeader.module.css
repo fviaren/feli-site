@@ -10,6 +10,13 @@
   letter-spacing: -0.02em;
 }
 
+/* Focus only lands here to start a new page, and the heading can't be
+   used like a link or button, so a ring around it would look like
+   something to act on. The next Tab goes on to the page's first link */
+.title:focus {
+  outline: none;
+}
+
 @media print {
   .header {
     display: block;
