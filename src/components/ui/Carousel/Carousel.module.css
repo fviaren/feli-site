@@ -207,3 +207,15 @@
 .dot[aria-current]::before {
   background: currentColor;
 }
+
+/* Windows high contrast mode paints every background in the page colour,
+   which would leave the current dot an empty ring like the others. Kept
+   filled, in the system's button text colour like its ring, so it follows
+   whichever colours the reader has chosen */
+@media (forced-colors: active) {
+  .dot[aria-current]::before {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background: ButtonText;
+  }
+}
