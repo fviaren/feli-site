@@ -20,10 +20,9 @@ const applyTextSpacing = (page: Page) =>
 
 // The two ways extra spacing breaks text, each listed so a failure names
 // the culprit.
-// Cut off: a box that hides what doesn't fit, with more than fits. Two are
-// meant to be there: text hidden for screen readers only, and the
-// two-line interest text, as long as its "Read more" button, which opens
-// the full text, has appeared
+// Cut off: a box that hides what doesn't fit, with more than fits. One is
+// meant to be there: the two-line interest text, as long as its "Read
+// more" button, which opens the full text, has appeared
 const findCutOffText = (scope: Locator) =>
   scope.evaluate((root) =>
     [root, ...root.querySelectorAll("*")]
@@ -36,13 +35,10 @@ const findCutOffText = (scope: Locator) =>
         const overflows =
           element.scrollHeight > element.clientHeight + 1 ||
           element.scrollWidth > element.clientWidth + 1;
-        const isScreenReaderOnly = style.clipPath === "inset(50%)";
         const isClampedWithReadMore =
           style.webkitLineClamp !== "none" &&
           element.nextElementSibling?.tagName === "BUTTON";
-        return (
-          hides && overflows && !isScreenReaderOnly && !isClampedWithReadMore
-        );
+        return hides && overflows && !isClampedWithReadMore;
       })
       .map((element) => {
         const text = element.textContent?.trim().slice(0, 40);
@@ -55,15 +51,13 @@ const findCutOffText = (scope: Locator) =>
 // themselves, since boxes can overlap harmlessly, like a margin spilling out
 const findOverlappingText = (scope: Locator) =>
   scope.evaluate((root) => {
-    // Hidden on purpose: screen reader text, and the lines past the clamp
+    // Hidden on purpose: the lines past the clamp
     const isHiddenOnPurpose = (element: Element | null): boolean => {
       if (!element || element === root) {
         return false;
       }
-      const style = getComputedStyle(element);
       return (
-        style.clipPath === "inset(50%)" ||
-        style.webkitLineClamp !== "none" ||
+        getComputedStyle(element).webkitLineClamp !== "none" ||
         isHiddenOnPurpose(element.parentElement)
       );
     };

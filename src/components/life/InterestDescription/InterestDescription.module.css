@@ -32,16 +32,6 @@
   text-decoration-thickness: 2px;
 }
 
-/* Read by screen readers, invisible on screen */
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* The dialog box: theme colours, unlike the lightbox's dark backdrop. It
    clips to its rounded corners and doesn't scroll itself; only the text
    below the image does, so the scrollbar can't square off the corners. */
