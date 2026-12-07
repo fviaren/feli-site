@@ -48,12 +48,19 @@ export const Dialog = ({
         }
       }}
     >
-      {/* method="dialog" closes the dialog natively, without a handler */}
-      <form method="dialog" className={styles.bar}>
-        <button className={styles.close} aria-label="Close">
+      {/* A plain button rather than a <form method="dialog">, which closes
+          the dialog without a handler but that Chrome exposes as a form:
+          NVDA announced "form landmark" each time the dialog opened */}
+      <div className={styles.bar}>
+        <button
+          type="button"
+          className={styles.close}
+          aria-label="Close"
+          onClick={(event) => event.currentTarget.closest("dialog")?.close()}
+        >
           <Icon name="close" className={styles.closeIcon} />
         </button>
-      </form>
+      </div>
       {children}
     </dialog>
   );
