@@ -78,13 +78,13 @@ test.describe("header", () => {
 
     // Going up the page brings the header back
     await page.evaluate(() => {
-      location.hash = "art-title";
+      location.hash = "art";
     });
     await expect(header).toBeInViewport();
 
     const headerBox = await header.boundingBox();
-    const headingBox = await page.locator("#art-title").boundingBox();
-    expect(headingBox?.y).toBeGreaterThanOrEqual(
+    const targetBox = await page.locator("#art").boundingBox();
+    expect(targetBox?.y).toBeGreaterThanOrEqual(
       (headerBox?.y ?? 0) + (headerBox?.height ?? 0),
     );
   });
