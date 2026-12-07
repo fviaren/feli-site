@@ -47,3 +47,18 @@ test.describe("phone width", () => {
     });
   }
 });
+
+// Landmarks mark a page's main areas, for jumping between them. A section
+// named after its heading became one too, so NVDA read every section name
+// twice, as a region and as its heading. On Beyond code, only the two
+// carousels are regions
+test("sections aren't announced as regions", async ({ page }) => {
+  await page.goto("/beyond-code");
+
+  await expect(page.getByRole("region")).toHaveCount(2);
+  await expect(
+    page
+      .getByRole("region")
+      .and(page.locator('[aria-roledescription="carousel"]')),
+  ).toHaveCount(2);
+});

@@ -42,16 +42,19 @@ export const InterestDescription = ({ interest }: InterestDescriptionProps) => {
           text fits; the dialog likewise only exists when it can be opened */}
       {isClamped && (
         <>
+          {/* The full name in aria-label, so eight "Read more" buttons are
+              told apart in a list of controls. Not text hidden inside the
+              button: NVDA read the visible and hidden parts as one word,
+              "moreabout". It starts with the visible text, so voice control
+              users can still say "click Read more" */}
           <button
             type="button"
             aria-haspopup="dialog"
+            aria-label={`Read more about ${title}`}
             className={styles.more}
             onClick={() => dialogRef.current?.showModal()}
           >
             Read more
-            {/* So eight "Read more" buttons are told apart in a list of
-                controls */}
-            <span className={styles.visuallyHidden}> about {title}</span>
           </button>
 
           <Dialog ref={dialogRef} label={title}>

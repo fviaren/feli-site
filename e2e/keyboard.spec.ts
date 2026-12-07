@@ -1,11 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
-// The section around each carousel is a region with the same name, so
-// narrow it down to the carousel itself
 const getCarousel = (page: Page, name: string) =>
-  page
-    .getByRole("region", { name })
-    .and(page.locator('[aria-roledescription="carousel"]'));
+  page.getByRole("region", { name });
 
 test.describe("skip link", () => {
   test("is the first tab stop and skips past the navigation", async ({

@@ -62,9 +62,10 @@ test("the Read more dialog has a visible edge", async ({ page }) => {
   const dialog = page.getByRole("dialog", { name: "Well-being" });
   await expect(dialog).toBeVisible();
 
-  // The box inside, around the picture and text
+  // The box inside, around the picture and text. Found by the picture,
+  // not by position: the Close button's wrapper comes before it
   const box = await dialog
-    .locator("div")
+    .locator("div", { has: page.getByRole("img") })
     .first()
     .evaluate((node) => {
       const style = getComputedStyle(node);
