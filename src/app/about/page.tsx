@@ -9,6 +9,7 @@ import {
   CORE_SKILLS,
   INTERESTS_SUMMARY,
   INTRO,
+  LOOKING_FOR,
   WORK_PRINCIPLES,
 } from "@/content/profile";
 import { Icon } from "@/components/ui/Icon/Icon";
@@ -32,6 +33,10 @@ const AboutPage = () => (
 
     <Section id="how-i-work" title="How I work">
       <PointList points={WORK_PRINCIPLES} />
+    </Section>
+
+    <Section id="looking-for" title="What I'm looking for">
+      <p>{LOOKING_FOR}</p>
     </Section>
 
     <Section id="skills" title="What I work with">
