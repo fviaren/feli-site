@@ -1,8 +1,11 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  /* No gap between rows: the links' own padding spaces them when they wrap */
-  gap: 0 var(--space-5);
+  /* No gap between rows: the links' own padding spaces them when they wrap.
+     Between links, the gap narrows from 24px on wider screens to 12px on
+     the narrowest, so the menu stays on one row on 360px phones, a common
+     width, instead of "Resume" wrapping onto a row of its own */
+  gap: 0 clamp(var(--space-3), 17vw - 2.75rem, var(--space-5));
   padding: 0;
   list-style: none;
 }

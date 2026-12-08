@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { PAGES } from "./pages";
 
 // A phone, where the header takes the most room. No slide, so each check
 // doesn't depend on how far an animation got
@@ -20,6 +21,25 @@ const openPage = async (page: Page, path: string) => {
 // wheel scroll could still be moving the page when the next step starts
 const scrollBy = (page: Page, y: number) =>
   page.evaluate((distance) => window.scrollBy(0, distance), y);
+
+// 360px is one of the most common phone widths. Checked 20px narrower, so
+// a phone whose font renders a little wider still fits. The current page's
+// link is bold and so wider, which is why each page is checked
+test.describe("menu on a 360px phone", () => {
+  test.use({ viewport: { width: 340, height: 700 } });
+
+  for (const path of PAGES) {
+    test(`${path} keeps the menu on one row`, async ({ page }) => {
+      await page.goto(path);
+      const links = getHeader(page).getByRole("navigation").getByRole("link");
+
+      const tops = await links.evaluateAll((elements) =>
+        elements.map((link) => Math.round(link.getBoundingClientRect().top)),
+      );
+      expect(new Set(tops).size).toBe(1);
+    });
+  }
+});
 
 test.describe("header", () => {
   test("hides on a scroll down and comes back on a scroll up", async ({
