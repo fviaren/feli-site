@@ -41,8 +41,14 @@
 
   /* Type scale — larger steps are fluid between small and large screens */
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
+  /* Body text grows from 16px on a 420px screen to 18px at 640px, about
+     where the content column reaches its full width. At 18px the column
+     holds about 75 characters a line, within the 45-75 that reads
+     comfortably; at 16px it held about 86. Phones keep 16px, where a line
+     is already under 50 characters */
+  --text-base: clamp(1rem, 0.76rem + 0.9vw, 1.125rem);
+  /* Grows alongside, so it stays a step above the body text */
+  --text-lg: clamp(1.125rem, 0.885rem + 0.9vw, 1.25rem);
   --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   --text-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);
