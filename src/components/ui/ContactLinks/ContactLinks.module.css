@@ -5,3 +5,11 @@
   padding: 0;
   list-style: none;
 }
+
+/* Padding above and below makes each link at least 24px tall to tap. As
+   an inline block, the padding takes up room, so wrapped rows can't
+   overlap each other's tap areas */
+.list a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}
