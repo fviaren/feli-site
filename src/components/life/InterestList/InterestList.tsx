@@ -7,7 +7,9 @@ type InterestListProps = {
 };
 
 export const InterestList = ({ interests }: InterestListProps) => (
-  <ul className={styles.grid}>
+  // role="list": Safari stops announcing a list once its bullets are
+  // hidden. VoiceOver read these items one by one, without the list
+  <ul role="list" className={styles.grid}>
     {interests.map((interest) => (
       <li key={interest.title}>
         <InterestCard interest={interest} />

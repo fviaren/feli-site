@@ -21,7 +21,9 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       <p>{summary}</p>
       <InlineList items={tech} />
       {hasLinks && (
-        <ul className={styles.links}>
+        // role="list": Safari stops announcing a list once its bullets are
+        // hidden. VoiceOver read these items one by one, without the list
+        <ul role="list" className={styles.links}>
           {/* aria-label keeps the visible text but adds the project name,
               so screen readers can tell repeated "Live site" links apart */}
           {links.live && (
