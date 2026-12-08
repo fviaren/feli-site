@@ -13,6 +13,8 @@
 
 .back {
   align-self: flex-start;
+  /* Above and below, so it's at least 24px tall to tap */
+  padding-block: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   text-decoration-line: none;

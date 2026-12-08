@@ -86,3 +86,44 @@ for (const path of ALL_PAGES) {
     expect(unmarked).toEqual([]);
   });
 }
+
+// WCAG 2.2 lets a target be smaller than 24px when it has room around it,
+// which is why axe passes them, but under 24px is small for a thumb. Links
+// inside a sentence are left out: they're as tall as the text around them
+test.describe("tap targets on a phone", () => {
+  test.use({ viewport: { width: 375, height: 700 } });
+
+  for (const path of ALL_PAGES) {
+    test(`${path} has links and buttons at least 24px each way`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      // The Read more buttons appear once the cards have measured their
+      // text, so they're waited for, or they'd be missed
+      if (path === "/beyond-code") {
+        await expect(
+          page.getByRole("button", { name: /^Read more about/ }).first(),
+        ).toBeVisible();
+      }
+
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll("a, button")]
+          .filter((target) => {
+            const box = target.getBoundingClientRect();
+            const isShown = box.width > 0 && !target.closest("dialog");
+            const isInSentence =
+              getComputedStyle(target).display === "inline" &&
+              target.parentElement?.closest("p") !== null;
+            return (
+              isShown && !isInSentence && (box.width < 24 || box.height < 24)
+            );
+          })
+          .map((target) => {
+            const box = target.getBoundingClientRect();
+            return `${target.textContent?.trim()} (${Math.round(box.width)}x${Math.round(box.height)})`;
+          }),
+      );
+      expect(small).toEqual([]);
+    });
+  }
+});

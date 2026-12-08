@@ -14,7 +14,8 @@
 .more {
   align-self: flex-start;
   margin-top: auto;
-  padding: 0;
+  /* Above and below, so it's at least 24px tall to tap */
+  padding: var(--space-1) 0;
   border: 0;
   background: none;
   color: var(--color-link);
