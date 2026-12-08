@@ -41,17 +41,17 @@ followed by testing by hand.
 Each finding was fixed in its own pull request, with a test where the
 problem can be tested.
 
-| Found with            | Problem                                                                                          | Fix                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| Playwright in Safari  | A hairline of the hidden header showed at the top of the page                                    | Moved it 1px further out of view (#11)                                                          |
-| Phone                 | The header's focus ring stayed on after a tap, and the carousels didn't fit in landscape         | Focus ring only for keyboard focus, carousels capped to the screen height (#13)                 |
-| Reduced motion review | The Resume's download button still animated its colours                                          | The transition only runs when reduced motion is off (#14)                                       |
-| High contrast         | The current carousel dot, the timeline and the dialog's edge disappeared                         | System colours for the dots and timeline, and an outline that only shows in high contrast (#14) |
-| Keyboard              | After changing page from the menu, focus stayed in the menu, and Tab went through the menu again | Focus moves to the new page's heading (#15)                                                     |
-| NVDA                  | Every section name was read twice, as a region and as a heading                                  | Sections no longer have a name of their own, the heading gives it (#16)                         |
-| NVDA                  | "Read more about" was read as "Read moreabout"                                                   | The full name moved to `aria-label`, keeping "Read more" as the visible text (#16)              |
-| NVDA                  | The dialog's Close button was announced as a form                                                | A plain button closes the dialog (#16)                                                          |
-| VoiceOver             | Lists without bullets were read item by item, without saying they were a list                    | `role="list"` on those lists (#17)                                                              |
+| Found with            | Problem                                                                                          | Fix                                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Playwright in Safari  | A hairline of the hidden header showed at the top of the page                                    | Moved it 1px further out of view ([#11](https://github.com/fviaren/feli-site/pull/11))                                                          |
+| Phone                 | The header's focus ring stayed on after a tap, and the carousels didn't fit in landscape         | Focus ring only for keyboard focus, carousels capped to the screen height ([#13](https://github.com/fviaren/feli-site/pull/13))                 |
+| Reduced motion review | The Resume's download button still animated its colours                                          | The transition only runs when reduced motion is off ([#14](https://github.com/fviaren/feli-site/pull/14))                                       |
+| High contrast         | The current carousel dot, the timeline and the dialog's edge disappeared                         | System colours for the dots and timeline, and an outline that only shows in high contrast ([#14](https://github.com/fviaren/feli-site/pull/14)) |
+| Keyboard              | After changing page from the menu, focus stayed in the menu, and Tab went through the menu again | Focus moves to the new page's heading ([#15](https://github.com/fviaren/feli-site/pull/15))                                                     |
+| NVDA                  | Every section name was read twice, as a region and as a heading                                  | Sections no longer have a name of their own, the heading gives it ([#16](https://github.com/fviaren/feli-site/pull/16))                         |
+| NVDA                  | "Read more about" was read as "Read moreabout"                                                   | The full name moved to `aria-label`, keeping "Read more" as the visible text ([#16](https://github.com/fviaren/feli-site/pull/16))              |
+| NVDA                  | The dialog's Close button was announced as a form                                                | A plain button closes the dialog ([#16](https://github.com/fviaren/feli-site/pull/16))                                                          |
+| VoiceOver             | Lists without bullets were read item by item, without saying they were a list                    | `role="list"` on those lists ([#17](https://github.com/fviaren/feli-site/pull/17))                                                              |
 
 ## Decisions worth knowing
 
