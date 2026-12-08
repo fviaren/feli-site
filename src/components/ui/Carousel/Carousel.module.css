@@ -6,6 +6,9 @@
 
   width: var(--carousel-width);
   margin-inline: calc((100% - var(--carousel-width)) / 2);
+  /* On top of the gap between a section's parts: wide, tall pictures need
+     more room than a paragraph to not crowd the text that introduces them */
+  margin-top: var(--space-3);
   /* Lets slides size against the whole carousel (cqi units) rather than
      the track, whose padding would shrink a plain percentage */
   container-type: inline-size;
