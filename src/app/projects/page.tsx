@@ -12,7 +12,9 @@ export const metadata: Metadata = {
 const ProjectsPage = () => (
   <div className={styles.projects}>
     <PageHeader title="Projects" lead={PROJECTS_INTRO} />
-    <ul className={styles.list}>
+    {/* role="list": Safari stops announcing a list once its bullets are
+        hidden. VoiceOver read these items one by one, without the list */}
+    <ul role="list" className={styles.list}>
       {PROJECTS.map((project) => (
         <li key={project.slug}>
           <ProjectCard project={project} />

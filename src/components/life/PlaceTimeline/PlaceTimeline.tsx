@@ -6,7 +6,9 @@ type PlaceTimelineProps = {
 };
 
 export const PlaceTimeline = ({ places }: PlaceTimelineProps) => (
-  <ol className={styles.timeline}>
+  // role="list": Safari stops announcing a list once its bullets are
+  // hidden. VoiceOver read these items one by one, without the list
+  <ol role="list" className={styles.timeline}>
     {places.map(({ name, period, story }) => (
       // A place can appear twice (moving back), so the name alone isn't unique
       <li key={`${name}-${period}`} className={styles.place}>

@@ -62,3 +62,27 @@ test("sections aren't announced as regions", async ({ page }) => {
       .and(page.locator('[aria-roledescription="carousel"]')),
   ).toHaveCount(2);
 });
+
+// Safari stops announcing a list as a list once its bullets are hidden,
+// unless it's in a nav or says role="list". Playwright works out roles on
+// its own rather than asking Safari, so this checks the rule, not what
+// VoiceOver says
+for (const path of ALL_PAGES) {
+  test(`${path} marks its bulletless lists as lists`, async ({ page }) => {
+    await page.goto(path);
+
+    const unmarked = await page.evaluate(() =>
+      [...document.querySelectorAll("ul, ol")]
+        .filter(
+          (list) =>
+            getComputedStyle(list).listStyleType === "none" &&
+            !list.closest("nav") &&
+            list.getAttribute("role") !== "list",
+        )
+        .map(
+          (list) => `<${list.tagName.toLowerCase()} class="${list.className}">`,
+        ),
+    );
+    expect(unmarked).toEqual([]);
+  });
+}

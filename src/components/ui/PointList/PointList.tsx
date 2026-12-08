@@ -6,7 +6,9 @@ type PointListProps = {
 };
 
 export const PointList = ({ points }: PointListProps) => (
-  <ul className={styles.list}>
+  // role="list": Safari stops announcing a list once its bullets are
+  // hidden. VoiceOver read these items one by one, without the list
+  <ul role="list" className={styles.list}>
     {points.map(({ lead, detail }) => (
       <li key={lead}>
         {/* The space keeps lead and detail apart when the text is copied
