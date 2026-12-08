@@ -46,11 +46,11 @@ export const INTRO =
 
 /** The kind of role I'm after, for the About page */
 export const LOOKING_FOR =
-  "I'm looking for a remote, full-time product engineering role, full stack or with a frontend focus, on a team that ships web products people use. My strength is the frontend (TypeScript, React, accessibility), and I do my best work following a feature across the stack, from the backend to the interface, working closely with product and design. I'm based in Argentina (UTC-3) and happy to work with teams in Europe or the Americas, as a contractor or through an employer of record.";
+  "My next step is a remote, full-time product engineering role, full stack or with a frontend focus, on a team that ships web products people use. My strength is the frontend (TypeScript, React, accessibility), and I do my best work following a feature across the stack, from the backend to the interface, working closely with product and design. I'm based in Argentina (UTC-3) and open to working with teams in Europe or the Americas, as a contractor or through an employer of record.";
 
 /** The same in one line, for the home page */
 export const LOOKING_FOR_SUMMARY =
-  "Looking for a remote, full-time product engineering role with a frontend focus, on a team in Europe or the Americas.";
+  "I'm looking for a remote, full-time product engineering role with a frontend focus, on a team in Europe or the Americas.";
 
 /** How I moved into engineering, one string per paragraph */
 export const CAREER_STORY: readonly [string, ...string[]] = [
