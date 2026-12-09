@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Felicitas's website
 
-## Getting Started
+My personal website, with my projects, my resume and some of my life beyond
+code. It supports my applications for frontend and full stack roles, so the
+code and its history are part of what it shows.
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js with the App Router, React and TypeScript in strict
+  mode
+- **Styling:** CSS Modules, with design tokens as CSS custom properties
+- **Testing:** Vitest for unit tests, Playwright for end-to-end tests in
+  Chromium, Firefox and WebKit, and axe for accessibility checks
+- **Tooling:** ESLint, Prettier and GitHub Actions, which run every check on
+  each pull request
+- **Hosting:** Vercel, with a preview for every pull request
+
+## Running it
+
+It needs Node.js 24, the version CI uses.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci          # install exactly what package-lock.json lists
+npm run dev     # development server at http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks, the same ones CI runs:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run format:check  # Prettier
+npm run lint          # ESLint
+npm run typecheck     # TypeScript
+npm test              # unit tests
+npm run test:e2e      # end-to-end tests, on a fresh production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The end-to-end tests build the site and serve it on port 3100, so they can
+run while the development server is open. The first time, install the
+browsers with `npx playwright install`.
 
-## Learn More
+## How it's organised
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/` holds the pages, one folder per route.
+- `src/components/` holds the components, each with its own CSS Module.
+- `src/content/` holds all the site's text and data, typed, so pages only
+  arrange it.
+- `e2e/` holds the end-to-end tests.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Decisions and documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Architecture decision records](docs/adr/) explain the main choices, what
+  else was considered and what each one costs.
+- [Accessibility](docs/accessibility.md) covers how the site is tested, what
+  testing found and what's still open.
 
-## Deploy on Vercel
+## How it was built
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+I built this site with Claude Code, an AI coding assistant. I made the
+decisions, directed the design and reviewed every change. The assistant
+wrote the code. The conventions it follows are in [AGENTS.md](AGENTS.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rights
+
+© 2026 Felicitas. All rights reserved.
+
+The code is public so it can be read and reviewed. It isn't licensed for
+reuse. The photos, illustrations, paintings and text are my own work.
