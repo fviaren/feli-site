@@ -77,3 +77,20 @@ test("the Read more dialog has a visible edge", async ({ page }) => {
   expect(box.edge).not.toBeNull();
   expect(box.edge).not.toBe(box.fill);
 });
+
+test("the interest drawings keep their black lines on white", async ({
+  page,
+}) => {
+  // With dark mode on, high contrast turns the frame black, so this shows
+  // the frame is kept white
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/beyond-code");
+  const drawing = page.getByRole("img", { name: /^Ink drawing of a lotus/ });
+
+  // Black on white, like the drawing on paper, whatever the theme
+  const frame = await drawing.evaluate((image) => ({
+    surface: getComputedStyle(image.parentElement!).backgroundColor,
+    filter: getComputedStyle(image).filter,
+  }));
+  expect(frame).toEqual({ surface: "rgb(255, 255, 255)", filter: "none" });
+});

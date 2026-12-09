@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog/Dialog";
+import { Illustration } from "@/components/ui/Illustration/Illustration";
 import type { Interest } from "@/content/life";
 import styles from "./InterestDescription.module.css";
 
@@ -59,9 +59,8 @@ export const InterestDescription = ({ interest }: InterestDescriptionProps) => {
 
           <Dialog ref={dialogRef} label={title}>
             <div className={styles.box}>
-              <Image
-                src={picture.image}
-                alt={picture.alt}
+              <Illustration
+                picture={picture}
                 sizes="(max-width: 34rem) 100vw, 32rem"
                 className={styles.image}
               />

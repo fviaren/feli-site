@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { InterestDescription } from "@/components/life/InterestDescription/InterestDescription";
+import { Illustration } from "@/components/ui/Illustration/Illustration";
 import type { Interest } from "@/content/life";
 import styles from "./InterestCard.module.css";
 
@@ -12,9 +12,8 @@ export const InterestCard = ({ interest }: InterestCardProps) => {
 
   return (
     <article className={styles.card}>
-      <Image
-        src={picture.image}
-        alt={picture.alt}
+      <Illustration
+        picture={picture}
         sizes="(max-width: 30rem) 100vw, 15rem"
         className={styles.image}
       />

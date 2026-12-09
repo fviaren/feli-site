@@ -17,10 +17,14 @@ import paws from "./images/fluffy/paws.jpg";
 import peek from "./images/fluffy/peek.jpg";
 import towel from "./images/fluffy/towel.jpg";
 import wall from "./images/fluffy/wall.jpg";
-import placeholder1 from "./images/placeholders/placeholder-1.png";
-import placeholder2 from "./images/placeholders/placeholder-2.png";
-import placeholder3 from "./images/placeholders/placeholder-3.png";
-import placeholder4 from "./images/placeholders/placeholder-4.png";
+import crafts from "./images/interests/crafts.png";
+import dancing from "./images/interests/dancing.png";
+import familyAndFriends from "./images/interests/family-and-friends.png";
+import gardening from "./images/interests/gardening.png";
+import sailing from "./images/interests/sailing.png";
+import singing from "./images/interests/singing.png";
+import skiing from "./images/interests/skiing.png";
+import wellBeing from "./images/interests/well-being.png";
 
 export type Place = {
   name: string;
@@ -52,13 +56,6 @@ export const LIFE_SECTION_INTROS: Record<
   cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes for company and sometimes waiting for food. He's the king of the family.",
   interests: "A few more things that keep me curious, moving and connected.",
 };
-
-// Until the real photos exist
-const PLACEHOLDERS = [placeholder1, placeholder2, placeholder3, placeholder4];
-const placeholder = (number: 1 | 2 | 3 | 4, alt: string): Picture => ({
-  image: PLACEHOLDERS[number - 1],
-  alt,
-});
 
 /** In the order they were lived in */
 export const PLACES: readonly Place[] = [
@@ -116,49 +113,73 @@ export const INTERESTS: readonly Interest[] = [
     title: "Family and friends",
     description:
       "Grilling, cooking a meal, playing board games, going for a coffee, a video call or just hanging out. Spending time with loved ones and staying open to meeting new people keeps me connected.",
-    picture: placeholder(1, "A long table on deck, set for the whole crew"),
+    picture: {
+      image: familyAndFriends,
+      alt: "Ink drawing of five people lying in a circle, heads together and arms stretched out",
+    },
   },
   {
     title: "Well-being",
     description:
       "I'm always learning and practicing for my well-being. I do yoga, learn how to eat healthier, and try to be more conscious of the products I use in my kitchen and on my body. I've been replacing plastics with glass, wood and metal, and polyester clothes with natural fibers. Sometimes I meditate, journal, do breathing exercises, or find music that fits what I need at the moment. Lately I've started baking sourdough bread and making my own toothpaste, and fermenting vegetables is coming next, with garlic, red cabbage and cucumbers as my first experiments. I improve my lifestyle in small steps, everything in balance.",
-    picture: placeholder(2, "Flat water at dawn, with no sail in sight"),
+    picture: {
+      image: wellBeing,
+      alt: "Ink drawing of a lotus flower in bloom",
+    },
   },
   {
     title: "Crafts",
     description:
       "I love making things with my hands, and I often get inspired by something I see at a market, on Pinterest or on YouTube. Home decor, jewelry, knitting, sewing, scrapbooking, and more. I enjoy the planning, the process and the result, and I keep trying different things to stay interested.",
-    picture: placeholder(3, "A sail being patched with needle and thread"),
+    picture: {
+      image: crafts,
+      alt: "Ink drawing of two open hands, palms up",
+    },
   },
   {
     title: "Gardening",
     description:
       "I'm no expert, just learning and trying to grow as much as I can, for the planet and for my home. I've germinated avocados, planted herbs, struggled with a few indoor plants, and now have lots of succulents. I'm also growing some citrus and making the most of my garden.",
-    picture: placeholder(4, "Lime saplings in crates on the quarterdeck"),
+    picture: {
+      image: gardening,
+      alt: "Ink drawing of a young plant with a curving stem and broad leaves",
+    },
   },
   {
     title: "Singing",
     description:
       "I started singing lessons in 2024, after years of singing in the shower. It's a new way to work with my body, feeling the vibration, and another way to express myself. I always leave my lessons feeling energized.",
-    picture: placeholder(1, "A sheet of shanty lyrics pinned to the mast"),
+    picture: {
+      image: singing,
+      alt: "Ink drawing of a face lifted slightly upwards, mouth open in song",
+    },
   },
   {
     title: "Dancing",
     description:
       "I've taken dance lessons on and off since I was a kid, in different styles. I love moving my body, as a way to express myself, release stress and exercise. These days I mostly dance during house chores or just for fun.",
-    picture: placeholder(2, "Footprints in spilled flour on the galley floor"),
+    picture: {
+      image: dancing,
+      alt: "Ink drawing of a figure seen from behind, arms raised above the head",
+    },
   },
   {
     title: "Skiing",
     description:
       "I've been skiing since I was a child, and whenever I get the chance I go for a week or so. I tried snowboarding, but skiing feels more like me, facing forward. I'm a lot more careful than I was 15 years ago. My knees aren't what they used to be.",
-    picture: placeholder(3, "Snow on the rigging after a cold night"),
+    picture: {
+      image: skiing,
+      alt: "Ink drawing of crossed skis and two poles standing in the snow",
+    },
   },
   {
     title: "Sailing",
     description:
       "I took a sailing course and got my skipper license just before moving to Paris. I didn't get to sail much in Europe, but I enjoyed it a lot, and I look forward to getting back to it when the time is right.",
-    picture: placeholder(4, "A ship's wheel, polished and waiting"),
+    picture: {
+      image: sailing,
+      alt: "Ink drawing of a small sailboat on gentle waves",
+    },
   },
 ];
 
