@@ -52,15 +52,10 @@
   color: var(--color-text);
 }
 
-/* 16:9 rather than 4:3, leaving more room for the text; the illustrations
-   can be made to this ratio */
+/* 16:9 rather than 4:3, leaving more room for the text. Doesn't shrink
+   when the text below is long */
 .image {
-  display: block;
   flex: none;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
 }
 
 /* The title and the scrolling text below it. Only the text scrolls, so
@@ -106,8 +101,9 @@
     width: min(48rem, calc(100vw - 2 * var(--space-4)));
   }
 
-  /* As tall as the text beside it, cropped to fit */
-  .image {
+  /* As tall as the text beside it, with the drawing whole inside. Two
+     classes, to win over the frame's own 16:9 */
+  .box > .image {
     width: 40%;
     aspect-ratio: auto;
   }
