@@ -48,6 +48,8 @@ browsers with `npx playwright install`.
 - `src/components/` holds the components, each with its own CSS Module.
 - `src/content/` holds all the site's text and data, typed, so pages only
   arrange it.
+- `src/assets/fonts/` holds the two fonts for the link preview image, with
+  their Open Font License files.
 - `e2e/` holds the end-to-end tests.
 
 ## Decisions and documentation

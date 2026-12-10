@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
   {
     // Files that Next.js and tooling load through their default export
     files: [
-      "src/app/**/{page,layout,template,default,not-found,error,global-error,loading,icon,apple-icon}.tsx",
+      "src/app/**/{page,layout,template,default,not-found,error,global-error,loading,icon,apple-icon,opengraph-image}.tsx",
       "src/app/{sitemap,robots}.ts",
       "*.config.{ts,mjs,mts}",
     ],
