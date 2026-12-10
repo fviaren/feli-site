@@ -31,6 +31,10 @@ export type ResumeItem = {
   highlights: readonly string[];
 };
 
+/** The live site's address, without a trailing slash. With `www`, because
+ * that's the address Vercel serves; the one without redirects to it */
+export const SITE_URL = "https://www.felicitasviarenghi.com";
+
 /** One line: role and location, as at the top of the resume */
 export const HEADLINE =
   "Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)";

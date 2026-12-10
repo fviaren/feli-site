@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Mark } from "@/components/ui/Mark/Mark";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { LOOKING_FOR_SUMMARY, PITCH, TAGLINE } from "@/content/profile";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const HomePage = () => (
   <div className={styles.home}>

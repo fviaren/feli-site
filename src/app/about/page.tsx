@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "How I moved from business and marketing into frontend engineering, and how I work.",
+  alternates: { canonical: "/about" },
 };
 
 const AboutPage = () => (
