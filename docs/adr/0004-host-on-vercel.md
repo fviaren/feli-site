@@ -42,3 +42,8 @@ the live site, and every pull request gets its own preview address.
   plan's limits. A personal site stays well within them.
 - The live address is a `vercel.app` one until the site gets its own
   domain.
+
+## Since then
+
+- _December 2026:_ the site has its own domain, www.felicitasviarenghi.com.
+  The address without `www` redirects to it, and Vercel handles both.
