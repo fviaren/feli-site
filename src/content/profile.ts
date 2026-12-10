@@ -35,9 +35,12 @@ export type ResumeItem = {
  * that's the address Vercel serves; the one without redirects to it */
 export const SITE_URL = "https://www.felicitasviarenghi.com";
 
+export const FULL_NAME = "Felicitas Viarenghi";
+
+export const ROLE = "Frontend-leaning product engineer";
+
 /** One line: role and location, as at the top of the resume */
-export const HEADLINE =
-  "Frontend-leaning product engineer · Buenos Aires, Argentina (UTC-3)";
+export const HEADLINE = `${ROLE} · Buenos Aires, Argentina (UTC-3)`;
 
 export const TAGLINE =
   "Frontend engineer by trade, former marketer, weekend painter, full-time curious.";
