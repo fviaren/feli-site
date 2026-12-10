@@ -23,7 +23,13 @@ export const generateMetadata = async ({
   const { slug } = await params;
   const project = findProject(slug);
 
-  return project ? { title: project.title, description: project.summary } : {};
+  return project
+    ? {
+        title: project.title,
+        description: project.summary,
+        alternates: { canonical: `/projects/${project.slug}` },
+      }
+    : {};
 };
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {

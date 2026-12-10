@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header/Header";
 import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { NavigationFocus } from "@/components/layout/NavigationFocus/NavigationFocus";
+import { SITE_URL } from "@/content/profile";
 import "./globals.css";
 import styles from "./layout.module.css";
 
@@ -23,6 +24,10 @@ const quicksand = Quicksand({
 const MAIN_ID = "main";
 
 export const metadata: Metadata = {
+  // Each page sets its own canonical link rather than this layout, because metadata merges
+  // shallowly. One set here would be inherited by every page that doesn't
+  // set its own, all pointing at the home page
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Felicitas Viarenghi",
     template: "%s | Felicitas Viarenghi",

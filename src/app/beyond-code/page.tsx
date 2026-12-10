@@ -17,6 +17,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Life beyond code",
   description: "The places I've lived, my cat, my art, and what else I enjoy.",
+  alternates: { canonical: "/beyond-code" },
 };
 
 const BeyondCodePage = () => (

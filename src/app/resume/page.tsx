@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "Resume",
   description:
     "Resume of Felicitas Viarenghi: experience, education, and skills.",
+  alternates: { canonical: "/resume" },
 };
 
 const ResumePage = () => (
