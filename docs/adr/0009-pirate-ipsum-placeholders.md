@@ -43,7 +43,11 @@ a job title or a skill, can stay descriptive.
 
 ## Since then
 
-- _December 2026:_ real text has replaced the placeholders on every page.
-  What's left are the pictures for the interest cards and their alt texts,
-  which wait for my illustrations, and a search for leftovers before
+- _December 2026:_ real text has replaced the placeholders on every page,
+  apart from the "What's next" section of this site's case study. What's
+  left are that section, the pictures for the interest cards and their alt
+  texts, which wait for my illustrations, and a search for leftovers before
   launch.
+- _December 2026:_ my ink drawings replaced the placeholder pictures on
+  the interest cards, with real alt texts in place of the pirate ones
+  ([#22](https://github.com/fviaren/feli-site/pull/22)).
