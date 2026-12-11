@@ -1,8 +1,7 @@
 # Felicitas's website
 
 My personal website, with my projects, my resume and some of my life beyond
-code. It supports my applications for frontend and full stack roles, so the
-code and its history are part of what it shows.
+code. The code and its history are part of what it shows.
 
 Live at [www.felicitasviarenghi.com](https://www.felicitasviarenghi.com).
 
