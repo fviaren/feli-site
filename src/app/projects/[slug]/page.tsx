@@ -5,11 +5,37 @@ import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
 import { InlineList } from "@/components/ui/InlineList/InlineList";
-import { findProject, PROJECTS } from "@/content/projects";
+import { BulletList } from "@/components/ui/BulletList/BulletList";
+import { StatusBadge } from "@/components/ui/StatusBadge/StatusBadge";
+import { ProjectLinks } from "@/components/projects/ProjectLinks/ProjectLinks";
+import {
+  type CaseStudySection,
+  findProject,
+  PROJECTS,
+} from "@/content/projects";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
 type ProjectPageProps = PageProps<"/projects/[slug]">;
+
+const SectionContent = ({ section }: { section: CaseStudySection }) => {
+  switch (section.kind) {
+    case "paragraphs":
+      return section.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ));
+    case "points":
+      return <PointList points={section.points} />;
+    case "list":
+      return (
+        <>
+          {section.intro && <p>{section.intro}</p>}
+          <BulletList items={section.items} />
+          {section.outro && <p>{section.outro}</p>}
+        </>
+      );
+  }
+};
 
 // Only slugs from PROJECTS exist; anything else is a 404
 export const dynamicParams = false;
@@ -46,7 +72,12 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         <Link href="/projects" className={styles.back}>
           <Icon name="arrow-left" /> All projects
         </Link>
-        <PageHeader title={project.title} lead={project.summary} />
+        <PageHeader
+          title={project.title}
+          lead={project.summary}
+          badge={project.status && <StatusBadge status={project.status} />}
+        />
+        <ProjectLinks title={project.title} links={project.links} />
       </div>
 
       <Section id="tech" title="Tech stack">
@@ -55,13 +86,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
 
       {project.caseStudy.map((section) => (
         <Section key={section.id} id={section.id} title={section.title}>
-          {section.kind === "points" ? (
-            <PointList points={section.points} />
-          ) : (
-            section.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))
-          )}
+          <SectionContent section={section} />
         </Section>
       ))}
     </article>

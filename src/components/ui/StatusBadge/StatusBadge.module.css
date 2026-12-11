@@ -1,0 +1,12 @@
+/* Sized to its text. A border rather than a fill, so it shows in high
+   contrast mode too */
+.badge {
+  flex: none;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.75;
+}
