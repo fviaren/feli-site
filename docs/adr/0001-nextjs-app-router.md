@@ -4,9 +4,8 @@
 
 ## Context
 
-This site supports my applications for frontend and full stack roles. React
-is my main skill, and the site is itself an example of my work, so it should
-be built the way I'd build a product at work.
+React is my main skill, and the site is itself an example of my work, so it
+should be built the way I'd build a product at work.
 
 It's mostly content: a few pages, project case studies and a resume. A few
 parts are interactive, like the image carousels and the dialogs. Later it
@@ -23,8 +22,8 @@ Components by default, and only the interactive parts run in the browser.
   would all be extra libraries or my own code, and every page would be
   rendered in the browser.
 - **Astro:** a great fit for a content site, and one I'd like to try in a
-  future project. Here, though, it isn't what React teams hire for, and the
-  interactive parts would be React islands anyway.
+  future project. Here, though, React is the point, and the interactive
+  parts would be React islands anyway.
 - **SvelteKit:** a framework I'd enjoy learning, but switching framework to
   show range would weaken the main point of the site. Range belongs in the
   projects, where trying something new can be the point, as it could be
@@ -34,8 +33,8 @@ Components by default, and only the interactive parts run in the browser.
 
 ### What gets easier
 
-- Next.js is the most common React framework in the job listings I apply
-  to, so the site shows the stack those teams use.
+- Next.js is the most widely used React framework, so the site is built on
+  a common, well-documented stack.
 - Server Components keep most of the site out of the browser. Pages can be
   built into static HTML ahead of time, and only the interactive parts need
   to run in the browser.
