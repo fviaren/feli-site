@@ -17,6 +17,14 @@ const PATHS = {
       <path d="M9.75 6.75 4.5 12l5.5 5.25" />
     </>
   ),
+  // For links that leave the site. Same curved shaft and round ends as
+  // the other arrows, pointing up and out
+  "arrow-up-right": (
+    <>
+      <path d="M6 18.5c2-4.75 5.5-9 11.5-12" />
+      <path d="M9.75 6c2.75-.5 5.25-.5 8 0 .5 2.75.5 5.25 0 8" />
+    </>
+  ),
   close: (
     <>
       <path d="M6.5 6.5l11 11" />
@@ -48,6 +56,7 @@ type IconProps = {
 const DIRECTION: Partial<Record<IconName, string>> = {
   "arrow-right": styles.forward,
   "arrow-left": styles.back,
+  "arrow-up-right": styles.outward,
 };
 
 export const Icon = ({ name, className }: IconProps) => (
