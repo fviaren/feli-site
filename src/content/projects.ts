@@ -212,7 +212,7 @@ export const PROJECTS: readonly Project[] = [
       "axe",
       "Vercel",
     ],
-    links: {},
+    links: { repo: "https://github.com/fviaren/feli-site" },
     caseStudy: [
       {
         id: "context",
