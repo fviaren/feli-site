@@ -51,3 +51,7 @@ a job title or a skill, can stay descriptive.
 - _December 2026:_ my ink drawings replaced the placeholder pictures on
   the interest cards, with real alt texts in place of the pirate ones
   ([#22](https://github.com/fviaren/feli-site/pull/22)).
+- _December 2026:_ the case study's "What's next" section got its real
+  text ([#28](https://github.com/fviaren/feli-site/pull/28)). A search of
+  the code, content and docs before launch found no pirate text or other
+  placeholders left, apart from this record.
