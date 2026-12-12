@@ -1,0 +1,13 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+/* Above and below, so each link is at least 24px tall to tap */
+.links a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}

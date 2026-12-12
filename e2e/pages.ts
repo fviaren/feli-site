@@ -3,6 +3,7 @@ export const PAGES = [
   "/",
   "/about",
   "/projects",
+  "/projects/ombukeep",
   "/projects/this-website",
   "/beyond-code",
   "/resume",
