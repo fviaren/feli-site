@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/Icon/Icon";
 import { CONTACT_LINKS } from "@/content/profile";
 import styles from "./ContactLinks.module.css";
 
@@ -7,7 +8,11 @@ export const ContactLinks = () => (
   <ul role="list" className={styles.list}>
     {CONTACT_LINKS.map(({ label, href }) => (
       <li key={href}>
-        <a href={href}>{label}</a>
+        {/* The arrow marks a link that leaves the site. It opens in the
+            same tab, so the reader decides where it goes */}
+        <a href={href}>
+          {label} <Icon name="arrow-up-right" />
+        </a>
       </li>
     ))}
   </ul>

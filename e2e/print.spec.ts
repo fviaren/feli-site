@@ -21,3 +21,21 @@ test("the printed Resume leaves out the site around it", async ({ page }) => {
     page.getByRole("heading", { name: "Experience", exact: true }),
   ).toBeVisible();
 });
+
+// The arrow says a link leaves the site, which means nothing on paper
+test("the printed Resume shows contact links without their arrows", async ({
+  page,
+}) => {
+  await page.goto("/resume");
+  const link = page
+    .getByRole("main")
+    .getByRole("link", { name: "github.com/fviaren" });
+  const arrow = link.locator("svg");
+
+  await expect(arrow).toBeVisible();
+
+  await page.emulateMedia({ media: "print" });
+
+  await expect(link).toBeVisible();
+  await expect(arrow).toBeHidden();
+});

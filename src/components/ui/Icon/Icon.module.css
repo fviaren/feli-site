@@ -26,7 +26,8 @@
    transitions, not an animation, they arc back the same way on leave */
 @media (prefers-reduced-motion: no-preference) {
   .forward,
-  .back {
+  .back,
+  .outward {
     transition:
       translate 200ms ease-out,
       transform 200ms cubic-bezier(0.3, 2.2, 0.6, 1),
@@ -36,7 +37,9 @@
   a:hover > .forward,
   a:focus-visible > .forward,
   a:hover > .back,
-  a:focus-visible > .back {
+  a:focus-visible > .back,
+  a:hover > .outward,
+  a:focus-visible > .outward {
     transform: translateY(-0.05em);
     scale: 1.1;
   }
@@ -49,5 +52,19 @@
   a:hover > .back,
   a:focus-visible > .back {
     translate: -0.2em;
+  }
+
+  /* Up and out, the way it points */
+  a:hover > .outward,
+  a:focus-visible > .outward {
+    translate: 0.15em -0.1em;
+  }
+}
+
+/* On paper a link can't be followed, so the arrow saying it leaves the
+   site has nothing to say */
+@media print {
+  .outward {
+    display: none;
   }
 }

@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/Icon/Icon";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectLinks.module.css";
 
@@ -22,14 +23,14 @@ export const ProjectLinks = ({ title, links, className }: ProjectLinksProps) =>
       {links.live && (
         <li>
           <a href={links.live} aria-label={`Live site: ${title}`}>
-            Live site
+            Live site <Icon name="arrow-up-right" />
           </a>
         </li>
       )}
       {links.repo && (
         <li>
           <a href={links.repo} aria-label={`Source code: ${title}`}>
-            Source code
+            Source code <Icon name="arrow-up-right" />
           </a>
         </li>
       )}
