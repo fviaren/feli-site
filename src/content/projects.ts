@@ -202,7 +202,16 @@ export const PROJECTS: readonly Project[] = [
     title: "This website",
     summary:
       "The site you're reading. I built it with Next.js and TypeScript, with accessibility, typed content and small, reviewed commits from the start.",
-    tech: ["Next.js", "React", "TypeScript", "CSS Modules", "Vercel"],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS Modules",
+      "Vitest",
+      "Playwright",
+      "axe",
+      "Vercel",
+    ],
     links: {},
     caseStudy: [
       {
