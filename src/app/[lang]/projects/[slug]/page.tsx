@@ -16,7 +16,7 @@ import {
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
-type ProjectPageProps = PageProps<"/projects/[slug]">;
+type ProjectPageProps = PageProps<"/[lang]/projects/[slug]">;
 
 const SectionContent = ({ section }: { section: CaseStudySection }) => {
   switch (section.kind) {
