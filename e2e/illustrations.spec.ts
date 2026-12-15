@@ -19,3 +19,21 @@ test("the drawings stay black on white when printed", async ({ page }) => {
 
   expect(await getLineFilter(page)).toBe("none");
 });
+
+// The dark mode filter puts the drawing on its own layer, which painted
+// over the Close button before it and took its clicks
+test("the Close button can be clicked over a drawing in dark mode", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/beyond-code");
+  const dialog = page.getByRole("dialog", { name: "Well-being" });
+
+  await page
+    .getByRole("button", { name: "Read more about Well-being" })
+    .click();
+  await expect(dialog).toBeVisible();
+
+  await dialog.getByRole("button", { name: "Close" }).click({ timeout: 5000 });
+  await expect(dialog).toBeHidden();
+});
