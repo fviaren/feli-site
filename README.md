@@ -58,6 +58,15 @@ browsers with `npx playwright install`.
 - [Accessibility](docs/accessibility.md) covers how the site is tested, what
   testing found and what's still open.
 
+## Keeping it up to date
+
+- Dependencies are updated on purpose, on their own branch, once a release
+  has been out for about a week. Security alerts are checked as they come.
+- Next.js is pinned to an exact version and upgraded deliberately, together
+  with its ESLint config ([ADR 0007](docs/adr/0007-pin-nextjs.md)).
+- Every change runs the full test suite and gets a preview deployment,
+  which I check in the browser before merging.
+
 ## How it was built
 
 I built this site with Claude Code, an AI coding assistant. I made the
