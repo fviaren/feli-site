@@ -28,6 +28,10 @@
    containing block */
 .bar {
   position: absolute;
+  /* It comes before the content, so it's focused first, but that also
+     paints it first. Content on its own layer, like a drawing with the
+     dark mode filter, would then cover it and take its clicks */
+  z-index: 1;
   top: var(--space-2);
   right: var(--space-2);
 }
