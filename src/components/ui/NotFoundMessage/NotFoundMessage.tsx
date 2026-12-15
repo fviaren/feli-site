@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
-import styles from "./not-found.module.css";
+import styles from "./NotFoundMessage.module.css";
 
-export const metadata: Metadata = {
-  title: "Page not found",
-};
-
-const NotFound = () => (
-  <div className={styles.notFound}>
+export const NotFoundMessage = () => (
+  <div className={styles.notFoundMessage}>
     <PageHeader
       title="Page not found"
       lead="The page you're looking for doesn't exist or has moved."
@@ -18,5 +13,3 @@ const NotFound = () => (
     </p>
   </div>
 );
-
-export default NotFound;

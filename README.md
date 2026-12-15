@@ -43,7 +43,9 @@ browsers with `npx playwright install`.
 
 ## How it's organised
 
-- `src/app/` holds the pages, one folder per route.
+- `src/app/[lang]/` holds the pages, one folder per route, under the
+  language they're in. English is served at the plain addresses, like
+  `/about` ([ADR 0011](docs/adr/0011-language-in-the-address.md)).
 - `src/components/` holds the components, each with its own CSS Module.
 - `src/content/` holds all the site's text and data, typed, so pages only
   arrange it.
