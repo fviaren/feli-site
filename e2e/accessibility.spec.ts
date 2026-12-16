@@ -5,6 +5,12 @@ import { NOT_FOUND_PAGE, PAGES } from "./pages";
 const ALL_PAGES = [...PAGES, NOT_FOUND_PAGE];
 
 const expectNoViolations = async (page: Page) => {
+  // Three times the usual limit. axe opens a page of its own and checks
+  // every element, and on a long page like Beyond code that took about
+  // 25 seconds when the other test workers kept the machine busy. A
+  // violation still fails at once; only the time allowed changes
+  test.slow();
+
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
