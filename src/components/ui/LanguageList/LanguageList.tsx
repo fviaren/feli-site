@@ -7,8 +7,8 @@ type LanguageListProps = {
 
 export const LanguageList = ({ languages }: LanguageListProps) => (
   <ul className={styles.list}>
-    {languages.map(({ name, level }) => (
-      <li key={name} className={styles.item}>
+    {languages.map(({ id, name, level }) => (
+      <li key={id} className={styles.item}>
         {name} ({level})
       </li>
     ))}

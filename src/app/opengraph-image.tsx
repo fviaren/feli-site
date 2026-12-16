@@ -1,10 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { FULL_NAME, ROLE, SITE_URL } from "@/content/profile";
+import { FULL_NAME, getProfile, SITE_URL } from "@/content/profile";
 import { DARK_PALETTE } from "./MarkTile";
 
-export const alt = `${FULL_NAME}, ${ROLE}`;
+// English, like the site at its plain addresses. A preview per language
+// can come with the Spanish pages
+const { role } = getProfile("en");
+
+export const alt = `${FULL_NAME}, ${role}`;
 // The size link previews expect
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -51,7 +55,7 @@ const OpenGraphImage = async () =>
       >
         {FULL_NAME}
       </div>
-      <div style={{ marginTop: 20, fontSize: 40 }}>{ROLE}</div>
+      <div style={{ marginTop: 20, fontSize: 40 }}>{role}</div>
       <div
         style={{
           marginTop: 48,
