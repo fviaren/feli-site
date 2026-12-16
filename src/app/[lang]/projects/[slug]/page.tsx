@@ -11,8 +11,9 @@ import { ProjectLinks } from "@/components/projects/ProjectLinks/ProjectLinks";
 import {
   type CaseStudySection,
   findProject,
-  PROJECTS,
+  PROJECT_SLUGS,
 } from "@/content/projects";
+import { readLocale } from "../../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
@@ -37,17 +38,17 @@ const SectionContent = ({ section }: { section: CaseStudySection }) => {
   }
 };
 
-// Only slugs from PROJECTS exist; anything else is a 404
+// Only slugs from PROJECT_SLUGS exist; anything else is a 404
 export const dynamicParams = false;
 
 export const generateStaticParams = () =>
-  PROJECTS.map(({ slug }) => ({ slug }));
+  PROJECT_SLUGS.map((slug) => ({ slug }));
 
 export const generateMetadata = async ({
   params,
 }: ProjectPageProps): Promise<Metadata> => {
   const { slug } = await params;
-  const project = findProject(slug);
+  const project = findProject(await readLocale(params), slug);
 
   return project
     ? {
@@ -60,7 +61,7 @@ export const generateMetadata = async ({
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {
   const { slug } = await params;
-  const project = findProject(slug);
+  const project = findProject(await readLocale(params), slug);
 
   if (!project) {
     notFound();
