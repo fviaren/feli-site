@@ -4,14 +4,8 @@ import { PlaceTimeline } from "@/components/life/PlaceTimeline/PlaceTimeline";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Carousel } from "@/components/ui/Carousel/Carousel";
 import { Section } from "@/components/ui/Section/Section";
-import {
-  ART,
-  CAT,
-  INTERESTS,
-  LIFE_INTRO,
-  LIFE_SECTION_INTROS,
-  PLACES,
-} from "@/content/life";
+import { getLife } from "@/content/life";
+import { readLocale } from "../read-locale";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -20,30 +14,36 @@ export const metadata: Metadata = {
   alternates: { canonical: "/beyond-code" },
 };
 
-const BeyondCodePage = () => (
-  <article className={styles.page}>
-    <PageHeader title="Life beyond code" lead={LIFE_INTRO} />
+const BeyondCodePage = async ({ params }: PageProps<"/[lang]/beyond-code">) => {
+  const { intro, sectionIntros, places, cat, art, interests } = getLife(
+    await readLocale(params),
+  );
 
-    <Section id="places" title="Places I've lived">
-      <p>{LIFE_SECTION_INTROS.places}</p>
-      <PlaceTimeline places={PLACES} />
-    </Section>
+  return (
+    <article className={styles.page}>
+      <PageHeader title="Life beyond code" lead={intro} />
 
-    <Section id="cat" title="Meet Fluffy">
-      <p>{LIFE_SECTION_INTROS.cat}</p>
-      <Carousel label="Fluffy" images={CAT} />
-    </Section>
+      <Section id="places" title="Places I've lived">
+        <p>{sectionIntros.places}</p>
+        <PlaceTimeline places={places} />
+      </Section>
 
-    <Section id="art" title="Drawings and paintings">
-      <p>{LIFE_SECTION_INTROS.art}</p>
-      <Carousel label="Drawings and paintings" images={ART} fit="contain" />
-    </Section>
+      <Section id="cat" title="Meet Fluffy">
+        <p>{sectionIntros.cat}</p>
+        <Carousel label="Fluffy" images={cat} />
+      </Section>
 
-    <Section id="interests" title="Other interests">
-      <p>{LIFE_SECTION_INTROS.interests}</p>
-      <InterestList interests={INTERESTS} />
-    </Section>
-  </article>
-);
+      <Section id="art" title="Drawings and paintings">
+        <p>{sectionIntros.art}</p>
+        <Carousel label="Drawings and paintings" images={art} fit="contain" />
+      </Section>
+
+      <Section id="interests" title="Other interests">
+        <p>{sectionIntros.interests}</p>
+        <InterestList interests={interests} />
+      </Section>
+    </article>
+  );
+};
 
 export default BeyondCodePage;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ART, CAT, INTERESTS, PLACES } from "@/content/life";
+import { getLife } from "@/content/life";
 import { LOCALES } from "@/content/locale";
 import { getProfile } from "@/content/profile";
 import { PROJECTS } from "@/content/projects";
@@ -35,21 +35,21 @@ describe.each(LOCALES)("resume in %s", (lang) => {
   });
 });
 
-describe("life beyond code", () => {
-  it("places are unique, even when one appears twice", () => {
-    // Same key as PlaceTimeline
-    const keys = PLACES.map(({ name, period }) => `${name}-${period}`);
+describe.each(LOCALES)("life beyond code in %s", (lang) => {
+  const { places, interests, art, cat } = getLife(lang);
 
-    expect(findDuplicates(keys)).toEqual([]);
+  // The ids are PlaceTimeline's and InterestList's keys
+  it("places are unique, even when one appears twice", () => {
+    expect(findDuplicates(places.map(({ id }) => id))).toEqual([]);
   });
 
-  it("interests have unique titles", () => {
-    expect(findDuplicates(INTERESTS.map(({ title }) => title))).toEqual([]);
+  it("interests are unique", () => {
+    expect(findDuplicates(interests.map(({ id }) => id))).toEqual([]);
   });
 
   it.each([
-    ["art", ART],
-    ["cat", CAT],
+    ["art", art],
+    ["cat", cat],
   ] as const)("%s carousel has no repeated image", (_, images) => {
     // The imports themselves: the same file always imports as the same value
     expect(findDuplicates(images.map(({ image }) => image))).toEqual([]);

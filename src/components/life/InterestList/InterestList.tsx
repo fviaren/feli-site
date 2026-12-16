@@ -11,7 +11,7 @@ export const InterestList = ({ interests }: InterestListProps) => (
   // hidden. VoiceOver read these items one by one, without the list
   <ul role="list" className={styles.grid}>
     {interests.map((interest) => (
-      <li key={interest.title}>
+      <li key={interest.id}>
         <InterestCard interest={interest} />
       </li>
     ))}
