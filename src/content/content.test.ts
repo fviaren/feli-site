@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ART, CAT, INTERESTS, PLACES } from "@/content/life";
-import { EARLIER_EXPERIENCE, EDUCATION, EXPERIENCE } from "@/content/profile";
+import { LOCALES } from "@/content/locale";
+import { getProfile } from "@/content/profile";
 import { PROJECTS } from "@/content/projects";
 
 // Types can't say "unique", so these catch duplicate URLs, heading ids and
@@ -21,18 +22,16 @@ describe("projects", () => {
   });
 });
 
-describe("resume", () => {
-  it.each([
-    ["experience", EXPERIENCE],
-    ["earlier experience", EARLIER_EXPERIENCE],
-    ["education", EDUCATION],
-  ] as const)("%s entries are unique", (_, items) => {
-    // Same key as ResumeList
-    const keys = items.map(
-      ({ organization, title }) => `${organization}-${title}`,
-    );
+describe.each(LOCALES)("resume in %s", (lang) => {
+  const { experience, earlierExperience, education } = getProfile(lang);
 
-    expect(findDuplicates(keys)).toEqual([]);
+  it.each([
+    ["experience", experience],
+    ["earlier experience", earlierExperience],
+    ["education", education],
+  ] as const)("%s entries are unique", (_, items) => {
+    // The id is ResumeList's key
+    expect(findDuplicates(items.map(({ id }) => id))).toEqual([]);
   });
 });
 
