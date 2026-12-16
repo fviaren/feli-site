@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/content/profile";
-import { PROJECTS } from "@/content/projects";
+import { PROJECT_SLUGS } from "@/content/projects";
 
 const PAGES = ["/", "/about", "/projects", "/beyond-code", "/resume"];
 
@@ -8,7 +8,7 @@ const PAGES = ["/", "/about", "/projects", "/beyond-code", "/resume"];
 // and a made-up date is worse than none, and no priority or change
 // frequency, which Google ignores
 const sitemap = (): MetadataRoute.Sitemap =>
-  [...PAGES, ...PROJECTS.map(({ slug }) => `/projects/${slug}`)].map(
+  [...PAGES, ...PROJECT_SLUGS.map((slug) => `/projects/${slug}`)].map(
     (path) => ({ url: path === "/" ? SITE_URL : `${SITE_URL}${path}` }),
   );
 
