@@ -1,9 +1,14 @@
 import { Container } from "@/components/layout/Container/Container";
 import { ContactLinks } from "@/components/ui/ContactLinks/ContactLinks";
 import { Mark } from "@/components/ui/Mark/Mark";
+import type { UiText } from "@/content/ui";
 import styles from "./Footer.module.css";
 
-export const Footer = () => {
+type FooterProps = {
+  copyright: UiText["layout"]["copyright"];
+};
+
+export const Footer = ({ copyright }: FooterProps) => {
   const year = new Date().getFullYear();
 
   return (
@@ -12,7 +17,7 @@ export const Footer = () => {
         <div className={styles.bar}>
           <div className={styles.signature}>
             <Mark />
-            <p>© {year} Felicitas</p>
+            <p>{copyright(year)}</p>
           </div>
           <ContactLinks />
         </div>

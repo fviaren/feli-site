@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Carousel } from "@/components/ui/Carousel/Carousel";
 import { Section } from "@/components/ui/Section/Section";
 import { getLife } from "@/content/life";
+import { getUi } from "@/content/ui";
 import { readLocale } from "../read-locale";
 import styles from "./page.module.css";
 
@@ -15,30 +16,30 @@ export const metadata: Metadata = {
 };
 
 const BeyondCodePage = async ({ params }: PageProps<"/[lang]/beyond-code">) => {
-  const { intro, sectionIntros, places, cat, art, interests } = getLife(
-    await readLocale(params),
-  );
+  const lang = await readLocale(params);
+  const { intro, sectionIntros, places, cat, art, interests } = getLife(lang);
+  const { beyondCode } = getUi(lang).pages;
 
   return (
     <article className={styles.page}>
-      <PageHeader title="Life beyond code" lead={intro} />
+      <PageHeader title={beyondCode.title} lead={intro} />
 
-      <Section id="places" title="Places I've lived">
+      <Section id="places" title={beyondCode.places}>
         <p>{sectionIntros.places}</p>
         <PlaceTimeline places={places} />
       </Section>
 
-      <Section id="cat" title="Meet Fluffy">
+      <Section id="cat" title={beyondCode.cat}>
         <p>{sectionIntros.cat}</p>
-        <Carousel label="Fluffy" images={cat} />
+        <Carousel label={beyondCode.catCarousel} images={cat} />
       </Section>
 
-      <Section id="art" title="Drawings and paintings">
+      <Section id="art" title={beyondCode.art}>
         <p>{sectionIntros.art}</p>
-        <Carousel label="Drawings and paintings" images={art} fit="contain" />
+        <Carousel label={beyondCode.art} images={art} fit="contain" />
       </Section>
 
-      <Section id="interests" title="Other interests">
+      <Section id="interests" title={beyondCode.interests}>
         <p>{sectionIntros.interests}</p>
         <InterestList interests={interests} />
       </Section>

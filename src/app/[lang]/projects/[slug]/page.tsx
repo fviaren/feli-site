@@ -13,6 +13,7 @@ import {
   findProject,
   PROJECT_SLUGS,
 } from "@/content/projects";
+import { getUi } from "@/content/ui";
 import { readLocale } from "../../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
@@ -61,7 +62,9 @@ export const generateMetadata = async ({
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {
   const { slug } = await params;
-  const project = findProject(await readLocale(params), slug);
+  const lang = await readLocale(params);
+  const project = findProject(lang, slug);
+  const ui = getUi(lang).pages.projects;
 
   if (!project) {
     notFound();
@@ -71,7 +74,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     <article className={styles.project}>
       <div className={styles.intro}>
         <Link href="/projects" className={styles.back}>
-          <Icon name="arrow-left" /> All projects
+          <Icon name="arrow-left" /> {ui.allProjects}
         </Link>
         <PageHeader
           title={project.title}
@@ -81,7 +84,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         <ProjectLinks title={project.title} links={project.links} />
       </div>
 
-      <Section id="tech" title="Tech stack">
+      <Section id="tech" title={ui.techStack}>
         <InlineList items={project.tech} />
       </Section>
 

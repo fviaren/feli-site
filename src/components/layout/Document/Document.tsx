@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header/Header";
 import { NavigationFocus } from "@/components/layout/NavigationFocus/NavigationFocus";
 import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
 import type { Locale } from "@/content/locale";
+import { getUi } from "@/content/ui";
 import styles from "./Document.module.css";
 
 // Self-hosted at build time, so visitors' browsers make no requests to Google
@@ -30,16 +31,20 @@ type DocumentProps = {
 
 // The whole HTML document around a page. Shared by the root layout and the
 // 404 page for unknown addresses, which Next.js renders without any layout
-export const Document = ({ lang, children }: DocumentProps) => (
-  <html lang={lang} className={`${nunito.variable} ${quicksand.variable}`}>
-    <body>
-      <SkipLink targetId={MAIN_ID} />
-      <Header />
-      <main id={MAIN_ID} className={styles.main}>
-        <Container>{children}</Container>
-      </main>
-      <Footer />
-      <NavigationFocus containerId={MAIN_ID} />
-    </body>
-  </html>
-);
+export const Document = ({ lang, children }: DocumentProps) => {
+  const { layout } = getUi(lang);
+
+  return (
+    <html lang={lang} className={`${nunito.variable} ${quicksand.variable}`}>
+      <body>
+        <SkipLink targetId={MAIN_ID} label={layout.skipLink} />
+        <Header navLabels={layout.nav} />
+        <main id={MAIN_ID} className={styles.main}>
+          <Container>{children}</Container>
+        </main>
+        <Footer copyright={layout.copyright} />
+        <NavigationFocus containerId={MAIN_ID} />
+      </body>
+    </html>
+  );
+};

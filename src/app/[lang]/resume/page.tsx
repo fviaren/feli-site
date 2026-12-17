@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Section } from "@/components/ui/Section/Section";
 import { SkillGroupList } from "@/components/profile/SkillGroupList/SkillGroupList";
 import { getProfile } from "@/content/profile";
+import { getUi } from "@/content/ui";
 import { readLocale } from "../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
+  const lang = await readLocale(params);
   const {
     headline,
     summary,
@@ -26,7 +28,8 @@ const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
     education,
     skillGroups,
     languages,
-  } = getProfile(await readLocale(params));
+  } = getProfile(lang);
+  const { resume } = getUi(lang).pages;
 
   return (
     <article className={styles.resume}>
@@ -39,31 +42,31 @@ const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
           download
         >
           <Icon name="download" className={styles.icon} />
-          Download resume (PDF)
+          {resume.download}
         </a>
       </div>
 
-      <Section id="summary" title="Summary">
+      <Section id="summary" title={resume.summary}>
         <p>{summary}</p>
       </Section>
 
-      <Section id="experience" title="Experience">
+      <Section id="experience" title={resume.experience}>
         <ResumeList items={experience} />
       </Section>
 
-      <Section id="earlier-experience" title="Earlier experience">
+      <Section id="earlier-experience" title={resume.earlierExperience}>
         <ResumeList items={earlierExperience} />
       </Section>
 
-      <Section id="education" title="Education">
+      <Section id="education" title={resume.education}>
         <ResumeList items={education} />
       </Section>
 
-      <Section id="skills" title="Skills">
+      <Section id="skills" title={resume.skills}>
         <SkillGroupList groups={skillGroups} />
       </Section>
 
-      <Section id="languages" title="Languages">
+      <Section id="languages" title={resume.languages}>
         <LanguageList languages={languages} />
       </Section>
     </article>
