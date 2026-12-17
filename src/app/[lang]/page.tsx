@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mark } from "@/components/ui/Mark/Mark";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { getProfile } from "@/content/profile";
+import { getUi } from "@/content/ui";
 import { readLocale } from "./read-locale";
 import styles from "./page.module.css";
 
@@ -11,24 +12,24 @@ export const metadata: Metadata = {
 };
 
 const HomePage = async ({ params }: PageProps<"/[lang]">) => {
-  const { tagline, pitch, lookingForSummary } = getProfile(
-    await readLocale(params),
-  );
+  const lang = await readLocale(params);
+  const { tagline, pitch, lookingForSummary } = getProfile(lang);
+  const { home } = getUi(lang).pages;
 
   return (
     <div className={styles.home}>
       <div className={styles.intro}>
         <Mark />
-        <PageHeader title="Hi, I'm Felicitas." lead={tagline} />
+        <PageHeader title={home.greeting} lead={tagline} />
       </div>
       <p>{pitch}</p>
       <p>{lookingForSummary}</p>
       <div className={styles.actions}>
         <Link href="/about" className={styles.primary}>
-          About me
+          {home.aboutLink}
         </Link>
         <Link href="/resume" className={styles.secondary}>
-          View resume
+          {home.resumeLink}
         </Link>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
 import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { getProfile } from "@/content/profile";
+import { getUi } from "@/content/ui";
 import { readLocale } from "../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 const AboutPage = async ({ params }: PageProps<"/[lang]/about">) => {
+  const lang = await readLocale(params);
   const {
     intro,
     careerStory,
@@ -24,40 +26,41 @@ const AboutPage = async ({ params }: PageProps<"/[lang]/about">) => {
     lookingFor,
     coreSkills,
     interestsSummary,
-  } = getProfile(await readLocale(params));
+  } = getProfile(lang);
+  const { about } = getUi(lang).pages;
 
   return (
     <article className={styles.about}>
-      <PageHeader title="About me" lead={intro} />
+      <PageHeader title={about.title} lead={intro} />
 
-      <Section id="how-i-got-here" title="How I got here">
+      <Section id="how-i-got-here" title={about.careerStory}>
         {careerStory.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </Section>
 
-      <Section id="how-i-work" title="How I work">
+      <Section id="how-i-work" title={about.workPrinciples}>
         <PointList points={workPrinciples} />
       </Section>
 
-      <Section id="looking-for" title="What I'm looking for">
+      <Section id="looking-for" title={about.lookingFor}>
         <p>{lookingFor}</p>
       </Section>
 
-      <Section id="skills" title="What I work with">
+      <Section id="skills" title={about.skills}>
         <InlineList items={coreSkills} />
         <p>
           <Link href="/resume">
-            More on my resume <Icon name="arrow-right" />
+            {about.moreOnResume} <Icon name="arrow-right" />
           </Link>
         </p>
       </Section>
 
-      <Section id="beyond-code" title="Beyond code">
+      <Section id="beyond-code" title={about.beyondCode}>
         <p>{interestsSummary}</p>
         <p>
           <Link href="/beyond-code">
-            More on my Beyond code page <Icon name="arrow-right" />
+            {about.moreOnBeyondCode} <Icon name="arrow-right" />
           </Link>
         </p>
       </Section>

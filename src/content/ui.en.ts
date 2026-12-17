@@ -16,4 +16,45 @@ export const UI_EN = {
     },
     copyright: (year: number) => `© ${year} Felicitas`,
   },
+  /** Headings and link text on each page */
+  pages: {
+    home: {
+      greeting: "Hi, I'm Felicitas.",
+      aboutLink: "About me",
+      resumeLink: "View resume",
+    },
+    about: {
+      title: "About me",
+      careerStory: "How I got here",
+      workPrinciples: "How I work",
+      lookingFor: "What I'm looking for",
+      skills: "What I work with",
+      beyondCode: "Beyond code",
+      moreOnResume: "More on my resume",
+      moreOnBeyondCode: "More on my Beyond code page",
+    },
+    beyondCode: {
+      title: "Life beyond code",
+      places: "Places I've lived",
+      cat: "Meet Fluffy",
+      /** The cat carousel's accessible name */
+      catCarousel: "Fluffy",
+      art: "Drawings and paintings",
+      interests: "Other interests",
+    },
+    projects: {
+      title: "Projects",
+      allProjects: "All projects",
+      techStack: "Tech stack",
+    },
+    resume: {
+      download: "Download resume (PDF)",
+      summary: "Summary",
+      experience: "Experience",
+      earlierExperience: "Earlier experience",
+      education: "Education",
+      skills: "Skills",
+      languages: "Languages",
+    },
+  },
 };
