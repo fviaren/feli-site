@@ -2,7 +2,7 @@ import type { ProfileText } from "@/content/profile";
 
 export const PROFILE_EN = {
   role: "Frontend-leaning product engineer",
-  location: "Buenos Aires, Argentina (UTC-3)",
+  location: "Buenos Aires, Argentina",
   tagline:
     "Frontend engineer by trade, former marketer, weekend painter, full-time curious.",
   pitch:
