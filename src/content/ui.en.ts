@@ -103,5 +103,17 @@ export const UI_EN = {
       readMore: "Read more",
       readMoreNamed: (interest: string) => `Read more about ${interest}`,
     },
+    carousel: {
+      /** What screen readers call the carousel and each of its slides,
+       * in place of "region" and "group" */
+      role: "carousel",
+      slideRole: "slide",
+      slide: (position: number, total: number) => `${position} of ${total}`,
+      previous: "Previous image",
+      next: "Next image",
+      /** The dot that goes to an image */
+      goTo: (position: number, total: number) =>
+        `Image ${position} of ${total}`,
+    },
   },
 };

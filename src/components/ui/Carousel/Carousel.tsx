@@ -7,12 +7,15 @@ import { Lightbox } from "@/components/ui/Lightbox/Lightbox";
 import type { Picture } from "@/content/picture";
 import { Icon, type IconName } from "@/components/ui/Icon/Icon";
 import styles from "./Carousel.module.css";
+import type { CarouselLabels } from "./carouselLabels";
 import { useDragScroll } from "./useDragScroll";
 
 type CarouselProps = {
   /** Accessible name, e.g. "Drawings and paintings" */
   label: string;
   images: readonly Picture[];
+  /** From getCarouselLabels, called on the server with the same images */
+  labels: CarouselLabels;
   /** How a picture fills its 4:3 slide: "cover" crops it to fill the slide
    *  (photos), "contain" shows it whole (art, which shouldn't lose any part) */
   fit?: "cover" | "contain";
@@ -28,7 +31,12 @@ const getStep = (track: HTMLElement): number => {
 
 // Follows the WAI-ARIA APG carousel pattern; scrolling works without
 // JavaScript, and the controls are an enhancement on top
-export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
+export const Carousel = ({
+  label,
+  images,
+  labels,
+  fit = "cover",
+}: CarouselProps) => {
   const trackId = useId();
   const trackRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -133,7 +141,7 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
   return (
     <div
       role="region"
-      aria-roledescription="carousel"
+      aria-roledescription={labels.role}
       aria-label={label}
       data-fit={fit}
       className={styles.carousel}
@@ -158,8 +166,8 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
             <div
               key={image.image.src}
               role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${images.length}`}
+              aria-roledescription={labels.slideRole}
+              aria-label={labels.slides[index]}
               data-current={isCurrent ? "" : undefined}
               className={styles.slide}
             >
@@ -201,7 +209,7 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
       {images.length > 1 && (
         <div className={styles.controls}>
           <ArrowButton
-            label="Previous image"
+            label={labels.previous}
             icon="arrow-left"
             controls={trackId}
             disabled={current === 0}
@@ -215,7 +223,7 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
                 key={image.image.src}
                 type="button"
                 tabIndex={-1}
-                aria-label={`Image ${index + 1} of ${images.length}`}
+                aria-label={labels.dots[index]}
                 aria-controls={trackId}
                 aria-current={index === current ? "true" : undefined}
                 className={styles.dot}
@@ -224,7 +232,7 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
             ))}
           </div>
           <ArrowButton
-            label="Next image"
+            label={labels.next}
             icon="arrow-right"
             controls={trackId}
             disabled={current === last}
@@ -237,7 +245,7 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
         <Lightbox
           ref={lightboxRef}
           label={label}
-          closeLabel="Close"
+          closeLabel={labels.close}
           picture={images[zoomed]}
         />
       )}
