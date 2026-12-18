@@ -67,7 +67,7 @@ const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
       </Section>
 
       <Section id="languages" title={resume.languages}>
-        <LanguageList languages={languages} />
+        <LanguageList languages={languages} lang={lang} />
       </Section>
     </article>
   );

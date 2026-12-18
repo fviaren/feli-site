@@ -79,9 +79,13 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         <PageHeader
           title={project.title}
           lead={project.summary}
-          badge={project.status && <StatusBadge status={project.status} />}
+          badge={
+            project.status && (
+              <StatusBadge status={project.status} lang={lang} />
+            )
+          }
         />
-        <ProjectLinks title={project.title} links={project.links} />
+        <ProjectLinks title={project.title} links={project.links} lang={lang} />
       </div>
 
       <Section id="tech" title={ui.techStack}>
