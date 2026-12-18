@@ -95,5 +95,7 @@ export const UI_EN = {
     },
     /** Only the levels that are words; B2 is B2 in any language */
     languageLevels: { native: "native", bilingual: "bilingual" },
+    /** Stands in for the end date of a current role */
+    present: "Present",
   },
 };

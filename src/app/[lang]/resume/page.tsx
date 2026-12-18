@@ -51,15 +51,15 @@ const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
       </Section>
 
       <Section id="experience" title={resume.experience}>
-        <ResumeList items={experience} />
+        <ResumeList items={experience} lang={lang} />
       </Section>
 
       <Section id="earlier-experience" title={resume.earlierExperience}>
-        <ResumeList items={earlierExperience} />
+        <ResumeList items={earlierExperience} lang={lang} />
       </Section>
 
       <Section id="education" title={resume.education}>
-        <ResumeList items={education} />
+        <ResumeList items={education} lang={lang} />
       </Section>
 
       <Section id="skills" title={resume.skills}>
