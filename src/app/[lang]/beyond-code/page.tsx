@@ -42,7 +42,7 @@ const BeyondCodePage = async ({ params }: PageProps<"/[lang]/beyond-code">) => {
 
       <Section id="interests" title={beyondCode.interests}>
         <p>{sectionIntros.interests}</p>
-        <InterestList interests={interests} />
+        <InterestList interests={interests} lang={lang} />
       </Section>
     </article>
   );

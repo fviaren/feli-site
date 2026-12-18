@@ -97,5 +97,11 @@ export const UI_EN = {
     languageLevels: { native: "native", bilingual: "bilingual" },
     /** Stands in for the end date of a current role */
     present: "Present",
+    dialog: { close: "Close" },
+    /** "Named" starts with the visible text, as in projectLinks */
+    interestCard: {
+      readMore: "Read more",
+      readMoreNamed: (interest: string) => `Read more about ${interest}`,
+    },
   },
 };

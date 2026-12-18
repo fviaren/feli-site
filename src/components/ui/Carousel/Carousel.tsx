@@ -234,7 +234,12 @@ export const Carousel = ({ label, images, fit = "cover" }: CarouselProps) => {
       )}
 
       {images.length > 0 && (
-        <Lightbox ref={lightboxRef} label={label} picture={images[zoomed]} />
+        <Lightbox
+          ref={lightboxRef}
+          label={label}
+          closeLabel="Close"
+          picture={images[zoomed]}
+        />
       )}
     </div>
   );

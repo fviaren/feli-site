@@ -9,12 +9,18 @@ type LightboxProps = {
   ref: Ref<HTMLDialogElement>;
   /** Accessible name of the dialog, e.g. "Drawings and paintings" */
   label: string;
+  closeLabel: string;
   picture: Picture;
 };
 
-export const Lightbox = ({ ref, label, picture }: LightboxProps) => (
+export const Lightbox = ({
+  ref,
+  label,
+  closeLabel,
+  picture,
+}: LightboxProps) => (
   // A click on the image zooms back out, mirroring the click that opened it
-  <Dialog ref={ref} label={label} closeOnContentClick>
+  <Dialog ref={ref} label={label} closeLabel={closeLabel} closeOnContentClick>
     <Image
       // A new <img> per picture: an <img> whose src changes keeps showing
       // the old picture until the new one has loaded

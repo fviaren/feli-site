@@ -14,6 +14,8 @@ type DialogProps = {
   ref: Ref<HTMLDialogElement>;
   /** Accessible name of the dialog */
   label: string;
+  /** Accessible name of the Close button, which only shows an icon */
+  closeLabel: string;
   /** Also close on a click on the content, not only on the backdrop */
   closeOnContentClick?: boolean;
   children: ReactNode;
@@ -22,6 +24,7 @@ type DialogProps = {
 export const Dialog = ({
   ref,
   label,
+  closeLabel,
   closeOnContentClick = false,
   children,
 }: DialogProps) => {
@@ -55,7 +58,7 @@ export const Dialog = ({
         <button
           type="button"
           className={styles.close}
-          aria-label="Close"
+          aria-label={closeLabel}
           onClick={(event) => event.currentTarget.closest("dialog")?.close()}
         >
           <Icon name="close" className={styles.closeIcon} />
