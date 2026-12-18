@@ -6,11 +6,12 @@ import { getUi } from "@/content/ui";
 import { readLocale } from "../read-locale";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Things I've built, and the decisions behind them.",
+export const generateMetadata = async ({
+  params,
+}: PageProps<"/[lang]/projects">): Promise<Metadata> => ({
+  ...getUi(await readLocale(params)).metadata.projects,
   alternates: { canonical: "/projects" },
-};
+});
 
 const ProjectsPage = async ({ params }: PageProps<"/[lang]/projects">) => {
   const lang = await readLocale(params);

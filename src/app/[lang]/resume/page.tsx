@@ -11,12 +11,12 @@ import { readLocale } from "../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Resume",
-  description:
-    "Resume of Felicitas Viarenghi: experience, education, and skills.",
+export const generateMetadata = async ({
+  params,
+}: PageProps<"/[lang]/resume">): Promise<Metadata> => ({
+  ...getUi(await readLocale(params)).metadata.resume,
   alternates: { canonical: "/resume" },
-};
+});
 
 const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
   const lang = await readLocale(params);
