@@ -8,9 +8,20 @@ import styles from "./InterestDescription.module.css";
 
 type InterestDescriptionProps = {
   interest: Interest;
+  /** Finished text from the server, so the dictionary isn't sent to the
+   * browser */
+  labels: {
+    readMore: string;
+    /** What screen readers announce; names the interest */
+    readMoreNamed: string;
+    close: string;
+  };
 };
 
-export const InterestDescription = ({ interest }: InterestDescriptionProps) => {
+export const InterestDescription = ({
+  interest,
+  labels,
+}: InterestDescriptionProps) => {
   const { title, description, picture } = interest;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isClamped, setIsClamped] = useState(false);
@@ -50,14 +61,14 @@ export const InterestDescription = ({ interest }: InterestDescriptionProps) => {
           <button
             type="button"
             aria-haspopup="dialog"
-            aria-label={`Read more about ${title}`}
+            aria-label={labels.readMoreNamed}
             className={styles.more}
             onClick={() => dialogRef.current?.showModal()}
           >
-            Read more
+            {labels.readMore}
           </button>
 
-          <Dialog ref={dialogRef} label={title}>
+          <Dialog ref={dialogRef} label={title} closeLabel={labels.close}>
             <div className={styles.box}>
               <Illustration
                 picture={picture}

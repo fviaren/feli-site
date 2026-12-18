@@ -3,6 +3,7 @@ import { InterestList } from "@/components/life/InterestList/InterestList";
 import { PlaceTimeline } from "@/components/life/PlaceTimeline/PlaceTimeline";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { Carousel } from "@/components/ui/Carousel/Carousel";
+import { getCarouselLabels } from "@/components/ui/Carousel/carouselLabels";
 import { Section } from "@/components/ui/Section/Section";
 import { getLife } from "@/content/life";
 import { getUi } from "@/content/ui";
@@ -32,17 +33,26 @@ const BeyondCodePage = async ({ params }: PageProps<"/[lang]/beyond-code">) => {
 
       <Section id="cat" title={beyondCode.cat}>
         <p>{sectionIntros.cat}</p>
-        <Carousel label={beyondCode.catCarousel} images={cat} />
+        <Carousel
+          label={beyondCode.catCarousel}
+          images={cat}
+          labels={getCarouselLabels(lang, cat)}
+        />
       </Section>
 
       <Section id="art" title={beyondCode.art}>
         <p>{sectionIntros.art}</p>
-        <Carousel label={beyondCode.art} images={art} fit="contain" />
+        <Carousel
+          label={beyondCode.art}
+          images={art}
+          labels={getCarouselLabels(lang, art)}
+          fit="contain"
+        />
       </Section>
 
       <Section id="interests" title={beyondCode.interests}>
         <p>{sectionIntros.interests}</p>
-        <InterestList interests={interests} />
+        <InterestList interests={interests} lang={lang} />
       </Section>
     </article>
   );
