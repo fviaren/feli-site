@@ -2,14 +2,16 @@ import Link from "next/link";
 import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { StatusBadge } from "@/components/ui/StatusBadge/StatusBadge";
 import { ProjectLinks } from "@/components/projects/ProjectLinks/ProjectLinks";
+import type { Locale } from "@/content/locale";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
   project: Project;
+  lang: Locale;
 };
 
-export const ProjectCard = ({ project }: ProjectCardProps) => {
+export const ProjectCard = ({ project, lang }: ProjectCardProps) => {
   const { slug, title, status, summary, tech, links } = project;
 
   return (
@@ -22,11 +24,16 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             {title}
           </Link>
         </h2>
-        {status && <StatusBadge status={status} />}
+        {status && <StatusBadge status={status} lang={lang} />}
       </div>
       <p>{summary}</p>
       <InlineList items={tech} />
-      <ProjectLinks title={title} links={links} className={styles.links} />
+      <ProjectLinks
+        title={title}
+        links={links}
+        lang={lang}
+        className={styles.links}
+      />
     </article>
   );
 };

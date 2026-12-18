@@ -26,7 +26,7 @@ const ProjectsPage = async ({ params }: PageProps<"/[lang]/projects">) => {
       <ul role="list" className={styles.list}>
         {projects.map((project) => (
           <li key={project.slug}>
-            <ProjectCard project={project} />
+            <ProjectCard project={project} lang={lang} />
           </li>
         ))}
       </ul>

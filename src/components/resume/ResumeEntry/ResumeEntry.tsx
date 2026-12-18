@@ -1,12 +1,15 @@
+import type { Locale } from "@/content/locale";
 import type { ResumeItem } from "@/content/profile";
+import { getUi } from "@/content/ui";
 import { formatDate, toDateTime } from "./partialDate";
 import styles from "./ResumeEntry.module.css";
 
 type ResumeEntryProps = {
   item: ResumeItem;
+  lang: Locale;
 };
 
-export const ResumeEntry = ({ item }: ResumeEntryProps) => {
+export const ResumeEntry = ({ item, lang }: ResumeEntryProps) => {
   const { title, organization, location, start, end, note, highlights } = item;
 
   return (
@@ -16,12 +19,12 @@ export const ResumeEntry = ({ item }: ResumeEntryProps) => {
       <div className={styles.header}>
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.dates}>
-          <time dateTime={toDateTime(start)}>{formatDate(start)}</time>
+          <time dateTime={toDateTime(start)}>{formatDate(start, lang)}</time>
           {" – "}
           {end ? (
-            <time dateTime={toDateTime(end)}>{formatDate(end)}</time>
+            <time dateTime={toDateTime(end)}>{formatDate(end, lang)}</time>
           ) : (
-            "Present"
+            getUi(lang).components.present
           )}
         </p>
       </div>

@@ -81,4 +81,21 @@ export const UI_EN = {
       languages: "Languages",
     },
   },
+  /** Words inside components that appear on more than one page, or that
+   * stand for a fixed set of values in the content */
+  components: {
+    projectStatus: { "in-development": "In development" },
+    /** The "named" ones are what screen readers announce. They start with
+     * the visible text, so voice control users can say what they see */
+    projectLinks: {
+      live: "Live site",
+      liveNamed: (project: string) => `Live site: ${project}`,
+      repo: "Source code",
+      repoNamed: (project: string) => `Source code: ${project}`,
+    },
+    /** Only the levels that are words; B2 is B2 in any language */
+    languageLevels: { native: "native", bilingual: "bilingual" },
+    /** Stands in for the end date of a current role */
+    present: "Present",
+  },
 };
