@@ -9,11 +9,12 @@ import { getUi } from "@/content/ui";
 import { readLocale } from "../read-locale";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Life beyond code",
-  description: "The places I've lived, my cat, my art, and what else I enjoy.",
+export const generateMetadata = async ({
+  params,
+}: PageProps<"/[lang]/beyond-code">): Promise<Metadata> => ({
+  ...getUi(await readLocale(params)).metadata.beyondCode,
   alternates: { canonical: "/beyond-code" },
-};
+});
 
 const BeyondCodePage = async ({ params }: PageProps<"/[lang]/beyond-code">) => {
   const lang = await readLocale(params);

@@ -16,6 +16,30 @@ export const UI_EN = {
     },
     copyright: (year: number) => `© ${year} Felicitas`,
   },
+  /** Each page's title and description for the browser tab, search results
+   * and link previews. Home uses the site's own, and a project page uses
+   * the project's title and summary */
+  metadata: {
+    about: {
+      title: "About",
+      description:
+        "How I moved from business and marketing into frontend engineering, and how I work.",
+    },
+    beyondCode: {
+      title: "Life beyond code",
+      description:
+        "The places I've lived, my cat, my art, and what else I enjoy.",
+    },
+    projects: {
+      title: "Projects",
+      description: "Things I've built, and the decisions behind them.",
+    },
+    resume: {
+      title: "Resume",
+      description:
+        "Resume of Felicitas Viarenghi: experience, education, and skills.",
+    },
+  },
   /** Headings and link text on each page */
   pages: {
     home: {
