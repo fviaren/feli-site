@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "../usePagePath";
 import styles from "./HomeLink.module.css";
 
 // The site name is the only link home (the nav has no Home item), so on the
 // home page it carries aria-current, the cue a Home nav link used to give
 export const HomeLink = () => {
-  const pathname = usePathname();
+  const pathname = usePagePath();
 
   return (
     <Link
