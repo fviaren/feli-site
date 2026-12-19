@@ -8,6 +8,7 @@ import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { BulletList } from "@/components/ui/BulletList/BulletList";
 import { StatusBadge } from "@/components/ui/StatusBadge/StatusBadge";
 import { ProjectLinks } from "@/components/projects/ProjectLinks/ProjectLinks";
+import { localePath } from "@/content/locale-path";
 import {
   type CaseStudySection,
   findProject,
@@ -73,7 +74,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
   return (
     <article className={styles.project}>
       <div className={styles.intro}>
-        <Link href="/projects" className={styles.back}>
+        <Link href={localePath(lang, "/projects")} className={styles.back}>
           <Icon name="arrow-left" /> {ui.allProjects}
         </Link>
         <PageHeader

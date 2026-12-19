@@ -100,6 +100,8 @@ export type ProjectsText = {
 // build until its text exists
 const PROJECTS_TEXT: Record<Locale, ProjectsText> = {
   en: PROJECTS_EN,
+  // English until the Spanish text is written
+  es: PROJECTS_EN,
 };
 
 /** Every project's address, the same in every language */

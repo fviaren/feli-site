@@ -4,7 +4,7 @@ export const PROFILE_EN = {
   role: "Frontend-leaning product engineer",
   location: "Buenos Aires, Argentina",
   tagline:
-    "Frontend engineer by trade, former marketer, weekend painter, full-time curious.",
+    "Frontend engineer by trade, former marketer, weekend DIYer, full-time curious.",
   pitch:
     "Since 2021 I've been building web products with TypeScript and React at Wolt, most recently advertising tools for brands and venues. Before engineering I worked in business and marketing, so I care as much about why a feature matters as about how it's built. Here you'll find how I got here, how I work, and a bit of life beyond code.",
   intro:
@@ -44,7 +44,7 @@ export const PROFILE_EN = {
     {
       lead: "I care about the people I work with",
       detail:
-        "Beyond onboarding and mentoring, I give feedback and encouragement, make time to listen, and suggest team events so we get to know each other. A team lead once told me the team became more open and joyful after I joined, with people more comfortable asking questions and sharing their opinions.",
+        "Beyond onboarding and mentoring, I give feedback and encouragement, make time to listen, and suggest activities or spaces so we get to know each other.",
     },
   ],
   interestsSummary:

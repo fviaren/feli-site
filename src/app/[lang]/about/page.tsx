@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { PointList } from "@/components/ui/PointList/PointList";
 import { Section } from "@/components/ui/Section/Section";
 import { InlineList } from "@/components/ui/InlineList/InlineList";
+import { localePath } from "@/content/locale-path";
 import { getProfile } from "@/content/profile";
 import { getUi } from "@/content/ui";
 import { readLocale } from "../read-locale";
@@ -50,7 +51,7 @@ const AboutPage = async ({ params }: PageProps<"/[lang]/about">) => {
       <Section id="skills" title={about.skills}>
         <InlineList items={coreSkills} />
         <p>
-          <Link href="/resume">
+          <Link href={localePath(lang, "/resume")}>
             {about.moreOnResume} <Icon name="arrow-right" />
           </Link>
         </p>
@@ -59,7 +60,7 @@ const AboutPage = async ({ params }: PageProps<"/[lang]/about">) => {
       <Section id="beyond-code" title={about.beyondCode}>
         <p>{interestsSummary}</p>
         <p>
-          <Link href="/beyond-code">
+          <Link href={localePath(lang, "/beyond-code")}>
             {about.moreOnBeyondCode} <Icon name="arrow-right" />
           </Link>
         </p>

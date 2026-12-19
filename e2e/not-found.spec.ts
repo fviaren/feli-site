@@ -10,7 +10,7 @@ const UNKNOWN_ADDRESSES = [
   "/projects/not-a-project",
   // Only English, at the plain addresses: no second copy under /en
   "/en/about",
-  // Not built yet
+  // A draft language, which only development and previews show
   "/es",
   "/a/b/c",
 ];

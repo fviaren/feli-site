@@ -12,6 +12,10 @@ describe("formatDate", () => {
     expect(formatDate({ year: 2021, month: 12 }, "en")).toBe("Dec 2021");
   });
 
+  it("uses the month names of the language", () => {
+    expect(formatDate({ year: 2021, month: 1 }, "es")).toBe("ene 2021");
+  });
+
   it("shows only the year when there's no month", () => {
     expect(formatDate({ year: 2012 }, "en")).toBe("2012");
   });

@@ -3,6 +3,7 @@ import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { StatusBadge } from "@/components/ui/StatusBadge/StatusBadge";
 import { ProjectLinks } from "@/components/projects/ProjectLinks/ProjectLinks";
 import type { Locale } from "@/content/locale";
+import { localePath } from "@/content/locale-path";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectCard.module.css";
 
@@ -20,7 +21,10 @@ export const ProjectCard = ({ project, lang }: ProjectCardProps) => {
           heading and the link stay just the project's name */}
       <div className={styles.titleRow}>
         <h2 className={styles.title}>
-          <Link href={`/projects/${slug}`} className={styles.titleLink}>
+          <Link
+            href={localePath(lang, `/projects/${slug}`)}
+            className={styles.titleLink}
+          >
             {title}
           </Link>
         </h2>
