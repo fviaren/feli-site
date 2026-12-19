@@ -9,6 +9,8 @@ export type UiText = typeof UI_EN;
 // build until its words exist
 const UI_TEXT: Record<Locale, UiText> = {
   en: UI_EN,
+  // English until the Spanish text is written
+  es: UI_EN,
 };
 
 export const getUi = (lang: Locale): UiText => UI_TEXT[lang];

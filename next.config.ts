@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LOCALES } from "./src/content/locale";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -14,7 +15,15 @@ const nextConfig: NextConfig = {
   // the icons, sitemap and resume PDF, so those are served as they are
   rewrites: async () => ({
     beforeFiles: [],
-    afterFiles: [{ source: "/:path*", destination: "/en/:path*" }],
+    afterFiles: [
+      // The other languages keep their prefix. Listed first, or the English
+      // rule would turn /es/about into /en/es/about
+      ...LOCALES.filter((lang) => lang !== "en").map((lang) => ({
+        source: `/${lang}/:path*`,
+        destination: `/${lang}/:path*`,
+      })),
+      { source: "/:path*", destination: "/en/:path*" },
+    ],
     fallback: [],
   }),
 };

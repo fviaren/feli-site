@@ -161,6 +161,8 @@ export type ProfileText = {
 // build until its profile exists
 const PROFILE_TEXT: Record<Locale, ProfileText> = {
   en: PROFILE_EN,
+  // English until the Spanish text is written
+  es: PROFILE_EN,
 };
 
 /** The profile in one language, with the shared facts filled in */

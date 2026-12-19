@@ -119,6 +119,8 @@ export type LifeText = {
 // build until its text exists
 const LIFE_TEXT: Record<Locale, LifeText> = {
   en: LIFE_EN,
+  // English until the Spanish text is written
+  es: LIFE_EN,
 };
 
 /** The Beyond code page's content in one language */
