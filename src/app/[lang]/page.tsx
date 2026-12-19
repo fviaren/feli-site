@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mark } from "@/components/ui/Mark/Mark";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
+import { localePath } from "@/content/locale-path";
 import { getProfile } from "@/content/profile";
 import { getUi } from "@/content/ui";
 import { readLocale } from "./read-locale";
@@ -25,10 +26,10 @@ const HomePage = async ({ params }: PageProps<"/[lang]">) => {
       <p>{pitch}</p>
       <p>{lookingForSummary}</p>
       <div className={styles.actions}>
-        <Link href="/about" className={styles.primary}>
+        <Link href={localePath(lang, "/about")} className={styles.primary}>
           {home.aboutLink}
         </Link>
-        <Link href="/resume" className={styles.secondary}>
+        <Link href={localePath(lang, "/resume")} className={styles.secondary}>
           {home.resumeLink}
         </Link>
       </div>

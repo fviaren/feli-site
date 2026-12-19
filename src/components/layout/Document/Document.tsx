@@ -38,7 +38,7 @@ export const Document = ({ lang, children }: DocumentProps) => {
     <html lang={lang} className={`${nunito.variable} ${quicksand.variable}`}>
       <body>
         <SkipLink targetId={MAIN_ID} label={layout.skipLink} />
-        <Header navLabels={layout.nav} />
+        <Header lang={lang} navLabels={layout.nav} />
         <main id={MAIN_ID} className={styles.main}>
           <Container>{children}</Container>
         </main>
