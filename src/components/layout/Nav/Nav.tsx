@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import type { UiText } from "@/content/ui";
 import { getAriaCurrent } from "./getAriaCurrent";
+import { usePagePath } from "../usePagePath";
 import styles from "./Nav.module.css";
 
 type NavLabels = UiText["layout"]["nav"];
@@ -27,7 +27,7 @@ type NavProps = {
 };
 
 export const Nav = ({ labels }: NavProps) => {
-  const pathname = usePathname();
+  const pathname = usePagePath();
 
   return (
     <nav aria-label={labels.name}>
