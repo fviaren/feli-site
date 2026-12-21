@@ -1,5 +1,6 @@
 import { type IdOf, withText } from "@/content/by-id";
 import { LIFE_EN } from "@/content/life.en";
+import { LIFE_ES } from "@/content/life.es";
 import type { Locale } from "@/content/locale";
 import type { Picture } from "@/content/picture";
 import album from "./images/art/album.jpg";
@@ -119,8 +120,7 @@ export type LifeText = {
 // build until its text exists
 const LIFE_TEXT: Record<Locale, LifeText> = {
   en: LIFE_EN,
-  // English until the Spanish text is written
-  es: LIFE_EN,
+  es: LIFE_ES,
 };
 
 /** The Beyond code page's content in one language */
