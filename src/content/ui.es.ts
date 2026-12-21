@@ -52,7 +52,7 @@ export const UI_ES = {
     beyondCode: {
       title: "Mi vida más allá del código",
       places: "Lugares donde viví",
-      cat: "Conocé a Fluffy",
+      cat: "Este es Fluffy",
       catCarousel: "Fluffy",
       art: "Dibujos y pinturas",
       interests: "Otros intereses",
