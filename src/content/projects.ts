@@ -1,6 +1,7 @@
 import type { Locale } from "@/content/locale";
 import type { Point } from "@/content/point";
 import { PROJECTS_EN } from "@/content/projects.en";
+import { PROJECTS_ES } from "@/content/projects.es";
 
 /** Paragraphs, points or a bulleted list, one kind per section. Each is
  * non-empty, so a section can't render as a heading with nothing under it */
@@ -100,8 +101,7 @@ export type ProjectsText = {
 // build until its text exists
 const PROJECTS_TEXT: Record<Locale, ProjectsText> = {
   en: PROJECTS_EN,
-  // English until the Spanish text is written
-  es: PROJECTS_EN,
+  es: PROJECTS_ES,
 };
 
 /** Every project's address, the same in every language */
