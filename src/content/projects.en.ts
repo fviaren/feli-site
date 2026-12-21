@@ -58,7 +58,7 @@ export const PROJECTS_EN = {
             {
               lead: "Paper, not a photo app",
               detail:
-                "The design borrows from a real scrapbook, with kraft paper pages, photos in white frames held by photo corners and strips of tape, and a serif for titles. Dark mode is designed rather than inverted, with espresso instead of black and cream frames like prints on a dark table. It's built from design tokens with light-dark(), and contrast is checked in tests. The cost is decoration that needs care, because every corner and piece of tape has to stay out of screen readers and out of the way of contrast.",
+                "The design borrows from a real scrapbook, with kraft paper pages, photos in white frames held by photo corners and strips of tape, and a serif for titles. Dark mode is designed rather than inverted, with espresso brown instead of black, with cream frames, like printed photos spread out on a dark wooden table. It's built from design tokens with light-dark(), and contrast is checked in tests. The cost is decoration that needs care, because every corner and piece of tape has to stay out of screen readers and out of the way of contrast.",
             },
             {
               lead: "Few dependencies, all chosen on purpose",
@@ -176,7 +176,7 @@ export const PROJECTS_EN = {
             {
               lead: "Accessibility from the first commit",
               detail:
-                "Semantic HTML, a skip link, visible focus, keyboard support in the carousel and dialog, and reduced motion when the system asks for it. I built the carousel and dialog myself, on top of the native dialog element, instead of adding a library. It took longer, but I know exactly how they behave.",
+                "Semantic HTML, a skip link, visible focus, keyboard support in the carousel and dialog, and reduced motion when the system asks for it. The carousel and dialog are custom-built, the dialog on top of the native dialog element, instead of adding a library. It took longer, but I know exactly how they behave.",
             },
             {
               lead: "Conventions the tools enforce",
