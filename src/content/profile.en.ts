@@ -10,14 +10,14 @@ export const PROFILE_EN = {
   intro:
     "I'm Felicitas, a frontend-leaning product engineer in Buenos Aires. I build web products in TypeScript and React, bringing a solid business background and real care for the people who use them.",
   lookingFor:
-    "My next step is a remote, full-time product engineering role, full stack or with a frontend focus, on a team that ships web products people use. My strength is the frontend (TypeScript, React, accessibility), and I do my best work following a feature across the stack, from the backend to the interface, working closely with product and design. I'm based in Argentina (UTC-3) and open to working with teams in Europe or the Americas, as a contractor or through an employer of record.",
+    "My next step is a remote, full-time product engineering role, full stack or with a frontend focus, on a team that ships web products people use. My strength is the frontend (TypeScript, React, accessibility), and I do my best work following a feature across the stack, from the backend to the interface, working closely with product and design. I'm based in Argentina (UTC-3) and open to working with teams in Europe, North America or Latin America, as an employee, contractor or through an employer of record.",
   lookingForSummary:
-    "I'm looking for a remote, full-time product engineering role with a frontend focus, on a team in Europe or the Americas.",
+    "I'm looking for a remote, full-time product engineering role with a frontend focus, on a team in Europe, North America or Latin America.",
   careerStory: [
     "I studied business in Buenos Aires and Paris. After a few years in analyst and administrative roles, I spent six years in digital marketing in Berlin, launching and managing channels at companies like Vinted and Auto1.",
     "Programming caught my interest early. In my first jobs I took VBA courses, then learned Python and built automation tools for different teams. In marketing, the parts I enjoyed most were the technical ones: setting up tracking, working closely with data teams, and automating our reporting.",
-    "In 2020 I decided to become a software engineer. With support from two former colleagues who were engineers, I immersed myself fully: online courses, one-to-one mentoring, a bootcamp, and my own projects to put it all into practice.",
-    "In 2021 I joined Wolt as an engineering intern, and I've been building there since: first invoicing tools, then the consumer web app, and now advertising products for brands and venues. My business background helps me see why a feature or a tool matters, not only how to build it, and more than a decade across different companies and teams has given me a strong professional foundation.",
+    "In 2020 I decided to become a software engineer. With support from two former colleagues who were experienced engineers, I immersed myself fully: online courses, one-to-one mentoring, a bootcamp, and my own projects to put it all into practice.",
+    "In 2021 I joined Wolt as a full stack engineering intern, and I've been building there since: first invoicing tools, then the consumer web app, and now advertising products for brands and venues. My business background helps me see why a feature or a tool matters, not only how to build it, and more than a decade across different companies and teams has given me a strong professional foundation.",
     "After twelve years in Berlin, I moved back to Buenos Aires, ready for a new chapter.",
   ],
   workPrinciples: [
@@ -50,7 +50,7 @@ export const PROFILE_EN = {
   interestsSummary:
     "Outside of work, I like to do as much as I can with my hands and body: painting, crafts, gardening, yoga and singing. I'm always curious about something new, so I sometimes put one aside for a while to make room for another, or return to an old favorite. This past year, my main focus has been my family and it has been a time full of learning and joy.",
   summary:
-    "I'm a frontend-leaning product engineer who builds web products in TypeScript and React, with full stack experience in Kotlin and Python. I've owned advertiser-facing tools and consumer-web ad surfaces from RFC to rollout, working closely with product, design and backend engineers. I joined Wolt as an intern after six years in digital marketing and earlier administrative and analyst roles, so I see the business behind each feature and what the company and its users need. Colleagues know me for ownership beyond the code, for care for the people who use what I build, from accessibility to edge cases and the small details that make a product easy to use, and for helping new colleagues get started. I'm bilingual in English and Spanish and used to distributed international teams.",
+    "I'm a frontend-leaning product engineer who builds web products in TypeScript and React, with full stack experience in Kotlin and Python. I've owned advertising tools for internal teams, venues and brands, and consumer-web ad surfaces, from RFC to rollout, working closely with product, design and backend engineers. I joined Wolt as an intern after six years in digital marketing and earlier administrative and analyst roles, so I see the business behind each feature and what the company and its users need. Colleagues know me for ownership beyond the code, for care for the people who use what I build, from accessibility to edge cases and the small details that make a product easy to use, and for helping new colleagues get started. I'm bilingual in English and Spanish and used to distributed international teams. I'm looking for a remote, full-time product engineering role with a frontend focus or full-stack, with teams in Europe, North America or Latin America, as an employee, contractor or through an employer of record.",
   skillGroups: [
     {
       name: "Programming languages",
@@ -71,13 +71,20 @@ export const PROFILE_EN = {
     },
     {
       name: "Testing",
-      skills: ["Playwright", "Cypress", "Unit tests", "Integration tests"],
+      skills: [
+        "Playwright",
+        "Cypress",
+        "Vitest",
+        "Unit tests",
+        "Integration tests",
+      ],
     },
     {
       name: "APIs and data",
       skills: [
         "OpenAPI contracts",
         "Event tracking (Avo)",
+        "Zod",
         "PostgreSQL",
         "MongoDB",
       ],
@@ -98,8 +105,8 @@ export const PROFILE_EN = {
       name: "Tools",
       skills: [
         "Git",
-        "GitHub",
         "Jira",
+        "Vercel",
         "Claude Code",
         "Cursor",
         "GitHub Copilot",

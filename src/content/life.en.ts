@@ -6,8 +6,8 @@ export const LIFE_EN = {
   sectionIntros: {
     places:
       "I grew up in Buenos Aires, Argentina. Since my university years, I've moved to different places in search of new experiences.",
-    art: "Painting has been my hobby since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing and painting with watercolors. For me it's about learning new techniques and trying new things, through classes, videos or just experimenting.",
-    cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes for company and sometimes waiting for food. He's the king of the family.",
+    art: "Painting has been my hobby since school, where art had a big place in the classes. I kept painting at university and picked it up again in Berlin, where I also started drawing and painting with watercolors. For now I'm focused on learning new techniques and trying new things, through classes, videos or just experimenting.",
+    cat: "Fluffy came into my life during my first year in Berlin. He doesn't like other cats, and he only lets my partner and me cuddle him, mostly in winter, when he snuggles up with us. Every night he hunts his favorite toy. During the day he joins me in my home office, sometimes just for company and sometimes waiting for (or demanding) food. He's the king of the family.",
     interests: "A few more things that keep me curious, moving and connected.",
   },
   places: {
@@ -23,7 +23,7 @@ export const LIFE_EN = {
       name: "Colorado, USA",
       period: "Three seasons, during university",
       story: [
-        "Went on a work and travel program, and each season was a new and great experience.",
+        "Went on a work and travel program, and each season was a new and fulfilling experience.",
         "Worked at a ski rental shop in Beaver Creek and became a ski instructor.",
       ],
     },
@@ -55,7 +55,7 @@ export const LIFE_EN = {
       period: "Now",
       story: [
         "Back in my home city, ready for a new chapter.",
-        "Building advertising products at Wolt, remotely.",
+        "Looking for my next professional challenge, while taking on a new personal one, re-creating my life in a new (and old) place.",
       ],
     },
   },
@@ -99,13 +99,13 @@ export const LIFE_EN = {
     skiing: {
       title: "Skiing",
       description:
-        "I've been skiing since I was a child, and whenever I get the chance I go for a week or so. I tried snowboarding, but skiing feels more like me, facing forward. I'm a lot more careful than I was 15 years ago. My knees aren't what they used to be.",
+        "I've been skiing since I was a child, and whenever I get the chance I go for some days. I tried snowboarding, but skiing feels more like me, facing forward. I'm a lot more careful than I was 15 years ago. My knees aren't what they used to be.",
       alt: "Ink drawing of crossed skis and two poles standing in the snow",
     },
     sailing: {
       title: "Sailing",
       description:
-        "I took a sailing course and got my skipper license just before moving to Paris. I didn't get to sail much in Europe, but I enjoyed it a lot, and I look forward to getting back to it when the time is right.",
+        "I took a sailing course and got my skipper license just before moving to Paris. I didn't get to sail much in Europe, but I enjoyed it a lot during the course and when I got out on the water, and I look forward to getting back to it when the time is right.",
       alt: "Ink drawing of a small sailboat on gentle waves",
     },
   },
