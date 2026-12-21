@@ -10,9 +10,9 @@ export const PROFILE_EN = {
   intro:
     "I'm Felicitas, a frontend-leaning product engineer in Buenos Aires. I build web products in TypeScript and React, bringing a solid business background and real care for the people who use them.",
   lookingFor:
-    "My next step is a remote, full-time product engineering role, full stack or with a frontend focus, on a team that ships web products people use. My strength is the frontend (TypeScript, React, accessibility), and I do my best work following a feature across the stack, from the backend to the interface, working closely with product and design. I'm based in Argentina (UTC-3) and open to working with teams in Europe, the US or Latin America, as a contractor or through an employer of record.",
+    "My next step is a remote, full-time product engineering role, full stack or with a frontend focus, on a team that ships web products people use. My strength is the frontend (TypeScript, React, accessibility), and I do my best work following a feature across the stack, from the backend to the interface, working closely with product and design. I'm based in Argentina (UTC-3) and open to working with teams in Europe, North America or Latin America, as a contractor or through an employer of record.",
   lookingForSummary:
-    "I'm looking for a remote, full-time product engineering role with a frontend focus, on a team in Europe, the US or Latin America.",
+    "I'm looking for a remote, full-time product engineering role with a frontend focus, on a team in Europe, North America or Latin America.",
   careerStory: [
     "I studied business in Buenos Aires and Paris. After a few years in analyst and administrative roles, I spent six years in digital marketing in Berlin, launching and managing channels at companies like Vinted and Auto1.",
     "Programming caught my interest early. In my first jobs I took VBA courses, then learned Python and built automation tools for different teams. In marketing, the parts I enjoyed most were the technical ones: setting up tracking, working closely with data teams, and automating our reporting.",
