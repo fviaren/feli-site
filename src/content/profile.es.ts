@@ -10,9 +10,9 @@ export const PROFILE_ES = {
   intro:
     "Soy Felicitas, Product Engineer con foco en frontend en Buenos Aires. Construyo productos web con TypeScript y React, con una base sólida en administración y marketing, y foco genuino en las personas que los usan.",
   lookingFor:
-    "Para mi próximo paso busco un rol de Product Engineer, remoto y a tiempo completo, full stack o con foco en frontend, en un equipo que construya productos web. Mi fuerte es el frontend (TypeScript, React, accesibilidad), y trabajo mejor cuando sigo una funcionalidad de punta a punta, desde el backend hasta la interfaz, cerca de producto y diseño. Vivo en Argentina (UTC-3) y me interesa trabajar con equipos de Europa, EE. UU. o Latinoamérica, por contrato o a través de un employer of record.",
+    "Para mi próximo paso busco un rol de Product Engineer, remoto y a tiempo completo, full stack o con foco en frontend, en un equipo que construya productos web. Mi fuerte es el frontend (TypeScript, React, accesibilidad), y trabajo mejor cuando sigo una funcionalidad de punta a punta, desde el backend hasta la interfaz, cerca de producto y diseño. Vivo en Argentina (UTC-3) y me interesa trabajar con equipos de Europa, América del Norte o Latinoamérica, por contrato o a través de un employer of record.",
   lookingForSummary:
-    "Busco un rol de Product Engineer full-stack con foco en frontend, remoto y a tiempo completo, en un equipo de Europa, EE. UU. o Latinoamérica.",
+    "Busco un rol de Product Engineer full-stack con foco en frontend, remoto y a tiempo completo, en un equipo de Europa, América del Norte o Latinoamérica.",
   careerStory: [
     "Estudié administración de empresas en Buenos Aires y París. Después de unos años en puestos administrativos, pasé seis años en marketing digital en Berlín, donde lancé y manejé canales en empresas como Vinted y Auto1.",
     "La programación me interesó desde temprano. En mis primeros trabajos hice cursos de VBA, después aprendí Python y armé herramientas de automatización para distintos equipos. En marketing, lo que más disfrutaba era la parte técnica, como configurar el tracking, trabajar cerca de los equipos de datos y automatizar los reportes.",
