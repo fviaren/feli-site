@@ -2,6 +2,7 @@ import { type IdOf, withText } from "@/content/by-id";
 import type { Locale } from "@/content/locale";
 import type { Point } from "@/content/point";
 import { PROFILE_EN } from "@/content/profile.en";
+import { PROFILE_ES } from "@/content/profile.es";
 
 /** CEFR levels, plus the two that describe a first language */
 export type LanguageLevel =
@@ -161,8 +162,7 @@ export type ProfileText = {
 // build until its profile exists
 const PROFILE_TEXT: Record<Locale, ProfileText> = {
   en: PROFILE_EN,
-  // English until the Spanish text is written
-  es: PROFILE_EN,
+  es: PROFILE_ES,
 };
 
 /** The profile in one language, with the shared facts filled in */
