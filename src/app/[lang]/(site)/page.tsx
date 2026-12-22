@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { localePath } from "@/content/locale-path";
 import { getProfile } from "@/content/profile";
 import { getUi } from "@/content/ui";
-import { readLocale } from "./read-locale";
+import { readLocale } from "../read-locale";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {

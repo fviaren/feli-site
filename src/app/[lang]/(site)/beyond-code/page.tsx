@@ -7,7 +7,7 @@ import { getCarouselLabels } from "@/components/ui/Carousel/carouselLabels";
 import { Section } from "@/components/ui/Section/Section";
 import { getLife } from "@/content/life";
 import { getUi } from "@/content/ui";
-import { readLocale } from "../read-locale";
+import { readLocale } from "../../read-locale";
 import styles from "./page.module.css";
 
 export const generateMetadata = async ({

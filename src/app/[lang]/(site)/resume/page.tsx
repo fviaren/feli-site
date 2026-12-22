@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section/Section";
 import { SkillGroupList } from "@/components/profile/SkillGroupList/SkillGroupList";
 import { getProfile } from "@/content/profile";
 import { getUi } from "@/content/ui";
-import { readLocale } from "../read-locale";
+import { readLocale } from "../../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 
@@ -23,6 +23,7 @@ const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
   const {
     headline,
     summary,
+    lookingForRole,
     experience,
     earlierExperience,
     education,
@@ -48,6 +49,10 @@ const ResumePage = async ({ params }: PageProps<"/[lang]/resume">) => {
 
       <Section id="summary" title={resume.summary}>
         <p>{summary}</p>
+      </Section>
+
+      <Section id="looking-for" title={resume.lookingFor}>
+        <p>{lookingForRole}</p>
       </Section>
 
       <Section id="experience" title={resume.experience}>

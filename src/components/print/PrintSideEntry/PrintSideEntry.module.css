@@ -1,0 +1,21 @@
+.entry {
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  text-wrap: wrap;
+}
+
+.list {
+  margin-top: 4px;
+  padding-left: 14px;
+  font-size: 12px;
+}
+
+.list li {
+  margin-bottom: 3px;
+}

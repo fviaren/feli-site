@@ -7,7 +7,7 @@ import { InlineList } from "@/components/ui/InlineList/InlineList";
 import { localePath } from "@/content/locale-path";
 import { getProfile } from "@/content/profile";
 import { getUi } from "@/content/ui";
-import { readLocale } from "../read-locale";
+import { readLocale } from "../../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 

@@ -29,7 +29,8 @@ export type ResumeItem = {
   /** Matches the language files' entry, and is the React key */
   id: string;
   title: string;
-  organization: string;
+  /** Leave out where there's none, like training from several sources */
+  organization?: string;
   location?: string;
   start: PartialDate;
   /** Leave out for a current role */
@@ -117,6 +118,11 @@ const EDUCATION_FACTS = [
     start: { year: 2006 },
     end: { year: 2012 },
   },
+  {
+    id: "training",
+    start: { year: 2020 },
+    end: { year: 2021 },
+  },
 ] as const satisfies readonly ResumeFacts[];
 
 const LANGUAGE_LEVELS = [
@@ -144,6 +150,9 @@ export type ProfileText = {
   lookingFor: string;
   /** The same in one line, for the home page */
   lookingForSummary: string;
+  /** The same as a phrase without a verb, to read under a "Looking for"
+   * heading on the resume */
+  lookingForRole: string;
   /** How I moved into engineering, one string per paragraph */
   careerStory: readonly [string, ...string[]];
   workPrinciples: readonly Point[];
@@ -178,6 +187,7 @@ export const getProfile = (lang: Locale) => {
 
   return {
     ...text,
+    location,
     /** One line: role and location, as at the top of the resume */
     headline: `${text.role} · ${location}`,
     languages: LANGUAGE_LEVELS.map(({ id, level }): Language => ({

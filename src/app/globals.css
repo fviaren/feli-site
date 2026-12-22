@@ -57,7 +57,7 @@
   --leading-normal: 1.6;
 
   /* Fonts; the --font-nunito and --font-quicksand variables come from
-     next/font in layout.tsx. Quicksand's thin strokes fade at small sizes,
+     next/font in Document.tsx. Quicksand's thin strokes fade at small sizes,
      so it's for headings only, and body text stays in Nunito. */
   --font-sans: var(--font-nunito), system-ui, sans-serif;
   --font-display: var(--font-quicksand), var(--font-sans);
@@ -118,6 +118,13 @@
 
 @page {
   margin: 1.5cm 1.75cm;
+}
+
+/* The printable resume's sheets are already A4 pages with their own
+   white space, so they print edge to edge */
+@page resume-sheet {
+  size: A4;
+  margin: 0;
 }
 
 /* ==========================================================================

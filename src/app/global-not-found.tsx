@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Document } from "@/components/layout/Document/Document";
+import { SiteFrame } from "@/components/layout/SiteFrame/SiteFrame";
 import { NotFoundMessage } from "@/components/ui/NotFoundMessage/NotFoundMessage";
 import { FULL_NAME } from "@/content/profile";
 import { SITE_METADATA } from "./site-metadata";
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
 
 const GlobalNotFound = () => (
   <Document lang="en">
-    <NotFoundMessage />
+    <SiteFrame lang="en">
+      <NotFoundMessage />
+    </SiteFrame>
   </Document>
 );
 
