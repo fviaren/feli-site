@@ -1,6 +1,6 @@
 import type { Locale } from "@/content/locale";
 import type { Language } from "@/content/profile";
-import { getUi } from "@/content/ui";
+import { languageLabel } from "@/lib/languageLabel";
 import styles from "./LanguageList.module.css";
 
 type LanguageListProps = {
@@ -8,23 +8,12 @@ type LanguageListProps = {
   lang: Locale;
 };
 
-export const LanguageList = ({ languages, lang }: LanguageListProps) => {
-  const { languageLevels } = getUi(lang).components;
-
-  return (
-    <ul className={styles.list}>
-      {languages.map(({ id, name, level }) => {
-        const levelLabel =
-          level === "native" || level === "bilingual"
-            ? languageLevels[level]
-            : level;
-
-        return (
-          <li key={id} className={styles.item}>
-            {name} ({levelLabel})
-          </li>
-        );
-      })}
-    </ul>
-  );
-};
+export const LanguageList = ({ languages, lang }: LanguageListProps) => (
+  <ul className={styles.list}>
+    {languages.map((language) => (
+      <li key={language.id} className={styles.item}>
+        {languageLabel(language, lang)}
+      </li>
+    ))}
+  </ul>
+);
