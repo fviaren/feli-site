@@ -83,6 +83,9 @@ export const UI_EN = {
       skills: "Skills",
       languages: "Languages",
       projects: "Projects",
+      /** This website's name on the printed resume, where "this website"
+       * would point at nothing */
+      ownWebsite: "My website",
     },
   },
   /** Words inside components that appear on more than one page, or that

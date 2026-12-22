@@ -89,3 +89,21 @@ test("the print version of the resume has no detectable accessibility issues", a
     })),
   ).toEqual([]);
 });
+
+// "This website" points at nothing in a PDF, so on paper the site has its
+// own name, with its address
+test("the print version of the resume names the site with its address", async ({
+  page,
+}) => {
+  await page.goto(PRINT_PAGE);
+
+  await expect(
+    page.getByRole("heading", { level: 3, name: "My website" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 3, name: "This website" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "felicitasviarenghi.com" }),
+  ).toHaveCount(2);
+});

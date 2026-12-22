@@ -73,6 +73,7 @@ export const UI_ES = {
       skills: "Habilidades técnicas",
       languages: "Idiomas",
       projects: "Proyectos",
+      ownWebsite: "Mi página web",
     },
   },
   components: {

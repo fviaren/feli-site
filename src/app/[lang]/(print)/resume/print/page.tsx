@@ -86,15 +86,17 @@ type ProjectItemProps = {
 };
 
 const ProjectItem = ({ project, lang }: ProjectItemProps) => {
-  // This website has no live link of its own on the site, where it would
-  // point at the page it's on. On paper it's the address to visit
-  const href =
-    project.slug === "this-website" ? siteHome(lang) : project.links.live;
-  const { projectStatus } = getUi(lang).components;
+  const ui = getUi(lang);
+  // On the site, this website is "This website", with no live link, since
+  // it would point at the page it's on. On paper neither means anything,
+  // so it gets its own name and its address
+  const isOwnWebsite = project.slug === "this-website";
+  const href = isOwnWebsite ? siteHome(lang) : project.links.live;
+  const { projectStatus } = ui.components;
 
   return (
     <PrintEntry
-      title={project.title}
+      title={isOwnWebsite ? ui.pages.resume.ownWebsite : project.title}
       detail={project.status && projectStatus[project.status]}
       aside={
         href && (
