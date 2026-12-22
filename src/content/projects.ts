@@ -32,6 +32,9 @@ export type Project = {
   title: string;
   status?: ProjectStatus;
   summary: string;
+  /** What it is and how it's built, in one paragraph that reads on its
+   * own, as on the printed resume */
+  overview: string;
   tech: readonly string[];
   links: {
     live?: string;
@@ -93,7 +96,7 @@ export type ProjectsText = {
   intro: string;
   projects: Record<
     ProjectSlug,
-    Pick<Project, "title" | "summary" | "caseStudy">
+    Pick<Project, "title" | "summary" | "overview" | "caseStudy">
   >;
 };
 

@@ -74,11 +74,15 @@ export const UI_EN = {
     resume: {
       download: "Download resume (PDF)",
       summary: "Summary",
+      lookingFor: "Looking for",
       experience: "Experience",
+      /** Where experience carries on, on the printed resume's second page */
+      experienceContinued: "Experience, continued",
       earlierExperience: "Earlier experience",
       education: "Education",
       skills: "Skills",
       languages: "Languages",
+      projects: "Projects",
     },
   },
   /** Words inside components that appear on more than one page, or that

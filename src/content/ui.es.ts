@@ -65,11 +65,14 @@ export const UI_ES = {
     resume: {
       download: "Descargar CV (PDF)",
       summary: "Resumen",
+      lookingFor: "Qué busco",
       experience: "Experiencia",
+      experienceContinued: "Experiencia (continuación)",
       earlierExperience: "Experiencia anterior",
       education: "Formación",
       skills: "Habilidades técnicas",
       languages: "Idiomas",
+      projects: "Proyectos",
     },
   },
   components: {

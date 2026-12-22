@@ -8,6 +8,8 @@ export const PROJECTS_ES = {
       title: "Ombukeep",
       summary:
         "Un álbum de recuerdos digital y privado que conecta el papel con la web. Cada página tiene un sticker con un código QR, y solo quienes tienen la contraseña correcta pueden abrir las fotos que hay detrás.",
+      overview:
+        "Un álbum de recuerdos digital y privado que conecta el papel con la web. Cada página tiene un sticker con un código QR, y solo quienes tienen la contraseña del álbum pueden abrir las fotos que hay detrás. Full stack con Next.js, TypeScript, PostgreSQL, Better Auth, Cloudflare R2 y Vercel, con más de 300 tests unitarios y 230 tests de browser.",
       caseStudy: [
         {
           id: "context",
@@ -143,6 +145,8 @@ export const PROJECTS_ES = {
       title: "Este sitio",
       summary:
         "El sitio que estás leyendo. Lo construí con Next.js y TypeScript, con accesibilidad, contenido tipado y commits chicos y revisados desde el principio.",
+      overview:
+        "Next.js, TypeScript y CSS Modules, con contenido tipado, controles automáticos de accesibilidad y tests de browser desde el primer commit.",
       caseStudy: [
         {
           id: "context",

@@ -8,6 +8,8 @@ export const PROJECTS_EN = {
       title: "Ombukeep",
       summary:
         "A private digital scrapbook that links paper to the web. Each page gets a QR sticker, and only people with the right password can open the photos behind it.",
+      overview:
+        "A private digital scrapbook that links paper to the web. Each page gets a QR sticker, and only people with the album's password can open the photos behind it. Full stack with Next.js, TypeScript, PostgreSQL, Better Auth, Cloudflare R2 and Vercel, with over 300 unit and 230 browser tests.",
       caseStudy: [
         {
           id: "context",
@@ -143,6 +145,8 @@ export const PROJECTS_EN = {
       title: "This website",
       summary:
         "The site you're reading. I built it with Next.js and TypeScript, with accessibility, typed content and small, reviewed commits from the start.",
+      overview:
+        "Next.js, TypeScript and CSS Modules, with typed content, automated accessibility checks and browser tests from the first commit.",
       caseStudy: [
         {
           id: "context",

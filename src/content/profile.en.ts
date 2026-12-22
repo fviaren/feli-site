@@ -50,7 +50,9 @@ export const PROFILE_EN = {
   interestsSummary:
     "Outside of work, I like to do as much as I can with my hands and body: painting, crafts, gardening, yoga and singing. I'm always curious about something new, so I sometimes put one aside for a while to make room for another, or return to an old favorite. This past year, my main focus has been my family and it has been a time full of learning and joy.",
   summary:
-    "I'm a frontend-leaning product engineer who builds web products in TypeScript and React, with full stack experience in Kotlin and Python. I've owned advertising tools for internal teams, venues and brands, and consumer-web ad surfaces, from RFC to rollout, working closely with product, design and backend engineers. I joined Wolt as an intern after six years in digital marketing and earlier administrative and analyst roles, so I see the business behind each feature and what the company and its users need. Colleagues know me for ownership beyond the code, for care for the people who use what I build, from accessibility to edge cases and the small details that make a product easy to use, and for helping new colleagues get started. I'm bilingual in English and Spanish and used to distributed international teams. I'm looking for a remote, full-time product engineering role with a frontend focus or full-stack, with teams in Europe, North America or Latin America, as an employee, contractor or through an employer of record.",
+    "I'm a frontend-leaning product engineer who builds web products in TypeScript and React, with full stack experience in Kotlin and Python. I've owned advertising tools for internal teams, venues and brands, and consumer-web ad surfaces, from RFC to rollout, working closely with product, design and backend engineers. I joined Wolt as an intern after six years in digital marketing and earlier administrative and analyst roles, so I see the business behind each feature and what the company and its users need. Colleagues know me for ownership beyond the code, for care for the people who use what I build, from accessibility to edge cases and the small details that make a product easy to use, and for helping new colleagues get started. I'm bilingual in English and Spanish and used to distributed international teams.",
+  lookingForRole:
+    "A remote, full-time product engineering role with a frontend focus or full-stack, with teams in Europe, North America or Latin America, as an employee, contractor or through an employer of record.",
   skillGroups: [
     {
       name: "Programming languages",
@@ -149,7 +151,7 @@ export const PROFILE_EN = {
       title: "Frontend Engineer, Wolt.com (core consumer web app team)",
       location: "Berlin",
       highlights: [
-        "Contributed to the redesign and migration of the venue page, a large project with a new design and new backend endpoints, and owned bug reports after release.",
+        "Helped implement the venue page redesign and migration, a large project with a new design and new backend endpoints, and owned bug reports after release.",
         "Contributed to an accessibility sprint that fixed more than 100 issues from a third-party audit and helped the web app earn local accessibility certification, and to a screen-reader audit that produced an actionable list.",
         "Built and improved UI across the app with a product designer, moved old code away from Redux and class components to React Query, and migrated end-to-end tests from Cypress to Playwright.",
       ],
@@ -192,6 +194,13 @@ export const PROFILE_EN = {
       location: "Buenos Aires",
       highlights: [
         "Including an exchange semester at Université Lumière Lyon 3.",
+      ],
+    },
+    training: {
+      title: "Training",
+      highlights: [
+        "Python, one-to-one with a mentor, hands-on",
+        "Udemy courses in JavaScript, MySQL, React and CSS",
       ],
     },
   },
