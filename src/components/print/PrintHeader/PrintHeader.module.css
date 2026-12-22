@@ -1,0 +1,74 @@
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  /* 7px less above and below than the design, to make up for the links'
+     taller lines, so the band and the columns under it stay the same */
+  padding: 23px 52px 17px;
+  border-bottom: 4px solid var(--paper-gold);
+  background: var(--paper-ink);
+  color: var(--paper-light);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mark {
+  flex-shrink: 0;
+  width: 46px;
+  height: 42px;
+}
+
+.turquoise {
+  fill: var(--paper-turquoise);
+}
+
+.paper {
+  fill: var(--paper-white-warm);
+}
+
+.gold {
+  fill: var(--paper-gold-light);
+}
+
+.name {
+  color: var(--paper-white);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.headline {
+  margin-top: 4px;
+  color: var(--paper-turquoise-bright);
+  font-size: 14px;
+}
+
+.location {
+  color: var(--paper-light);
+}
+
+.links {
+  padding: 0;
+  font-size: 12px;
+  /* Each link a 24px line, the smallest target that's easy to tap or
+     click (WCAG 2.5.8), rather than 19px lines close together */
+  line-height: 24px;
+  text-align: right;
+  list-style: none;
+}
+
+/* Underlined, so they read as links on screen; on paper the text itself
+   is the address */
+.links a {
+  /* Inline links are only as tall as their text; as blocks in the line
+     they fill its 24px */
+  display: inline-block;
+  color: var(--paper-turquoise);
+  text-decoration-color: var(--paper-gold);
+}

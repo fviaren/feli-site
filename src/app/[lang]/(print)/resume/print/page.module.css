@@ -1,0 +1,122 @@
+/* Paper is always light, whatever the screen's color scheme, and keeps
+   its colors when printed. The site's tokens turn dark in dark mode and
+   black and white in print, so the printed resume has its own palette,
+   the light theme's colors, set here for every part of it */
+.paper {
+  --paper-ink: #0f2233;
+  --paper-muted: #4f5d68;
+  --paper-teal: #1b6f87;
+  --paper-gold: #b8862f;
+  --paper-gold-text: #8a6418;
+  --paper-surface: #eef2f1;
+  --paper-white: #ffffff;
+  --paper-light: #e8ecef;
+  /* The favicon's colors for a dark background (MarkTile.tsx) */
+  --paper-turquoise: #6fd6ca;
+  --paper-turquoise-bright: #3fc1b5;
+  --paper-white-warm: #f9faf8;
+  --paper-gold-light: #d8ae55;
+
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  color: var(--paper-ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* One A4 page. Fixed size and nothing scrolls, so what's here is exactly
+   what prints; text that doesn't fit is cut off, which the export checks */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: var(--paper-white);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+  /* Browsers leave out backgrounds when printing, unless told to keep them */
+  print-color-adjust: exact;
+  /* Printed on the A4 page without margins defined in globals.css, rather
+     than the site's usual page with margins */
+  page: resume-sheet;
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.side {
+  --paper-rule: #c9d2d0;
+
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 24px;
+  width: 222px;
+  padding: 32px 22px 40px;
+  background: var(--paper-surface);
+  font-size: 12.5px;
+}
+
+.main {
+  --paper-rule: #d5dbda;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 20px;
+  min-width: 0;
+  padding: 32px 44px 40px 32px;
+}
+
+/* The second page has no header band, so it starts lower */
+.continued .side,
+.continued .main {
+  padding-top: 48px;
+}
+
+.paper li::marker {
+  color: var(--paper-gold);
+}
+
+.dates {
+  color: var(--paper-gold-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.projectLink {
+  color: var(--paper-teal);
+  font-weight: 600;
+  text-decoration-color: var(--paper-gold);
+  white-space: nowrap;
+}
+
+.plainList {
+  padding: 0;
+  list-style: none;
+}
+
+@media print {
+  .paper {
+    gap: 0;
+    padding: 0;
+  }
+
+  .sheet {
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+}

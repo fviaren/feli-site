@@ -1,0 +1,13 @@
+.group {
+  margin-bottom: 10px;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.dot {
+  padding: 0 3px;
+  color: var(--paper-gold);
+  font-weight: 700;
+}

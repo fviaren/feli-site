@@ -1,0 +1,37 @@
+.entry {
+  margin-bottom: 14px;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: inherit;
+  text-wrap: wrap;
+}
+
+.detail,
+.note {
+  color: var(--paper-muted);
+  font-weight: 400;
+}
+
+.note {
+  margin-bottom: 5px;
+}
+
+.entry ul {
+  padding-left: 16px;
+}
+
+.entry li {
+  margin-bottom: 5px;
+}
