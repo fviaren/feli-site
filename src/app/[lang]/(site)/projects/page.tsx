@@ -3,7 +3,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard/ProjectCard";
 import { PageHeader } from "@/components/ui/PageHeader/PageHeader";
 import { getProjects } from "@/content/projects";
 import { getUi } from "@/content/ui";
-import { readLocale } from "../read-locale";
+import { readLocale } from "../../read-locale";
 import styles from "./page.module.css";
 
 export const generateMetadata = async ({

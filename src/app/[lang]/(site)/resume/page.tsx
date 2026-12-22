@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section/Section";
 import { SkillGroupList } from "@/components/profile/SkillGroupList/SkillGroupList";
 import { getProfile } from "@/content/profile";
 import { getUi } from "@/content/ui";
-import { readLocale } from "../read-locale";
+import { readLocale } from "../../read-locale";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./page.module.css";
 

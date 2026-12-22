@@ -45,7 +45,9 @@ browsers with `npx playwright install`.
 
 - `src/app/[lang]/` holds the pages, one folder per route, under the
   language they're in. English is served at the plain addresses, like
-  `/about` ([ADR 0011](docs/adr/0011-language-in-the-address.md)).
+  `/about` ([ADR 0011](docs/adr/0011-language-in-the-address.md)). The
+  pages a visitor browses are in the `(site)` route group, which adds the
+  header and footer.
 - `src/components/` holds the components, each with its own CSS Module.
 - `src/content/` holds all the site's text and data, typed, so pages only
   arrange it.
