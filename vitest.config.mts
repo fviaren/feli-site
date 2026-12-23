@@ -8,7 +8,7 @@ export default defineConfig({
   },
   test: {
     // Unit tests only; the end-to-end tests run in Playwright
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.mts"],
     // On Windows, VS Code can open the folder as "c:\" instead of "C:\", and
     // the default pool then loads Vitest twice and every suite fails. VM
     // threads don't have that problem, and pure-logic tests don't need more
