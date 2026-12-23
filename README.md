@@ -41,6 +41,30 @@ The end-to-end tests build the site and serve it on port 3100, so they can
 run while the development server is open. The first time, install the
 browsers with `npx playwright install`.
 
+### The resume PDF
+
+The PDF is saved from the print version of the resume
+(`/resume/print`), so it has the same words as the site:
+
+```bash
+npm run export:resume
+```
+
+It builds the site, checks that every column fits on its page, and saves
+the PDF to `public/` for each released language. If anything is too long,
+it says where and saves nothing.
+
+For a copy with an email address, to send directly, create `.env.resume`,
+which git ignores:
+
+```bash
+RESUME_EMAIL=name@example.com
+# Optional; the default is ../feli-site-private
+RESUME_PRIVATE_DIR=../feli-site-private
+```
+
+That copy is saved outside the repository, and never in `public/`.
+
 ## How it's organised
 
 - `src/app/[lang]/` holds the pages, one folder per route, under the
@@ -70,6 +94,8 @@ browsers with `npx playwright install`.
   with its ESLint config ([ADR 0007](docs/adr/0007-pin-nextjs.md)).
 - Every change runs the full test suite and gets a preview deployment,
   which I check in the browser before merging.
+- After a change to the resume's text, I run `npm run export:resume` and
+  commit the new PDF with it, so the download matches the page.
 
 ## How it was built
 

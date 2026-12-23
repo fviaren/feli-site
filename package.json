@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "export:resume": "node --env-file-if-exists=.env.resume --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-resume.mts"
   },
   "dependencies": {
     "next": "16.4.6",
